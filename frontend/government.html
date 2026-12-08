@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Government Portal | Project K</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/government.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/">Project K</a>
+      <nav aria-label="Main"><a href="/citizen">Citizen</a><a href="/government" aria-current="page">Government</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="hero compact">
+      <h1>Government Portal</h1>
+      <p>Sign in to access the authorized road safety workspace.</p>
+    </div>
+    <section class="panel single">
+      <noscript><p>Enable JavaScript to sign in.</p></noscript>
+      <form id="login" method="post" hidden>
+        <h2>Staff sign-in</h2>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required maxlength="64">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+        <button class="action primary" type="submit">Sign in</button>
+      </form>
+      <div id="session" hidden>
+        <h2 id="identity" tabindex="-1"></h2>
+        <p id="revision"></p>
+        <p>The spatial dashboard and accident management are pending.</p>
+        <button id="logout" class="action secondary" type="button">Sign out</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="wrap foot">Project K · Historical road safety</footer>
+</body>
+</html>

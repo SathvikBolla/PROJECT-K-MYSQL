@@ -1,0 +1,17 @@
+{
+  "los-angeles": {
+    "state": "CA", "city": "Los Angeles", "bbbike": "LosAngeles",
+    "bounds": [33.70, -118.68, 34.34, -118.14],
+    "catalogue_bounds": [34.025, -118.280, 34.078, -118.221]
+  },
+  "chicago": {
+    "state": "IL", "city": "Chicago", "bbbike": "Chicago",
+    "bounds": [41.63, -87.86, 42.03, -87.51],
+    "catalogue_bounds": [41.851, -87.663, 41.916, -87.606]
+  },
+  "fort-collins": {
+    "state": "CO", "city": "Fort Collins", "bbbike": "FortCollins",
+    "bounds": [40.46, -105.16, 40.65, -104.98],
+    "catalogue_bounds": [40.537, -105.105, 40.600, -105.047]
+  }
+}

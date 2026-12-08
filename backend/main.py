@@ -1,0 +1,100 @@
+import logging
+from uuid import uuid4
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+from pymysql import MySQLError
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from backend.api.government import LoginLimit, router
+from backend.config import ROOT, Settings
+from backend.database.connection import transaction
+
+LOGGER = logging.getLogger("project_k")
+FRONTEND = ROOT / "frontend"
+API = "/api/v1"
+
+
+class ServiceStatus(BaseModel):
+    status: str
+
+
+def create_app(settings=None):
+    settings = settings or Settings.from_env()
+    app = FastAPI(title="Project K", version="1.0.0",
+                  docs_url=None if settings.production else "/docs",
+                  redoc_url=None, openapi_url=API + "/openapi.json")
+    app.state.settings = settings
+    app.state.login_limit = LoginLimit()
+    app.include_router(router, prefix=API)
+    app.mount("/css", StaticFiles(directory=FRONTEND / "css"), name="styles")
+    app.mount("/js", StaticFiles(directory=FRONTEND / "js"), name="scripts")
+
+    @app.middleware("http")
+    async def response_headers(request: Request, call_next):
+        request.state.request_id = uuid4().hex
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = request.state.request_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["X-Frame-Options"] = "DENY"
+        if request.url.path != "/docs":
+            response.headers["Content-Security-Policy"] = (
+                "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+            )
+        if request.url.path.startswith(API + "/government"):
+            response.headers["Cache-Control"] = "no-store"
+        if settings.production:
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
+        return response
+
+    def error(request, status, code, message, headers=None):
+        return JSONResponse({"code": code, "message": message, "requestId": request.state.request_id},
+                            status_code=status, headers=headers)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(request, exc):
+        codes = {401: "unauthorized", 403: "forbidden", 404: "not_found", 405: "method_not_allowed",
+                 429: "rate_limited", 503: "database_unavailable"}
+        return error(request, exc.status_code, codes.get(exc.status_code, "request_failed"), exc.detail, exc.headers)
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request, _exc):
+        return error(request, 422, "invalid_request", "Request validation failed")
+
+    @app.exception_handler(MySQLError)
+    async def database_error(request, exc):
+        LOGGER.warning("Database request failed (%s)", type(exc).__name__)
+        return error(request, 503, "database_unavailable", "Database temporarily unavailable")
+
+    @app.get(API + "/health", response_model=ServiceStatus, tags=["service"])
+    def health():
+        return ServiceStatus(status="ok")
+
+    @app.get(API + "/ready", response_model=ServiceStatus, tags=["service"])
+    def ready():
+        with transaction(settings) as db:
+            db.execute("SELECT 1 FROM schema_migrations WHERE filename='004_road_restrictions.sql'")
+            if not db.fetchone():
+                raise HTTPException(503, "Database migrations are incomplete")
+        return ServiceStatus(status="ready")
+
+    @app.get("/", include_in_schema=False)
+    def landing():
+        return FileResponse(FRONTEND / "index.html")
+
+    @app.get("/citizen", include_in_schema=False)
+    def citizen():
+        return FileResponse(FRONTEND / "citizen.html")
+
+    @app.get("/government", include_in_schema=False)
+    def government():
+        return FileResponse(FRONTEND / "government.html")
+
+    return app
+
+
+app = create_app()

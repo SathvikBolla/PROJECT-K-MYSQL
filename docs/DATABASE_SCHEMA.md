@@ -1,0 +1,41 @@
+# MySQL schema
+
+MySQL 8.4 exclusively stores runtime data. Local Compose exposes `127.0.0.1:33306`. Operational data lives in `project_k_mysql`, with isolated fixtures in `project_k_mysql_test`. The SQL ledger validates each migration's SHA-256. MySQL DDL auto-commits, so each table-creation statement uses `IF NOT EXISTS` and seed changes are repeatable. DML writers use InnoDB transactions. See the [migration files](../database/migrations/).
+
+```mermaid
+erDiagram
+    STATES ||--o{ CITIES : contains
+    STATES ||--o{ ACCIDENTS : scopes
+    CITIES o|--o{ ACCIDENTS : scopes
+    CITIES ||--o{ LOCATIONS : lists
+    CITIES ||--o| ROAD_EXTRACTS : has
+    ROAD_EXTRACTS ||--o{ ROAD_NODES : contains
+    ROAD_EXTRACTS ||--o{ ROAD_RESTRICTIONS : preserves
+    ROAD_NODES ||--o{ ROAD_EDGES : starts
+    ROAD_NODES ||--o{ ROAD_EDGES : ends
+    ROAD_NODES o|--o{ LOCATIONS : snaps
+    SEVERITY_CATEGORIES ||--o{ ACCIDENTS : classifies
+    GOVERNMENT_ROLES ||--o{ GOVERNMENT_USERS : grants
+    GOVERNMENT_USERS ||--o{ GOVERNMENT_SESSIONS : authenticates
+    GOVERNMENT_USERS o|--o{ AUDIT_LOGS : acts
+    GOVERNMENT_USERS o|--o{ DATASET_REVISIONS : acts
+    DATASET_REVISIONS ||--o{ ACCIDENTS : records
+    DATASET_REVISIONS o|--o{ AUDIT_LOGS : logs
+    ML_MODEL_VERSIONS ||--o{ ML_FITTED_HISTORY : owns
+```
+
+| Table | Key and purpose |
+| --- | --- |
+| `states`, `cities` | Postal state code and exact source city spelling. Cities are unique within a state. |
+| `accidents` | Source namespace and source ID make repeat imports identifiable. The composite city and state FK blocks mismatches. Records support nullable city, original severity, range-checked start and end coordinates, event dates and source timezone, description, roads and weather, provenance JSON, update version and soft deletion. The raw CSV payload preserves all 46 input columns. |
+| `severity_categories` | S1 Low, S2 Moderate, S3 High and Unknown. Raw values 2, 3 and 4 map to S1, S2 and S3. |
+| `locations` | Named active location with immutable source ID, city, coordinates and optional matching road node and snap distance. |
+| `road_extracts` | One staged graph per city, with a digest, revision and input bounds. |
+| `road_nodes`, `road_edges` | Extract ID and OSM IDs anchor stable segment identity and both references. Edge indexes cover both directions. The geometry column is a MySQL `LINESTRING` with longitude as X and latitude as Y. Node and accident composite coordinate indexes support bounding-box filters. |
+| `road_restrictions` | Source OSM relation ID, members and restriction tags. Used later to enforce maneuvers. |
+| `government_users`, `government_roles`, `government_sessions` | Staff identities, role codes and hashed, expiring sessions. |
+| `audit_logs`, `dataset_revisions` | Append-only session and import audit history, and ordered data revisions. The runtime account lacks audit update and delete privileges. |
+| `ml_model_versions`, `ml_fitted_history` | Frozen artifact identity and byte-exact lookup keys plus signed integer timestamps, tie-break ordinal and statistics. Key order supports searching backward by availability and ordinal. The fitted rows are reserved for Phase 4. |
+| `schema_migrations` | Applied filenames and contents digests. |
+
+Future accident updates should bind `WHERE id = ? AND version = ?` using driver placeholders, increment the version in SQL and inspect affected rows. Write the revision and audit entry through the same cursor and transaction as the update. The historical import writes one revision for the release in the same transaction as the batch and accounting results.
