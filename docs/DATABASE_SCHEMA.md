@@ -32,7 +32,9 @@ erDiagram
 | `locations` | Named active location with immutable source ID, city, coordinates and optional matching road node and snap distance. |
 | `road_extracts` | One staged graph per city, with a digest, revision and input bounds. |
 | `road_nodes`, `road_edges` | Extract ID and OSM IDs anchor stable segment identity and both references. Edge indexes cover both directions. The geometry column is a MySQL `LINESTRING` with longitude as X and latitude as Y. Node and accident composite coordinate indexes support bounding-box filters. |
-| `road_restrictions` | Source OSM relation ID, members and restriction tags. Used later to enforce maneuvers. |
+| `road_restrictions` | Source OSM relation ID, members and restriction tags. Used by the Citizen planner to enforce maneuvers. |
+| `road_node_barriers`, `road_barrier_imports` | Retained OSM barrier tags keyed to existing nodes, with source hash and import count. |
+| `routing_location_checks` | Stable location, graph/input digests, observed anchor and time for pilot reachability. |
 | `government_users`, `government_roles`, `government_sessions` | Legacy staff identities, role codes and historical session storage retained by the original migrations. The runtime account has no table grants for these tables. |
 | `audit_logs`, `dataset_revisions` | Append-only import and change history, including any legacy session events, and ordered data revisions. The runtime account lacks audit update and delete privileges. |
 | `ml_model_versions`, `ml_fitted_history` | Frozen artifact identity and byte-exact lookup keys plus signed integer timestamps, tie-break ordinal and statistics. Key order supports searching backward by availability and ordinal. The fitted rows are reserved for Phase 4. |

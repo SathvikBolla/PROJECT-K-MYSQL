@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Citizen Portal | Project K</title>
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/citizen.css">
+  <script type="module" src="/js/citizen.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -14,15 +16,90 @@
       <nav aria-label="Main"><a href="/citizen" aria-current="page">Citizen</a><a href="/government">Government</a></nav>
     </div>
   </header>
-  <main id="main" class="wrap">
-    <div class="hero compact">
+  <main id="main" class="wrap citizen">
+    <div class="citizen-heading">
       <h1>Citizen Portal</h1>
-      <p>Plan a journey using historical road safety evidence.</p>
+      <p>Plan a drive and compare recorded accident observations near each route.</p>
     </div>
-    <section class="panel single">
-      <h2>Journey planning</h2>
-      <p>Location selection, route comparison and historical severity summaries are pending.</p>
-      <a class="back" href="/">Back to Project K</a>
+    <div class="workspace">
+      <form id="journey" class="panel">
+        <h2>Plan your journey</h2>
+        <label for="state">State</label>
+        <select id="state" required><option value="">Choose a state</option></select>
+        <label for="city-search">Search cities</label>
+        <input id="city-search" type="search" disabled>
+        <label for="city">City</label>
+        <select id="city" required disabled><option value="">Choose a city</option></select>
+        <p class="coverage" id="coverage" aria-live="polite">Choose a state to see historical coverage and native routing availability.</p>
+        <label for="place-search">Search places</label>
+        <input id="place-search" type="search" disabled>
+        <label for="pickup">Pickup</label>
+        <select id="pickup" required disabled><option value="">Choose a pickup</option></select>
+        <label for="destination">Destination</label>
+        <select id="destination" required disabled><option value="">Choose a destination</option></select>
+        <label for="departure">Departure in local time</label>
+        <input id="departure" type="datetime-local" required disabled>
+        <p id="timezone" class="quiet"></p>
+        <button id="find" class="action primary" type="submit" disabled>Find routes</button>
+        <p id="request-status" class="quiet" role="status"></p>
+      </form>
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <div class="section-heading">
+          <h2 id="map-title">Journey map</h2>
+          <span id="map-status" class="quiet" role="status">Choose a pilot city.</span>
+        </div>
+        <div class="map-shell" id="map-shell">
+          <canvas id="basemap" aria-hidden="true"></canvas>
+          <canvas id="map" tabindex="0" aria-label="Journey map. Arrow keys pan, plus and minus zoom."></canvas>
+          <div class="map-controls" aria-label="Map controls">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="fit" disabled>Fit route</button>
+            <button type="button" id="reset-map">Reset view</button>
+          </div>
+          <section id="popup" class="popup" aria-label="Historical observation" hidden>
+            <button type="button" id="close-popup" aria-label="Close observation">×</button>
+            <h3 id="popup-title"></h3>
+            <p id="popup-detail"></p>
+            <p id="popup-description"></p>
+          </section>
+          <a class="attribution" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <div id="map-legend" class="legend"><span>● Pickup</span><span>■ Destination</span><span>○ Road snap</span></div>
+      </section>
+    </div>
+    <section id="results" hidden>
+      <div class="section-heading results-heading"><h2>Route comparison</h2><span id="dataset-revision" class="quiet"></span></div>
+      <p class="quiet" id="route-note"></p>
+      <div class="route-cards" id="route-cards"></div>
+      <div class="analysis-grid">
+        <section class="panel" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Historical severity</h2>
+          <div class="distribution" id="distribution"></div>
+          <p class="quiet">Observations are historical and within 50 m of the route. They can be on nearby roads. Zero observations does not establish route safety.</p>
+          <fieldset id="filters"><legend>Map markers</legend></fieldset>
+          <p id="marker-status" class="quiet" role="status"></p>
+          <ul id="marker-list" class="marker-list" aria-label="Historical observations"></ul>
+          <button id="more-markers" class="action secondary" type="button" hidden>Load more observations</button>
+        </section>
+        <section class="panel" aria-labelledby="sim-title">
+          <h2 id="sim-title">Navigation simulation</h2>
+          <p class="quiet">Estimated directions and times. Playback runs at 12× estimated speed.</p>
+          <div class="sim-controls">
+            <button type="button" id="start">Start</button>
+            <button type="button" id="pause">Pause</button>
+            <button type="button" id="resume">Resume</button>
+            <button type="button" id="stop">Stop</button>
+            <button type="button" id="reset-sim">Reset</button>
+          </div>
+          <label class="voice" id="voice-label"><input id="voice" type="checkbox"> Speak historical advisories</label>
+          <progress id="progress" max="100" value="0" aria-label="Route progress"></progress>
+          <p id="simulation-status"></p>
+          <p id="instruction"></p>
+          <div id="advisories" class="advisories" aria-live="polite"></div>
+          <details id="directions"><summary>All estimated maneuvers</summary><ol></ol></details>
+        </section>
+      </div>
     </section>
   </main>
   <footer class="wrap foot">Project K · Historical road safety</footer>

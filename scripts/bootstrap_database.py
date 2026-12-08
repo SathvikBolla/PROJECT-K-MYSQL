@@ -38,7 +38,7 @@ def configure_runtime_grants():
     with connect(root, database=False) as connection, connection.cursor() as db:
         tables = ("schema_migrations", "dataset_revisions", "audit_logs", "accidents", "states",
                   "cities", "severity_categories", "locations", "road_extracts", "road_nodes",
-                  "road_edges", "road_restrictions", "ml_model_versions", "ml_fitted_history")
+                  "road_edges", "road_restrictions", "road_node_barriers", "road_barrier_imports", "routing_location_checks", "ml_model_versions", "ml_fitted_history")
         for table in tables:
             db.execute(f"GRANT SELECT ON project_k_mysql.{table} TO 'project_k_app'@'%'")
         db.execute("GRANT INSERT ON project_k_mysql.audit_logs TO 'project_k_app'@'%'")

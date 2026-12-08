@@ -68,7 +68,7 @@ def test_portals_in_chromium(browser_run, tmp_path, width, height):
             response = page.goto(url + path)
             assert response.status == 200 and page.url == url + path
             expect(page.get_by_role("heading", level=1)).to_have_text(title)
-            assert page.locator("form, input[type=password], input[autocomplete=username]").count() == 0
+            assert page.locator('form[action*="auth"], form[action*="login"], form[action*="register"], input[type=password], input[autocomplete=username]').count() == 0
             assert page.get_by_text("Sign in", exact=True).count() == 0
         with page.expect_response(lambda response: response.url.endswith("/dataset-revision")) as revision:
             page.goto(url)

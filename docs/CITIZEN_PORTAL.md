@@ -1,0 +1,11 @@
+# Citizen Portal
+
+Open `/citizen` from the landing page or directly. State and city lists come from MySQL. The city selector identifies pilot routing areas and locations with historical coverage only. Search filters narrow the visible options while retaining an existing selection. The pilot locations use stable database IDs and show road and coordinate context where names collide.
+
+Select pickup, destination, and departure. A route starts and finishes on the road nodes in its response. The named place remains visible separately. The comparison shows the off-road snap distances, estimated durations and complete historical counts per route. The comparison and markers follow the selected route independently.
+
+The native Canvas map uses Web Mercator. Its basemap is derived from persisted OSM road segments. Contiguous viewport segments become display lines and the API applies road-class detail levels and response caps. The map shows attribution, road access points, the route colors and the recorded severity legend. Wheel, touch, keyboard and toolbar controls support panning and zooming. A click can select a drawn route or observation. The observation list provides keyboard access to the same popup. Description and provenance use DOM text nodes.
+
+Navigation simulates time along the selected road geometry at 12× estimated speed. Start, pause, resume, stop and reset act on the selected route. Changing routes cancels playback. Remaining distance, estimated time and upcoming instructions use cumulative route measures. The simulation groups records by 100 m of along-route position and displays each group once when within 180 m ahead. It uses the complete corridor result, independent of the marker filter and loaded page. Voice playback is opt-in where supported. Advisories describe past observations.
+
+The V12 desktop and mobile captures show the location/map flow, route styling, charts and navigation. The new app retains the Project K header and accessible responsive controls. Its basemap shows road geometry and labels where available. V12 included tile features such as buildings and land use, and the new pilot map focuses on roads. [Reference audit](REFERENCE_AUDIT.md) · [Phase 2 screenshots](browser-verification/phase-2/)

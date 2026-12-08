@@ -1,0 +1,761 @@
+{
+  "Los Angeles": {
+    "locations": 38,
+    "routes": [
+      {
+        "pickup": "Pershing Square",
+        "destination": "7th Street/Metro Center",
+        "elapsed_ms": 2390.09,
+        "server_ms": {
+          "graph": 2246.2,
+          "policy": 118.9,
+          "routing": 4.5,
+          "evidence": 16.3
+        },
+        "alternatives": [
+          {
+            "distance_m": 1030.51,
+            "duration_s": 106.0,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 40,
+            "observation_page_ms": [
+              15.56
+            ]
+          },
+          {
+            "distance_m": 1280.43,
+            "duration_s": 130.0,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 51,
+            "observation_page_ms": [
+              16.16
+            ]
+          },
+          {
+            "distance_m": 1443.35,
+            "duration_s": 146.8,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 57,
+            "observation_page_ms": [
+              16.14
+            ]
+          }
+        ]
+      },
+      {
+        "pickup": "7th Street/Metro Center",
+        "destination": "Pershing Square",
+        "elapsed_ms": 181.23,
+        "server_ms": {
+          "graph": 18.5,
+          "policy": 140.0,
+          "routing": 3.5,
+          "evidence": 15.5
+        },
+        "alternatives": [
+          {
+            "distance_m": 1028.33,
+            "duration_s": 101.5,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 41,
+            "observation_page_ms": [
+              17.19
+            ]
+          },
+          {
+            "distance_m": 1282.99,
+            "duration_s": 120.8,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 56,
+            "observation_page_ms": [
+              17.62
+            ]
+          }
+        ]
+      },
+      {
+        "pickup": "Chinatown",
+        "destination": "Pershing Square",
+        "elapsed_ms": 222.13,
+        "server_ms": {
+          "graph": 16.5,
+          "policy": 116.2,
+          "routing": 13.2,
+          "evidence": 70.1
+        },
+        "alternatives": [
+          {
+            "distance_m": 2311.93,
+            "duration_s": 225.6,
+            "matched": 1,
+            "counts": {
+              "S1": 1,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 100.0,
+              "S2": 0.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 112,
+            "observation_page_ms": [
+              18.96
+            ]
+          },
+          {
+            "distance_m": 2315.47,
+            "duration_s": 210.8,
+            "matched": 1,
+            "counts": {
+              "S1": 1,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 100.0,
+              "S2": 0.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 110,
+            "observation_page_ms": [
+              16.51
+            ]
+          },
+          {
+            "distance_m": 2563.94,
+            "duration_s": 274.2,
+            "matched": 1,
+            "counts": {
+              "S1": 1,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 100.0,
+              "S2": 0.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 123,
+            "observation_page_ms": [
+              15.77
+            ]
+          }
+        ]
+      },
+      {
+        "pickup": "Pershing Square",
+        "destination": "Chinatown",
+        "elapsed_ms": 226.12,
+        "server_ms": {
+          "graph": 14.2,
+          "policy": 149.0,
+          "routing": 10.8,
+          "evidence": 47.9
+        },
+        "alternatives": [
+          {
+            "distance_m": 2312.42,
+            "duration_s": 225.7,
+            "matched": 1,
+            "counts": {
+              "S1": 1,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 100.0,
+              "S2": 0.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 111,
+            "observation_page_ms": [
+              18.26
+            ]
+          },
+          {
+            "distance_m": 2315.95,
+            "duration_s": 210.9,
+            "matched": 1,
+            "counts": {
+              "S1": 1,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 100.0,
+              "S2": 0.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 109,
+            "observation_page_ms": [
+              18.59
+            ]
+          }
+        ]
+      }
+    ],
+    "basemap": {
+      "bytes": 280208,
+      "ms": 156.67,
+      "edges": 2000,
+      "truncated": true
+    }
+  },
+  "Chicago": {
+    "locations": 65,
+    "routes": [
+      {
+        "pickup": "North/Clybourn",
+        "destination": "Quincy",
+        "elapsed_ms": 2194.92,
+        "server_ms": {
+          "graph": 1836.4,
+          "policy": 104.3,
+          "routing": 199.1,
+          "evidence": 48.3
+        },
+        "alternatives": [
+          {
+            "distance_m": 6288.84,
+            "duration_s": 616.8,
+            "matched": 10,
+            "counts": {
+              "S1": 4,
+              "S2": 6,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 40.0,
+              "S2": 60.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 277,
+            "observation_page_ms": [
+              17.87,
+              13.76,
+              14.1,
+              14.91,
+              14.23
+            ]
+          },
+          {
+            "distance_m": 6311.54,
+            "duration_s": 635.0,
+            "matched": 14,
+            "counts": {
+              "S1": 7,
+              "S2": 7,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 50.0,
+              "S2": 50.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 276,
+            "observation_page_ms": [
+              18.31,
+              14.66,
+              13.26,
+              12.95,
+              12.98,
+              13.73,
+              13.28
+            ]
+          }
+        ]
+      },
+      {
+        "pickup": "Quincy",
+        "destination": "North/Clybourn",
+        "elapsed_ms": 326.44,
+        "server_ms": {
+          "graph": 46.0,
+          "policy": 105.5,
+          "routing": 102.0,
+          "evidence": 65.1
+        },
+        "alternatives": [
+          {
+            "distance_m": 5161.13,
+            "duration_s": 576.0,
+            "matched": 6,
+            "counts": {
+              "S1": 2,
+              "S2": 4,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 33.33,
+              "S2": 66.67,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 253,
+            "observation_page_ms": [
+              16.91,
+              15.95,
+              14.52
+            ]
+          },
+          {
+            "distance_m": 5418.89,
+            "duration_s": 574.5,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 274,
+            "observation_page_ms": [
+              17.65
+            ]
+          },
+          {
+            "distance_m": 6004.98,
+            "duration_s": 692.9,
+            "matched": 3,
+            "counts": {
+              "S1": 3,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 100.0,
+              "S2": 0.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 311,
+            "observation_page_ms": [
+              16.17,
+              15.92
+            ]
+          }
+        ]
+      },
+      {
+        "pickup": "Chicago Sports Museum",
+        "destination": "Harold Washington Library-State/Van Buren",
+        "elapsed_ms": 300.45,
+        "server_ms": {
+          "graph": 46.7,
+          "policy": 107.5,
+          "routing": 108.9,
+          "evidence": 32.4
+        },
+        "alternatives": [
+          {
+            "distance_m": 8197.8,
+            "duration_s": 892.0,
+            "matched": 10,
+            "counts": {
+              "S1": 4,
+              "S2": 6,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 40.0,
+              "S2": 60.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 352,
+            "observation_page_ms": [
+              13.3,
+              12.58,
+              11.84,
+              11.65,
+              11.64
+            ]
+          }
+        ]
+      },
+      {
+        "pickup": "Harold Washington Library-State/Van Buren",
+        "destination": "Chicago Sports Museum",
+        "elapsed_ms": 194.57,
+        "server_ms": {
+          "graph": 42.5,
+          "policy": 101.8,
+          "routing": 27.5,
+          "evidence": 18.2
+        },
+        "alternatives": [
+          {
+            "distance_m": 3016.77,
+            "duration_s": 332.2,
+            "matched": 3,
+            "counts": {
+              "S1": 3,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 100.0,
+              "S2": 0.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 156,
+            "observation_page_ms": [
+              12.67,
+              12.05
+            ]
+          },
+          {
+            "distance_m": 3505.65,
+            "duration_s": 381.2,
+            "matched": 1,
+            "counts": {
+              "S1": 1,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 100.0,
+              "S2": 0.0,
+              "S3": 0.0,
+              "Unknown": 0.0
+            },
+            "vertices": 175,
+            "observation_page_ms": [
+              12.15
+            ]
+          }
+        ]
+      }
+    ],
+    "basemap": {
+      "bytes": 288947,
+      "ms": 135.25,
+      "edges": 2000,
+      "truncated": true
+    }
+  },
+  "Fort Collins": {
+    "locations": 9,
+    "routes": [
+      {
+        "pickup": "Mountain & Howes",
+        "destination": "City Park",
+        "elapsed_ms": 1802.15,
+        "server_ms": {
+          "graph": 1385.1,
+          "policy": 71.4,
+          "routing": 324.1,
+          "evidence": 17.8
+        },
+        "alternatives": [
+          {
+            "distance_m": 2091.33,
+            "duration_s": 215.1,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 55,
+            "observation_page_ms": [
+              13.56
+            ]
+          },
+          {
+            "distance_m": 2180.67,
+            "duration_s": 255.5,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 53,
+            "observation_page_ms": [
+              14.05
+            ]
+          }
+        ]
+      },
+      {
+        "pickup": "City Park",
+        "destination": "Mountain & Howes",
+        "elapsed_ms": 112.03,
+        "server_ms": {
+          "graph": 13.7,
+          "policy": 73.3,
+          "routing": 4.7,
+          "evidence": 17.5
+        },
+        "alternatives": [
+          {
+            "distance_m": 2174.05,
+            "duration_s": 208.2,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 74,
+            "observation_page_ms": [
+              17.01
+            ]
+          }
+        ]
+      },
+      {
+        "pickup": "Avenir Museum",
+        "destination": "City Park",
+        "elapsed_ms": 213.82,
+        "server_ms": {
+          "graph": 13.3,
+          "policy": 71.9,
+          "routing": 98.7,
+          "evidence": 23.6
+        },
+        "alternatives": [
+          {
+            "distance_m": 4351.44,
+            "duration_s": 381.3,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 166,
+            "observation_page_ms": [
+              13.27
+            ]
+          },
+          {
+            "distance_m": 4378.83,
+            "duration_s": 397.2,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 158,
+            "observation_page_ms": [
+              13.21
+            ]
+          },
+          {
+            "distance_m": 4397.9,
+            "duration_s": 405.1,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 158,
+            "observation_page_ms": [
+              13.57
+            ]
+          }
+        ]
+      },
+      {
+        "pickup": "City Park",
+        "destination": "Avenir Museum",
+        "elapsed_ms": 170.57,
+        "server_ms": {
+          "graph": 13.0,
+          "policy": 117.4,
+          "routing": 21.3,
+          "evidence": 15.0
+        },
+        "alternatives": [
+          {
+            "distance_m": 4337.38,
+            "duration_s": 443.1,
+            "matched": 0,
+            "counts": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "percentages": {
+              "S1": 0,
+              "S2": 0,
+              "S3": 0,
+              "Unknown": 0
+            },
+            "vertices": 175,
+            "observation_page_ms": [
+              13.54
+            ]
+          }
+        ]
+      }
+    ],
+    "basemap": {
+      "bytes": 327274,
+      "ms": 135.72,
+      "edges": 1563,
+      "truncated": true
+    }
+  },
+  "peak_rss_mib": 243.98,
+  "browser_interactions": {
+    "chicago-1440": {
+      "zoom_to_response_and_frames_ms": 343.2,
+      "keyboard_pan_to_response_and_frames_ms": 297.4
+    },
+    "chicago-390": {
+      "zoom_to_response_and_frames_ms": 378.1,
+      "keyboard_pan_to_response_and_frames_ms": 281.0
+    },
+    "fort-collins-1440": {
+      "zoom_to_response_and_frames_ms": 275.4,
+      "keyboard_pan_to_response_and_frames_ms": 247.7
+    },
+    "fort-collins-390": {
+      "zoom_to_response_and_frames_ms": 263.3,
+      "keyboard_pan_to_response_and_frames_ms": 231.2
+    },
+    "los-angeles-1440": {
+      "zoom_to_response_and_frames_ms": 297.0,
+      "keyboard_pan_to_response_and_frames_ms": 263.9
+    },
+    "los-angeles-390": {
+      "zoom_to_response_and_frames_ms": 297.0,
+      "keyboard_pan_to_response_and_frames_ms": 263.4
+    }
+  }
+}

@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from pymysql import MySQLError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from backend.api.citizen import CitizenService, RouteBodyLimit, router as citizen_router
 from backend.api.government import router
 from backend.config import ROOT, Settings
 from backend.database.connection import transaction
@@ -29,7 +30,10 @@ def create_app(settings=None):
                   docs_url=None if settings.production else "/docs",
                   redoc_url=None, openapi_url=API + "/openapi.json")
     app.state.settings = settings
+    app.state.citizen = CitizenService(settings)
+    app.add_middleware(RouteBodyLimit)
     app.include_router(router, prefix=API)
+    app.include_router(citizen_router, prefix=API)
     app.mount("/css", StaticFiles(directory=FRONTEND / "css"), name="styles")
     app.mount("/js", StaticFiles(directory=FRONTEND / "js"), name="scripts")
 
@@ -66,7 +70,7 @@ def create_app(settings=None):
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request, exc):
-        codes = {403: "forbidden", 404: "not_found", 405: "method_not_allowed", 503: "database_unavailable"}
+        codes = {403: "forbidden", 404: "not_found", 405: "method_not_allowed", 409: "revision_conflict", 413: "request_too_large", 429: "busy", 503: "database_unavailable"}
         return error(request, exc.status_code, codes.get(exc.status_code, "request_failed"), exc.detail, exc.headers)
 
     @app.exception_handler(RequestValidationError)
@@ -85,7 +89,7 @@ def create_app(settings=None):
     @app.get(API + "/ready", response_model=ServiceStatus, tags=["service"])
     def ready():
         with transaction(settings) as db:
-            db.execute("SELECT 1 FROM schema_migrations WHERE filename='004_road_restrictions.sql'")
+            db.execute("SELECT 1 FROM schema_migrations WHERE filename='006_pilot_location_checks.sql'")
             if not db.fetchone():
                 raise HTTPException(503, "Database migrations are incomplete")
         return ServiceStatus(status="ready")
