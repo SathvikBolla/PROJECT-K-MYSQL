@@ -9,9 +9,10 @@ from pydantic import BaseModel
 from pymysql import MySQLError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from backend.api.government import LoginLimit, router
+from backend.api.government import router
 from backend.config import ROOT, Settings
 from backend.database.connection import transaction
+from backend.security.write_policy import SAFE_METHODS
 
 LOGGER = logging.getLogger("project_k")
 FRONTEND = ROOT / "frontend"
@@ -28,7 +29,6 @@ def create_app(settings=None):
                   docs_url=None if settings.production else "/docs",
                   redoc_url=None, openapi_url=API + "/openapi.json")
     app.state.settings = settings
-    app.state.login_limit = LoginLimit()
     app.include_router(router, prefix=API)
     app.mount("/css", StaticFiles(directory=FRONTEND / "css"), name="styles")
     app.mount("/js", StaticFiles(directory=FRONTEND / "js"), name="scripts")
@@ -36,7 +36,16 @@ def create_app(settings=None):
     @app.middleware("http")
     async def response_headers(request: Request, call_next):
         request.state.request_id = uuid4().hex
-        response = await call_next(request)
+        government_api = request.url.path == API + "/government" or request.url.path.startswith(API + "/government/")
+        if government_api and request.method not in SAFE_METHODS:
+            actor = settings.write_policy.actor(request)
+            if actor is None:
+                response = error(request, 403, "dataset_writes_disabled", "Dataset writes are disabled for this request")
+            else:
+                request.state.write_actor = actor
+                response = await call_next(request)
+        else:
+            response = await call_next(request)
         response.headers["X-Request-ID"] = request.state.request_id
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -45,7 +54,7 @@ def create_app(settings=None):
             response.headers["Content-Security-Policy"] = (
                 "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
             )
-        if request.url.path.startswith(API + "/government"):
+        if government_api:
             response.headers["Cache-Control"] = "no-store"
         if settings.production:
             response.headers["Strict-Transport-Security"] = "max-age=31536000"
@@ -57,8 +66,7 @@ def create_app(settings=None):
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request, exc):
-        codes = {401: "unauthorized", 403: "forbidden", 404: "not_found", 405: "method_not_allowed",
-                 429: "rate_limited", 503: "database_unavailable"}
+        codes = {403: "forbidden", 404: "not_found", 405: "method_not_allowed", 503: "database_unavailable"}
         return error(request, exc.status_code, codes.get(exc.status_code, "request_failed"), exc.detail, exc.headers)
 
     @app.exception_handler(RequestValidationError)

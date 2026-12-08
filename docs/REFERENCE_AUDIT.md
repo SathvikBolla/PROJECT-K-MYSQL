@@ -2,7 +2,7 @@
 
 The reference was [PROJECT-K-PS17 at 7da20300084abb81b534f6ff55b0c63057f9603f](https://github.com/SathvikBolla/PROJECT-K-PS17/tree/7da20300084abb81b534f6ff55b0c63057f9603f), branch `feature/v12-record-heatmap-acceptance`. GitHub's read-only branch query and the local reference agreed. Source files were read via Git objects without a checkout. The existing `frontend` checkout and nested detached checkout were inspected with Git's optional locks disabled. Their baseline states were one untracked nested checkout and a clean nested working tree.
 
-The [V12 website](https://project-k-v12-web-staging.onrender.com/) redirects to `/citizen`. `/stakeholders` presents the two portal choices. The Citizen map uses a light surface, zoom controls, distinct route and severity colors, historical record controls and stacked sections on narrow screens. The Government staging portal serves public evaluation and shows filters, spatial modes, legends and the severity chart area. The new Government Portal requires staff sign-in.
+The [V12 website](https://project-k-v12-web-staging.onrender.com/) redirects to `/citizen`. `/stakeholders` presents the two portal choices. The Citizen map uses a light surface, zoom controls, distinct route and severity colors, historical record controls and stacked sections on narrow screens. The Government staging portal serves public evaluation and shows filters, spatial modes, legends and the severity chart area. The new Government Portal is accessible directly under the revised login-free requirement.
 
 ## Live and archived evidence
 

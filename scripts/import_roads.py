@@ -14,6 +14,7 @@ from scripts.import_history import coordinates, file_sha
 SCOPE_FILE = ROOT / "data/road-scopes.json"
 HIGHWAYS = frozenset("""motorway motorway_link trunk trunk_link primary primary_link secondary secondary_link
 tertiary tertiary_link unclassified residential living_street service""".split())
+LOCAL_HIGHWAYS = ("residential", "living_street", "tertiary", "unclassified", "secondary", "primary")
 ACCESS_DENY = {"no", "private", "customers", "delivery", "destination", "agricultural", "forestry", "permit"}
 
 
@@ -104,7 +105,7 @@ def collect(path, config):
                     continue
                 nodes[a], nodes[b] = point_a, point_b
                 way_ids.add(way.id)
-                if tags["highway"] in {"residential", "living_street", "tertiary", "unclassified", "secondary", "primary"}:
+                if tags["highway"] in LOCAL_HIGHWAYS:
                     local.update((a, b))
                 for direction in permitted_directions:
                     origin, end = (a, b) if direction == 1 else (b, a)
@@ -201,7 +202,7 @@ def edges_to_db(db, extract, nodes, edges):
                    + placeholders, tuple(value for row in rows for value in row))
 
 
-def verify(db, extract):
+def verify(db, extract, *, candidate_nodes=()):
     db.execute("SELECT COUNT(*) AS n FROM road_nodes WHERE extract_id=%s", (extract,))
     nodes = db.fetchone()["n"]
     db.execute("""SELECT COUNT(*) AS n, SUM(speed_kph IS NOT NULL) AS speed_count,
@@ -232,12 +233,15 @@ def verify(db, extract):
         raise ValueError("Persisted location accessibility failed")
     db.execute("SELECT COUNT(*) AS n FROM road_restrictions WHERE extract_id=%s", (extract,))
     restrictions = db.fetchone()["n"]
-    return {"nodes": nodes, "directed_edges": edge_counts["n"], "one_way_edges": int(edge_counts["one_way"]),
+    result = {"nodes": nodes, "directed_edges": edge_counts["n"], "one_way_edges": int(edge_counts["one_way"]),
             "edges_with_speed": int(edge_counts["speed_count"]), "preserved_restrictions": restrictions,
             "verified_location_component_nodes": len(mutual), "locations": len(locations),
             "bidirectionally_reachable_example": [origin["name"], destination["name"]],
             "min_snap_m": round(min(item["snap_distance_m"] for item in locations), 2),
             "max_snap_m": round(max(item["snap_distance_m"] for item in locations), 2)}
+    if candidate_nodes:
+        result["reachable_candidate_nodes"] = sorted(mutual.intersection(candidate_nodes))
+    return result
 
 
 def import_scope(settings, path, config, expected_sha):

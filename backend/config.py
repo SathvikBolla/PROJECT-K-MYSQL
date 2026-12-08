@@ -4,6 +4,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from backend.security.write_policy import WritePolicy
+
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
@@ -17,7 +19,7 @@ class Settings:
     password: str
     tls_ca: str
     production: bool
-    session_minutes: int
+    write_policy: WritePolicy
 
     @classmethod
     def from_env(cls):
@@ -27,9 +29,13 @@ class Settings:
         database = os.getenv("PK_DB_NAME", "project_k_mysql")
         if database not in {"project_k_mysql", "project_k_mysql_test"}:
             raise ValueError("Use a dedicated Project K MySQL schema")
-        minutes = int(os.getenv("PK_SESSION_MINUTES", "60"))
-        if not 5 <= minutes <= 720:
-            raise ValueError("PK_SESSION_MINUTES must be between 5 and 720")
+        production = environment == "production"
+        write_policy = WritePolicy.configure(
+            os.getenv("PK_WRITE_MODE", "disabled"),
+            os.getenv("PK_WRITE_ORIGIN", ""),
+            os.getenv("PK_TRUSTED_WRITE_NETWORKS", ""),
+            production=production,
+        )
         return cls(
             os.getenv("PK_DB_HOST", "127.0.0.1"),
             int(os.getenv("PK_DB_PORT", "33306")),
@@ -37,6 +43,6 @@ class Settings:
             os.getenv("PK_DB_USER", "project_k_app"),
             os.getenv("PK_DB_PASSWORD", ""),
             os.getenv("PK_DB_TLS_CA", ""),
-            environment == "production",
-            minutes,
+            production,
+            write_policy,
         )

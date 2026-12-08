@@ -1,0 +1,316 @@
+{
+  "chicago": {
+    "bidirectionally_reachable_example": [
+      "John M. Flaxman Library",
+      "Chicago Sports Museum"
+    ],
+    "catalogue_status": {
+      "recommended": 68,
+      "review": 2,
+      "unsupported": 1
+    },
+    "directed_edges": 941785,
+    "edges_with_speed": 66914,
+    "effective_bounds": [
+      41.643,
+      -87.86,
+      42.03,
+      -87.51
+    ],
+    "locations": 70,
+    "max_snap_m": 121.99,
+    "min_snap_m": 1.18,
+    "nodes": 466977,
+    "one_way_edges": 139995,
+    "pbf_header_bounds": [
+      41.643,
+      -88.006,
+      42.093,
+      -87.398
+    ],
+    "preserved_restrictions": 3181,
+    "restrictions": {
+      "barriers_on_graph_nodes": {
+        "block": 18,
+        "bollard": 24,
+        "chain": 73,
+        "coupure": 1,
+        "entrance": 2,
+        "fence": 1,
+        "gate": 1622,
+        "height_restrictor": 7,
+        "jersey_barrier": 5,
+        "kerb": 21,
+        "lift_gate": 286,
+        "planter": 2,
+        "sliding_gate": 9,
+        "stile": 1,
+        "swing_gate": 97,
+        "toll_booth": 75,
+        "tree": 1,
+        "vehicle_arresting": 8,
+        "yes": 25
+      },
+      "relation_counts": {
+        "conditional": 240,
+        "missing_graph_member": 378,
+        "via_way": 323
+      },
+      "relation_keys": {
+        "except": 24,
+        "restriction:conditional": 240,
+        "restriction:hgv": 2
+      },
+      "relation_types": {
+        "(mode-specific or conditional)": 235,
+        "no_entry": 2,
+        "no_left_turn": 1415,
+        "no_right_turn": 271,
+        "no_right_turn_on_red": 1,
+        "no_straight_on": 40,
+        "no_u_turn": 1004,
+        "only_left_turn": 17,
+        "only_right_turn": 107,
+        "only_straight_on": 89
+      },
+      "way_examples": {
+        "access:conditional": "destination @ (Mo-Su 06:00-08:00, 15:00-19:00)",
+        "hgv:conditional": "no @ (weight>5)",
+        "lanes:backward:conditional": "2 @ (Mo-Fr 07:00-09:00)",
+        "lanes:bus:backward:conditional": "1 @ (Mo-Fr 07:00-09:00)",
+        "lanes:bus:forward:conditional": "1 @ (Mo-Fr 16:00-18:00)",
+        "lanes:conditional": "3 @ (Mo-Fr 07:00-09:00, 16:00-18:00)",
+        "lanes:forward:conditional": "2 @ (Mo-Fr 16:00-18:00)",
+        "maxspeed:conditional": "20 mph @ children_present",
+        "motor_vehicle:conditional": "destination @ (Sep-Jun: Mo-Fr 07:00-09:00, 16:00-19:00)",
+        "oneway:conditional": "yes @ (Mo-Fr 07:45-09:45,14:45-15:45; SH off)",
+        "parking:left:maxstay:conditional": "2 hours @ (Mo-Fr 09:00-17:00)",
+        "parking:left:restriction:conditional": "no_parking @ (Mo-Fr 08:00-18:00)",
+        "restriction:conditional": "no_left_turn @ (Mo-Fr 07:00-09:00,16:00-18:00)"
+      },
+      "way_keys": {
+        "access:conditional": 2,
+        "hgv:conditional": 9,
+        "lanes:backward:conditional": 10,
+        "lanes:bus:backward:conditional": 10,
+        "lanes:bus:forward:conditional": 10,
+        "lanes:conditional": 10,
+        "lanes:forward:conditional": 10,
+        "maxspeed:conditional": 24,
+        "motor_vehicle:conditional": 2,
+        "oneway:conditional": 21,
+        "parking:left:maxstay:conditional": 1,
+        "parking:left:restriction:conditional": 1,
+        "restriction:conditional": 1
+      }
+    },
+    "verified_location_component_nodes": 454802
+  },
+  "fort-collins": {
+    "bidirectionally_reachable_example": [
+      "The BIPOC Alliance",
+      "City Park"
+    ],
+    "catalogue_status": {
+      "recommended": 9
+    },
+    "directed_edges": 158172,
+    "edges_with_speed": 29576,
+    "effective_bounds": [
+      40.463,
+      -105.16,
+      40.621,
+      -104.98
+    ],
+    "locations": 9,
+    "max_snap_m": 62.55,
+    "min_snap_m": 9.05,
+    "nodes": 79415,
+    "one_way_edges": 12516,
+    "pbf_header_bounds": [
+      40.463,
+      -105.196,
+      40.621,
+      -104.933
+    ],
+    "preserved_restrictions": 240,
+    "restrictions": {
+      "barriers_on_graph_nodes": {
+        "bollard": 10,
+        "chain": 1,
+        "gate": 146,
+        "jersey_barrier": 1,
+        "kerb": 2,
+        "lift_gate": 8,
+        "swing_gate": 2,
+        "yes": 6
+      },
+      "relation_counts": {
+        "conditional": 1,
+        "missing_graph_member": 14,
+        "via_way": 45
+      },
+      "relation_keys": {
+        "except": 3,
+        "restriction:conditional": 1
+      },
+      "relation_types": {
+        "(mode-specific or conditional)": 1,
+        "no_left_turn": 125,
+        "no_right_turn": 10,
+        "no_straight_on": 4,
+        "no_u_turn": 83,
+        "only_left_turn": 4,
+        "only_right_turn": 8,
+        "only_straight_on": 5
+      },
+      "way_examples": {
+        "maxspeed:conditional": "20 mph @ (when lights flashing)"
+      },
+      "way_keys": {
+        "maxspeed:conditional": 3
+      }
+    },
+    "verified_location_component_nodes": 77374
+  },
+  "los-angeles": {
+    "bidirectionally_reachable_example": [
+      "Go For Broke National Education Center",
+      "Sepulveda House Museum"
+    ],
+    "catalogue_status": {
+      "recommended": 38,
+      "review": 2,
+      "unsupported": 2
+    },
+    "directed_edges": 1280199,
+    "edges_with_speed": 279954,
+    "effective_bounds": [
+      33.7,
+      -118.5,
+      34.2,
+      -118.14
+    ],
+    "locations": 40,
+    "max_snap_m": 143.96,
+    "min_snap_m": 3.14,
+    "nodes": 649347,
+    "one_way_edges": 151833,
+    "pbf_header_bounds": [
+      33.7,
+      -118.5,
+      34.2,
+      -118.0
+    ],
+    "preserved_restrictions": 15092,
+    "restrictions": {
+      "barriers_on_graph_nodes": {
+        "barrier_board": 2,
+        "block": 12,
+        "bollard": 113,
+        "chain": 114,
+        "cycle_barrier": 2,
+        "entrance": 1,
+        "fence": 2,
+        "gate": 6324,
+        "guard_rail": 2,
+        "hampshire_gate": 2,
+        "height_restrictor": 12,
+        "jersey_barrier": 8,
+        "kerb": 30,
+        "kissing_gate": 1,
+        "lift_gate": 296,
+        "slide_gate": 1,
+        "sliding_gate": 48,
+        "spikes": 10,
+        "swing_gate": 84,
+        "toll_booth": 15,
+        "wall": 2,
+        "wedge": 4,
+        "yes": 71
+      },
+      "relation_counts": {
+        "conditional": 924,
+        "missing_graph_member": 1021,
+        "via_way": 1735
+      },
+      "relation_keys": {
+        "except": 152,
+        "restriction:conditional": 924,
+        "restriction:hgv": 11
+      },
+      "relation_types": {
+        "(mode-specific or conditional)": 914,
+        "no_left_turn": 3414,
+        "no_left_turn @ (Mo-Fr 07:00-09:00)": 1,
+        "no_left_turn @ (Mo-Fr 16:00-18:00)": 1,
+        "no_left_turn @ (Mo-Su 23:00-06:00)": 1,
+        "no_right_turn": 677,
+        "no_right_turn_on_red": 4,
+        "no_straight_on": 110,
+        "no_u_turn": 8686,
+        "only_left_turn": 86,
+        "only_right_turn": 850,
+        "only_straight_on": 346,
+        "only_u_turn": 2
+      },
+      "way_examples": {
+        "access:conditional": "no @ (Mo-Fr 07:00-15:30; SH off)",
+        "hgv:conditional": "no @ (weight>6000 lbs)",
+        "hov:minimum:conditional": "3 @ (Mo-Fr 05:00-09:00,16:00-19:00)",
+        "lanes:psv:backward:conditional": "1 @ (Mo-Fr 7:00-9:00,16:00-19:00)",
+        "lanes:psv:forward:conditional": "1 @ (Mo-Fr 7:00-9:00,16:00-19:00)",
+        "maxspeed:conditional": "25 mph @ children_present",
+        "motor_vehicle:conditional": "no @ (Mo-Su 22:00-08:00)",
+        "parking:both:fee:conditional": "yes @ (Mo-Sa 08:00-24:00; Su 11:00-20:00)",
+        "parking:both:maxstay:conditional": "2 hours @ (Mo-Sa 08:00-24:00; Su 11:00-20:00)",
+        "parking:both:restriction:conditional": "no_parking @ (Mo-Fr 04:00-06:00)",
+        "parking:condition:left:conditional": "no_parking @ (Mo-Fr 04:00-06:00)",
+        "parking:condition:left:maxstay:conditional": "1 hour @ (06:00-12:00)",
+        "parking:condition:left:reason:conditional": "street_cleaning @ (Mo-Fr 04:00-06:00)",
+        "parking:condition:right:conditional": "no_parking @ (Mo-Fr 04:00-06:00; SH off); no_stopping @ (Mo-Fr 06:00-16:00; Fr 18:00-24:00; Sa, Su); permit @ (Mo-Fr 06:00-16:00; SH off); free @ (Mo-Fr 16:00-18:00; SH off); free @ (SH; Fr 00:00-18:00)",
+        "parking:condition:right:maxstay:conditional": "1 hour @ (Mo-Fr 16:00-18:00; SH off); 1 hour @ (SH; Fr 00:00-18:00)",
+        "parking:condition:right:no_return:conditional": "1 day @ (Mo-Fr 16:00-18:00; SH off); 1 day @ (SH; Fr 00:00-18:00)",
+        "parking:condition:right:permit:conditional": "CCUSD @ (Mo-Fr 06:00-16:00; SH off)",
+        "parking:condition:right:reason:conditional": "street_cleaning @ (Mo-Fr 04:00-06:00)",
+        "parking:condition:right:related_law:conditional": "CCMC 7.03.215(D) @ (Mo-Fr 06:00-16:00; SH off); CVC 23421(M) @ (Mo-Fr; SH off); CCMC 7.03.010 @ (Mo-Fr 16:00-18:00; Fr 00:00-18:00); CCMC 7.03.305 @ (Mo-Fr 16:00-18:00; SH off); CCMC 7.03.305 @ (SH; Fr 00:00-18:00)",
+        "parking:left:maxstay:conditional": "2 hours @ (Mo-Fr 09:00-13:30)",
+        "parking:left:restriction:conditional": "no_parking @ (We 08:00-10:00)",
+        "parking:right:maxstay:conditional": "2 hours @ (Mo-Fr 09:00-13:30)",
+        "parking:right:restriction:conditional": "no_parking @ (Th 08:00-10:00)",
+        "restriction:conditional": "no_left_turn @ (Mo-Sa 11:00-18:00; PH off)",
+        "turn:lanes:forward:conditional": "||right @ (Mo-Fr 16:00-19:00)",
+        "vehicle:conditional": "no @ (Su 06:00-15:00)"
+      },
+      "way_keys": {
+        "access:conditional": 5,
+        "hgv:conditional": 22,
+        "hov:minimum:conditional": 56,
+        "lanes:psv:backward:conditional": 35,
+        "lanes:psv:forward:conditional": 35,
+        "maxspeed:conditional": 214,
+        "motor_vehicle:conditional": 17,
+        "parking:both:fee:conditional": 1,
+        "parking:both:maxstay:conditional": 1,
+        "parking:both:restriction:conditional": 1,
+        "parking:condition:left:conditional": 3,
+        "parking:condition:left:maxstay:conditional": 3,
+        "parking:condition:left:reason:conditional": 3,
+        "parking:condition:right:conditional": 2,
+        "parking:condition:right:maxstay:conditional": 2,
+        "parking:condition:right:no_return:conditional": 2,
+        "parking:condition:right:permit:conditional": 1,
+        "parking:condition:right:reason:conditional": 2,
+        "parking:condition:right:related_law:conditional": 2,
+        "parking:left:maxstay:conditional": 2,
+        "parking:left:restriction:conditional": 7,
+        "parking:right:maxstay:conditional": 2,
+        "parking:right:restriction:conditional": 6,
+        "restriction:conditional": 1,
+        "turn:lanes:forward:conditional": 3,
+        "vehicle:conditional": 2
+      }
+    },
+    "verified_location_component_nodes": 624698
+  }
+}

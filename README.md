@@ -1,6 +1,6 @@
 # Project K MySQL
 
-Independent road-safety application with a public Citizen Portal and authenticated Government Portal. Phase 1 delivers the local foundation, historical data and three verified pilot road extracts. [Phase 1 handoff](docs/PHASE_1_HANDOFF.md)
+Independent road-safety application with a public Citizen Portal and login-free Government Portal. Phase 1 delivers the local foundation, historical data and three verified pilot road extracts. [Phase 1 handoff](docs/PHASE_1_HANDOFF.md)
 
 ## Local setup
 
@@ -17,17 +17,16 @@ python -m scripts.init_local_env
 docker compose up -d mysql
 ```
 
-The environment initializer writes independent, random local credentials into `.env` with mode 0600. Check `docker compose logs mysql` for the initial MySQL startup. Once ready, bootstrap the two schemas, migrate the operational schema, apply the runtime grants and create your own administrator.
+The environment initializer writes independent, random local credentials into `.env` with mode 0600. Check `docker compose logs mysql` for the initial MySQL startup. Once ready, bootstrap the two schemas, migrate the operational schema, apply the read and audit grants, and start the server.
 
 ```sh
 python -m scripts.bootstrap_database
 python -m scripts.migrate
 python -m scripts.bootstrap_database --runtime-grants
-python -m scripts.create_admin project-k-admin
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8018
+python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8018
 ```
 
-Open [Project K](http://127.0.0.1:8018/), [Government sign-in](http://127.0.0.1:8018/government), [Swagger](http://127.0.0.1:8018/docs) or [readiness](http://127.0.0.1:8018/api/v1/ready). The administrator command asks for a password privately. The application stores a password hash.
+Open [Project K](http://127.0.0.1:8018/), [Government Portal](http://127.0.0.1:8018/government), [Swagger](http://127.0.0.1:8018/docs) or [readiness](http://127.0.0.1:8018/api/v1/ready). Both portals open directly.
 
 ## Load approved data
 
@@ -57,9 +56,21 @@ See the geospatial report for BBBike download links, snapshot identity and refre
 
 ```sh
 python -m scripts.verify_phase1
-python -m scripts.verify_phase1 --verify-installed-data --model-artifacts /path/to/V12/data/artifacts
+python -m scripts.verify_phase1 --verify-installed-data --historical-snapshot /path/to/V12/data/historical/historical.sqlite3 \
+  --road-pbfs data/osm --model-artifacts /path/to/V12/data/artifacts
 ```
 
 The suite migrates the separate `project_k_mysql_test` database and uses it for all test writes. Full verification reads the operational MySQL schema and hashes external model files without opening the serialized estimators. For an existing compatible Chromium binary, set `PK_BROWSER_EXECUTABLE`. Set `PK_SCREENSHOTS` to save browser test captures to a chosen directory.
 
-Production deployment requires a separately managed MySQL instance, its CA certificate, dedicated credentials, HTTPS and trusted proxy configuration. Build the runtime image using `docker build -t project-k-mysql .`. See [architecture](docs/ARCHITECTURE.md), [schema](docs/DATABASE_SCHEMA.md) and [API contracts](docs/API_CONTRACTS.md).
+## Government write policy
+
+The dashboard and both portals are public. `PK_WRITE_MODE=disabled` is the default. The backend denies Government mutation requests, and Phase 1 has no CRUD handlers. To prepare a loopback-only instance for the Phase 3 local demonstration, start it with these settings.
+
+```sh
+PK_WRITE_MODE=local-demo PK_WRITE_ORIGIN=http://127.0.0.1:8018 \
+  python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8018
+```
+
+For a future private writer, configure `PK_WRITE_MODE=private-network`, an exact HTTPS `PK_WRITE_ORIGIN`, and explicit `PK_TRUSTED_WRITE_NETWORKS`. Separate the private listener from public ingress. See [Government write policy](docs/GOVERNMENT_WRITE_POLICY.md) for the deployment requirements and Phase 3 permissions.
+
+Production needs independent MySQL credentials, the database CA, and HTTPS. Build the runtime image with `docker build -t project-k-mysql .`. See [architecture](docs/ARCHITECTURE.md), [schema](docs/DATABASE_SCHEMA.md) and [API contracts](docs/API_CONTRACTS.md).

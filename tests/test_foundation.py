@@ -10,7 +10,7 @@ import pytest
 from backend.config import ROOT, Settings
 from backend.database.connection import transaction
 from backend.main import create_app
-from backend.services.revisions import add_audit, add_revision
+from backend.services.revisions import ChangeActor, add_audit, add_revision
 from scripts.import_history import INSERT_ACCIDENT, coordinates, normalized_severity
 from scripts.migrate import migrate
 
@@ -18,13 +18,14 @@ from scripts.migrate import migrate
 def test_pages_openapi_and_health():
     with TestClient(create_app()) as client:
         for path, label in (("/", "Road safety, informed by history"), ("/citizen", "Citizen Portal"),
-                            ("/government", "Staff sign-in"), ("/css/site.css", "background"),
-                            ("/js/government.js", "/auth/login"), ("/docs", "Swagger UI")):
+                            ("/government", "Historical accident dataset"), ("/css/site.css", "background"),
+                            ("/js/government.js", "/government/dataset-revision"), ("/docs", "Swagger UI")):
             response = client.get(path)
             assert response.status_code == 200
             assert label in response.text
         schema = client.get("/api/v1/openapi.json").json()
-        assert "/api/v1/government/auth/login" in schema["paths"]
+        assert "/api/v1/government/dataset-revision" in schema["paths"]
+        assert all("/auth/" not in path for path in schema["paths"])
         assert "/api/v1/routes" not in schema["paths"]
         assert client.get("/api/v1/health").json() == {"status": "ok"}
         assert client.get("/.env").status_code == 404
@@ -96,9 +97,18 @@ def test_accident_constraints_and_atomic_audit(test_database):
             with pytest.raises(pymysql.MySQLError) as invalid:
                 db.execute(statement, ("AA", city, marker + "bad-latitude", "Unknown", 91, rev))
             assert invalid.value.args[0] == 3819
-            add_audit(db, "fixture", "accidents", entity_id=marker, revision_id=rev)
-            db.execute("SELECT COUNT(*) AS n FROM audit_logs WHERE entity_id=%s", (marker,))
-            assert db.fetchone()["n"] == 1
+            db.execute("""UPDATE accidents SET deleted_at=UTC_TIMESTAMP(6), version=version+1
+                          WHERE source_id=%s AND version=%s AND deleted_at IS NULL""", (marker, 1))
+            assert db.rowcount == 1
+            db.execute("UPDATE accidents SET version=version+1 WHERE source_id=%s AND version=%s", (marker, 1))
+            assert db.rowcount == 0
+            add_audit(db, "fixture", "accidents", entity_id=marker, revision_id=rev,
+                      actor=ChangeActor.ANONYMOUS_LOCAL_DEMO, details={"actor_kind": "ignored"})
+            db.execute("""SELECT a.actor_id, r.actor_id AS revision_actor,
+                          JSON_UNQUOTE(JSON_EXTRACT(a.details, '$.actor_kind')) AS actor_kind
+                          FROM audit_logs a JOIN dataset_revisions r ON r.id=a.revision_id
+                          WHERE a.entity_id=%s""", (marker,))
+            assert db.fetchone() == {"actor_id": None, "revision_actor": None, "actor_kind": "anonymous_local_demo"}
             raise RuntimeError("rollback fixture")
     with transaction(test_database) as db:
         for table, key in (("accidents", "source_id"), ("dataset_revisions", "source_version"),
@@ -115,14 +125,16 @@ def test_append_only_runtime_grants():
         db.execute("SHOW GRANTS")
         grants = [next(iter(row.values())) for row in db]
     audit = [grant for grant in grants if "audit_logs" in grant]
-    assert len(audit) == 1 and audit[0].startswith("GRANT INSERT ")
-    assert not any("UPDATE" in grant or "ALL PRIVILEGES" in grant for grant in grants)
+    assert len(audit) == 1 and audit[0].startswith("GRANT SELECT, INSERT ")
+    assert not any(word in grant for word in ("UPDATE", "DELETE", "ALL PRIVILEGES", "government_sessions")
+                   for grant in grants)
+    assert not any("project_k_mysql`.*" in grant for grant in grants)
 
 
 def test_stack_compliance_and_origin():
     requirements = (ROOT / "requirements.txt").read_text().lower()
-    assert all(name in requirements for name in ("fastapi", "pymysql", "uvicorn", "argon2-cffi"))
-    assert not any(name in requirements for name in ("flask", "django", "duckdb", "psycopg", "sqlite", "pymongo", "osmium"))
+    assert all(name in requirements for name in ("fastapi", "pymysql", "uvicorn", "python-dotenv"))
+    assert not any(name in requirements for name in ("flask", "django", "duckdb", "psycopg", "sqlite", "pymongo", "osmium", "argon2"))
     assert not list((ROOT / "frontend").rglob("package.json"))
     assert not any("sqlite3" in path.read_text() for path in (ROOT / "backend").rglob("*.py"))
     remotes = subprocess.check_output(("git", "remote"), cwd=ROOT, text=True).split()

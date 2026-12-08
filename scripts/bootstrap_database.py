@@ -27,19 +27,24 @@ def main():
             db.execute("CREATE USER IF NOT EXISTS %s@'%%' IDENTIFIED BY %s", (account, password))
         db.execute("GRANT ALL ON project_k_mysql.* TO 'project_k_migrator'@'%'")
         db.execute("GRANT ALL ON project_k_mysql_test.* TO 'project_k_test'@'%'")
-        db.execute("GRANT SELECT ON project_k_mysql.* TO 'project_k_app'@'%'")
     print("Dedicated operational and test schemas provisioned")
 
 
-def grant_runtime_writes():
+def configure_runtime_grants():
     settings = Settings.from_env()
     if settings.host != "127.0.0.1" or settings.port != 33306 or settings.production:
         raise SystemExit("Runtime grant helper targets the dedicated local MySQL instance")
     root = replace(settings, username="root", password=os.getenv("MYSQL_ROOT_PASSWORD", ""))
     with connect(root, database=False) as connection, connection.cursor() as db:
-        db.execute("GRANT INSERT, DELETE ON project_k_mysql.government_sessions TO 'project_k_app'@'%'")
+        tables = ("schema_migrations", "dataset_revisions", "audit_logs", "accidents", "states",
+                  "cities", "severity_categories", "locations", "road_extracts", "road_nodes",
+                  "road_edges", "road_restrictions", "ml_model_versions", "ml_fitted_history")
+        for table in tables:
+            db.execute(f"GRANT SELECT ON project_k_mysql.{table} TO 'project_k_app'@'%'")
         db.execute("GRANT INSERT ON project_k_mysql.audit_logs TO 'project_k_app'@'%'")
-    print("Runtime session and audit grants applied")
+        db.execute("REVOKE IF EXISTS SELECT ON project_k_mysql.* FROM 'project_k_app'@'%'")
+        db.execute("REVOKE IF EXISTS INSERT, DELETE ON project_k_mysql.government_sessions FROM 'project_k_app'@'%'")
+    print("Runtime read and audit grants applied. Legacy session writes revoked.")
 
 
 if __name__ == "__main__":
@@ -48,6 +53,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime-grants", action="store_true")
     if parser.parse_args().runtime_grants:
-        grant_runtime_writes()
+        configure_runtime_grants()
     else:
         main()

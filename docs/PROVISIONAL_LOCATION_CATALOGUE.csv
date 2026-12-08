@@ -1,0 +1,123 @@
+state,city,name,source_name,source_id,latitude,longitude,road_node,snap_distance_m,boundary_distance_m,status,reason
+CA,Los Angeles,7th Street/Metro Center,OpenStreetMap,node/268372325,34.0486587,-118.258743,122855831,5.52,10944.87,recommended,Verified source and connected road snap
+CA,Los Angeles,América Tropical Interpretative Center,OpenStreetMap,node/8406712222,34.0576322,-118.2381617,4073984996,24.06,9050.12,recommended,Verified source and connected road snap
+CA,Los Angeles,Chinatown,OpenStreetMap,node/5362685533,34.0637846,-118.235871,9934794247,24.36,8831.31,recommended,Verified source and connected road snap
+CA,Los Angeles,Chinese American Museum,OpenStreetMap,node/2406454289,34.0557136,-118.2392117,1614922964,31.93,9113.4,recommended,Verified source and connected road snap
+CA,Los Angeles,Civic Center/Grand Park,OpenStreetMap,node/6135688782,34.0548968,-118.2460939,4020471080,19.59,9759.94,recommended,Verified source and connected road snap
+CA,Los Angeles,Dataland,OpenStreetMap,node/13952618014,34.0546008,-118.2488329,4020471077,55.28,9981.71,recommended,Verified source and connected road snap
+CA,Los Angeles,East Wind Foundation,OpenStreetMap,node/14272234035,34.0614654,-118.2398399,683068133,31.3,9222.9,recommended,Verified source and connected road snap
+CA,Los Angeles,Echo Park Branch Los Angeles Public Library,OpenStreetMap,node/368169795,34.0671091,-118.2574018,13049344154,51.45,10851.69,recommended,Verified source and connected road snap
+CA,Los Angeles,Elsanto Nino Community Center,OpenStreetMap,node/368173228,34.0252909,-118.261463,2613066277,16.94,11203.86,recommended,Verified source and connected road snap
+CA,Los Angeles,FIDM Museum And Galleries,OpenStreetMap,node/543990301,34.0439582,-118.260267,9662690901,42.95,11061.3,recommended,Verified source and connected road snap
+CA,Los Angeles,Gallery at REDCAT,OpenStreetMap,node/4253186546,34.0550448,-118.250457,1966359034,20.65,10177.04,recommended,Verified source and connected road snap
+CA,Los Angeles,Go For Broke National Education Center,OpenStreetMap,node/10138374546,34.0494498,-118.2392433,1437216552,19.7,9149.35,recommended,Verified source and connected road snap
+CA,Los Angeles,Grammy Museum,OpenStreetMap,node/470897671,34.0446975,-118.2646054,4020457880,28.75,11453.07,recommended,Verified source and connected road snap
+CA,Los Angeles,Grand Avenue Arts/Bunker Hill,OpenStreetMap,node/6215061051,34.0549665,-118.251427,10570168751,21.22,10269.59,recommended,Verified source and connected road snap
+CA,Los Angeles,Grand/LATTC,OpenStreetMap,node/1866577837,34.0331172,-118.2692364,6487490649,15.58,11902.08,recommended,Verified source and connected road snap
+CA,Los Angeles,Historic Broadway,OpenStreetMap,node/6219631004,34.0520767,-118.246531,5055416199,21.61,9809.55,recommended,Verified source and connected road snap
+CA,Los Angeles,Italian American Museum of Los Angeles,OpenStreetMap,node/8406622413,34.0579753,-118.2377826,13406952017,24.89,9029.8,recommended,Verified source and connected road snap
+CA,Los Angeles,J-Town Senior Connection,OpenStreetMap,node/1435012195,34.0495853,-118.2395246,123480118,23.72,9163.63,recommended,Verified source and connected road snap
+CA,Los Angeles,LA Plaza De Culturas Y Artes,OpenStreetMap,node/4297597656,34.0564211,-118.239796,6787807659,22.2,9186.43,recommended,Verified source and connected road snap
+CA,Los Angeles,LATTC/Ortho Institute,OpenStreetMap,node/2193435039,34.0291645,-118.2735701,4835549608,22.32,12308.96,recommended,Verified source and connected road snap
+CA,Los Angeles,LAX FlyAway airport shuttle,OpenStreetMap,node/12372582101,34.0547159,-118.2333381,268372447,109.44,8496.52,review,Road snap exceeds 100 metres
+CA,Los Angeles,"La Plaza United Methodist Church, Museum of Social Justice",OpenStreetMap,node/8406712243,34.0569975,-118.2381692,4408522487,57.59,9036.0,recommended,Verified source and connected road snap
+CA,Los Angeles,Little Tokyo/Arts District,OpenStreetMap,node/7365824840,34.0488626,-118.238748,6389146881,39.43,9063.17,recommended,Verified source and connected road snap
+CA,Los Angeles,Los Angeles Union Station,OpenStreetMap,node/268547062,34.0558624,-118.2342859,,,,unsupported,No eligible road node within 150 metres
+CA,Los Angeles,Patsaouras Transit Plaza,OpenStreetMap,node/472433033,34.0552141,-118.2331657,268372447,87.92,8496.52,recommended,Verified source and connected road snap
+CA,Los Angeles,Pershing Square,OpenStreetMap,node/268371846,34.0496322,-118.2510126,3297577561,3.14,10225.27,recommended,Verified source and connected road snap
+CA,Los Angeles,Pico,OpenStreetMap,node/2199141362,34.0406717,-118.2661915,9202286903,10.11,11631.94,recommended,Verified source and connected road snap
+CA,Los Angeles,Pico/Aliso,OpenStreetMap,node/5362776649,34.0476438,-118.226016,4020160777,30.25,7895.48,recommended,Verified source and connected road snap
+CA,Los Angeles,San Pedro Street,OpenStreetMap,node/1866577830,34.0270236,-118.2559563,7138691627,8.71,10679.73,recommended,Verified source and connected road snap
+CA,Los Angeles,Sepulveda House Museum,OpenStreetMap,node/10683947956,34.0575628,-118.238018,4073984996,36.88,9050.12,recommended,Verified source and connected road snap
+CA,Los Angeles,Southern California Institute of Architecture,OpenStreetMap,node/358858290,34.0431787,-118.2328067,8567514471,17.57,8534.43,recommended,Verified source and connected road snap
+CA,Los Angeles,Sunday Assembly Los Angeles,OpenStreetMap,node/14361006931,34.0726063,-118.2746302,14173222905,18.87,12398.98,recommended,Verified source and connected road snap
+CA,Los Angeles,Tamal Museum,OpenStreetMap,node/4837730309,34.0407317,-118.2630957,9651508494,41.61,11341.17,recommended,Verified source and connected road snap
+CA,Los Angeles,The Institute for Art and Olfaction,OpenStreetMap,node/12697378566,34.0656154,-118.2385854,5322500506,41.11,9039.95,recommended,Verified source and connected road snap
+CA,Los Angeles,The Latino Museum,OpenStreetMap,node/543989911,34.0469182,-118.2498453,8243567525,36.8,10154.83,recommended,Verified source and connected road snap
+CA,Los Angeles,The Loved One,OpenStreetMap,node/14167904333,34.0681447,-118.2618531,4020110295,30.15,11197.75,recommended,Verified source and connected road snap
+CA,Los Angeles,The Unicorn Museum,OpenStreetMap,node/11998034905,34.0406333,-118.2660432,9202286903,22.56,11631.94,recommended,Verified source and connected road snap
+CA,Los Angeles,UCLA Downtown,OpenStreetMap,node/12119928687,34.0482667,-118.2493269,9480316573,37.84,10036.29,recommended,Verified source and connected road snap
+CA,Los Angeles,Union Station,OpenStreetMap,node/5362648027,34.055915,-118.2347667,,,,unsupported,No eligible road node within 150 metres
+CA,Los Angeles,Union Station,OpenStreetMap,node/5404056389,34.056135,-118.234856,268546655,143.96,8730.2,review,Road snap exceeds 100 metres
+CA,Los Angeles,Welcome Pavilion,OpenStreetMap,node/13406701480,34.066795,-118.2332392,614016825,48.46,8548.46,recommended,Verified source and connected road snap
+CA,Los Angeles,Westlake/MacArthur Park,OpenStreetMap,node/6217648791,34.05674,-118.2754786,6787587471,34.29,12464.07,recommended,Verified source and connected road snap
+CO,Fort Collins,Allicar Museum,OpenStreetMap,node/8835191333,40.5694177,-105.0747239,8909498549,62.55,5748.17,recommended,Verified source and connected road snap
+CO,Fort Collins,Avenir Museum,OpenStreetMap,node/8835191335,40.5689419,-105.07386,51127791,28.73,5814.21,recommended,Verified source and connected road snap
+CO,Fort Collins,Avery House,OpenStreetMap,node/5999507786,40.5873876,-105.082183,11716714718,31.13,3753.27,recommended,Verified source and connected road snap
+CO,Fort Collins,City Park,OpenStreetMap,node/3625965799,40.5852206,-105.103568,51251810,13.59,3977.86,recommended,Verified source and connected road snap
+CO,Fort Collins,Mountain & Howes,OpenStreetMap,node/3625965800,40.5870548,-105.0813,7046224502,9.05,3768.39,recommended,Verified source and connected road snap
+CO,Fort Collins,Mountain & Shields,OpenStreetMap,node/3781003103,40.5870943,-105.093297,51176690,29.76,3777.07,recommended,Verified source and connected road snap
+CO,Fort Collins,Museo de las Tres Colonias,OpenStreetMap,node/7550437261,40.5933846,-105.056597,51157855,23.08,3057.39,recommended,Verified source and connected road snap
+CO,Fort Collins,Splash Youth,OpenStreetMap,node/6450729682,40.5498858,-105.078013,8981783151,61.11,6984.17,recommended,Verified source and connected road snap
+CO,Fort Collins,The BIPOC Alliance,OpenStreetMap,node/14042157770,40.5860336,-105.0782222,50879562,49.38,3934.25,recommended,Verified source and connected road snap
+IL,Chicago,Adams/Wabash,OpenStreetMap,node/258940060,41.8796269,-87.6261185,9710044186,2.1,9614.61,recommended,Verified source and connected road snap
+IL,Chicago,Adler University,OpenStreetMap,node/13482107013,41.882406,-87.6291683,2391027639,20.87,9885.66,recommended,Verified source and connected road snap
+IL,Chicago,American Writers Museum,OpenStreetMap,node/5169949885,41.8855608,-87.6249909,10889497246,29.54,9537.99,recommended,Verified source and connected road snap
+IL,Chicago,Casa Michoacán,OpenStreetMap,node/13513563466,41.8587291,-87.6606404,5492668807,19.43,12456.46,recommended,Verified source and connected road snap
+IL,Chicago,Cermak-Chinatown,OpenStreetMap,node/2025084473,41.8538308,-87.6311761,2014429586,51.62,10087.74,recommended,Verified source and connected road snap
+IL,Chicago,Cermak-McCormick Place,OpenStreetMap,node/3341016000,41.852635,-87.6264217,6036409755,17.5,9636.51,recommended,Verified source and connected road snap
+IL,Chicago,Chicago,OpenStreetMap,node/1894033187,41.8966356,-87.6281877,27440586,5.1,9784.04,recommended,Verified source and connected road snap
+IL,Chicago,Chicago,OpenStreetMap,node/5349571275,41.8958413,-87.6356943,9332311413,19.0,10402.75,recommended,Verified source and connected road snap
+IL,Chicago,Chicago,OpenStreetMap,node/736035818,41.8962116,-87.6553278,9921814673,5.06,12025.2,recommended,Verified source and connected road snap
+IL,Chicago,Chicago Architecture Center,OpenStreetMap,node/6423952898,41.8880131,-87.6236228,257164336,20.48,9408.69,recommended,Verified source and connected road snap
+IL,Chicago,Chicago Board of Trade Building Museum,OpenStreetMap,node/12990167037,41.8779887,-87.6320684,9913425879,18.02,10110.97,recommended,Verified source and connected road snap
+IL,Chicago,Chicago Children's Museum,OpenStreetMap,node/7874287865,41.891472,-87.6092029,6939664370,71.44,8279.11,recommended,Verified source and connected road snap
+IL,Chicago,Chicago Sports Museum,OpenStreetMap,node/10873137225,41.8980264,-87.6220778,11114752173,35.05,9258.57,recommended,Verified source and connected road snap
+IL,Chicago,Chicago Union Station,OpenStreetMap,node/5073776567,41.8786411,-87.6390928,11061908879,44.95,10732.71,recommended,Verified source and connected road snap
+IL,Chicago,Chicago-Kent College of Law,OpenStreetMap,node/354233512,41.8788616,-87.6420986,4226924662,36.09,10963.7,recommended,Verified source and connected road snap
+IL,Chicago,Children's Museum of Art and Social Justice,OpenStreetMap,node/12060493283,41.8550932,-87.6463776,4332573290,16.34,11310.13,recommended,Verified source and connected road snap
+IL,Chicago,Clark/Division,OpenStreetMap,node/1894033196,41.9039037,-87.6321872,11837714832,1.85,10113.75,recommended,Verified source and connected road snap
+IL,Chicago,Clark/Lake,OpenStreetMap,node/13816179869,41.8857441,-87.6327419,9913425902,7.75,10153.12,recommended,Verified source and connected road snap
+IL,Chicago,Clark/Lake,OpenStreetMap,node/258940066,41.8857528,-87.6313736,10929757063,3.74,10051.26,recommended,Verified source and connected road snap
+IL,Chicago,Clinton,OpenStreetMap,node/258281897,41.8756041,-87.6410008,5869436796,16.74,10847.47,recommended,Verified source and connected road snap
+IL,Chicago,Clinton,OpenStreetMap,node/258942193,41.8857256,-87.6418654,11841529428,15.35,10900.78,recommended,Verified source and connected road snap
+IL,Chicago,Color Factory,OpenStreetMap,node/10945307458,41.8783753,-87.6358062,5821552812,42.15,10386.21,recommended,Verified source and connected road snap
+IL,Chicago,Dr. Sun Yat Sen Museum,OpenStreetMap,node/14103710907,41.8515309,-87.6318577,2813507889,11.48,10104.4,recommended,Verified source and connected road snap
+IL,Chicago,Grand,OpenStreetMap,node/258281908,41.8913772,-87.6478613,12056499968,2.52,11411.4,recommended,Verified source and connected road snap
+IL,Chicago,Grand,OpenStreetMap,node/6939681043,41.892027,-87.6280919,4428028429,29.02,9773.6,recommended,Verified source and connected road snap
+IL,Chicago,Halsted Street,OpenStreetMap,node/482809449,41.8604155,-87.6473136,2389116126,45.49,11326.15,recommended,Verified source and connected road snap
+IL,Chicago,Harold Washington Library-State/Van Buren,OpenStreetMap,node/258940057,41.8769158,-87.6289437,9913425818,8.41,9839.4,recommended,Verified source and connected road snap
+IL,Chicago,Harrison,OpenStreetMap,node/258294724,41.8731127,-87.6275552,2565193688,4.61,9729.05,recommended,Verified source and connected road snap
+IL,Chicago,IIT Institute of Design,OpenStreetMap,node/1924394912,41.8888273,-87.6328104,11831465973,14.74,10152.74,recommended,Verified source and connected road snap
+IL,Chicago,IIT Stuart School of Business,OpenStreetMap,node/1619741019,41.8791013,-87.6421093,4226924672,34.96,10965.04,recommended,Verified source and connected road snap
+IL,Chicago,Jackson,OpenStreetMap,node/258296742,41.878227,-87.627698,27440221,1.81,9744.24,recommended,Verified source and connected road snap
+IL,Chicago,Jackson,OpenStreetMap,node/289821023,41.8781861,-87.6293041,27440223,1.34,9876.32,recommended,Verified source and connected road snap
+IL,Chicago,John M. Flaxman Library,OpenStreetMap,node/10141193619,41.8810135,-87.6256932,13906012134,22.82,9573.16,recommended,Verified source and connected road snap
+IL,Chicago,LaSalle,OpenStreetMap,node/853530314,41.8756145,-87.6312402,1274393585,8.7,10039.48,recommended,Verified source and connected road snap
+IL,Chicago,LaSalle Street Station,OpenStreetMap,node/7130113697,41.8753148,-87.6322173,705766185,37.11,10148.4,recommended,Verified source and connected road snap
+IL,Chicago,LaSalle/Van Buren,OpenStreetMap,node/258940056,41.8768826,-87.6313905,1884311450,8.04,10042.34,recommended,Verified source and connected road snap
+IL,Chicago,Lake,OpenStreetMap,node/1894018275,41.8845265,-87.6278971,10929181418,3.29,9760.56,recommended,Verified source and connected road snap
+IL,Chicago,Loyola University Museum of Art,OpenStreetMap,node/3660898208,41.8973289,-87.6250576,9318936103,23.5,9506.83,recommended,Verified source and connected road snap
+IL,Chicago,McCormick Bridgehouse & Chicago River Museum,OpenStreetMap,node/3572913469,41.8884954,-87.6246857,7003189303,14.63,9482.57,recommended,Verified source and connected road snap
+IL,Chicago,McCormick Place,OpenStreetMap,node/1325582557,41.851689,-87.6164754,287273214,121.99,8940.9,review,Road snap exceeds 100 metres
+IL,Chicago,McCormick Place North Pick-up/Drop-off,OpenStreetMap,node/14161526757,41.8522507,-87.6129404,9451526241,3.84,8527.44,recommended,Verified source and connected road snap
+IL,Chicago,McCormick Place North Pick-up/Drop-off,OpenStreetMap,node/7185001547,41.8526489,-87.6156066,14160414247,58.34,,unsupported,Outside verified catalogue component
+IL,Chicago,Merchandise Mart,OpenStreetMap,node/5349574577,41.8888417,-87.6340039,6991264633,1.82,10265.57,recommended,Verified source and connected road snap
+IL,Chicago,Metro Achievement Center,OpenStreetMap,node/12061664116,41.8773601,-87.6497352,12083287393,32.56,11553.25,recommended,Verified source and connected road snap
+IL,Chicago,Millennium Station,OpenStreetMap,node/5746145313,41.884409,-87.6236902,11254807438,6.46,9416.37,recommended,Verified source and connected road snap
+IL,Chicago,Money Museum,OpenStreetMap,node/2979738790,41.87833,-87.632568,9913425876,25.24,10133.41,recommended,Verified source and connected road snap
+IL,Chicago,Monroe,OpenStreetMap,node/258296743,41.8807789,-87.6277387,27446709,3.17,9749.17,recommended,Verified source and connected road snap
+IL,Chicago,Monroe,OpenStreetMap,node/289821002,41.8807318,-87.6293863,28289857,3.14,9881.57,recommended,Verified source and connected road snap
+IL,Chicago,Morgan,OpenStreetMap,node/1762400891,41.8856107,-87.6515093,9708109233,13.32,11701.17,recommended,Verified source and connected road snap
+IL,Chicago,Museum Campus/11th Street,OpenStreetMap,node/706971968,41.8689956,-87.6216823,5826802990,100.47,9151.45,review,Road snap exceeds 100 metres
+IL,Chicago,Museum of Broadcast Communications,OpenStreetMap,node/13656590196,41.8846038,-87.6393207,7488617085,26.66,10685.55,recommended,Verified source and connected road snap
+IL,Chicago,Museum of Illusions,OpenStreetMap,node/8978674855,41.8830605,-87.626843,5860555087,25.39,9686.7,recommended,Verified source and connected road snap
+IL,Chicago,North/Clybourn,OpenStreetMap,node/7758428036,41.9105593,-87.6490089,2903243959,1.18,11504.07,recommended,Verified source and connected road snap
+IL,Chicago,Northwestern University Law Library,OpenStreetMap,node/368067602,41.8965181,-87.6173152,14070616350,34.64,8852.03,recommended,Verified source and connected road snap
+IL,Chicago,Ogilvie Transportation Center,OpenStreetMap,node/7130113698,41.8837873,-87.6405272,9504256373,69.44,10867.88,recommended,Verified source and connected road snap
+IL,Chicago,Polish Museum of America,OpenStreetMap,node/3652936567,41.8996737,-87.66105,9789248581,14.39,12490.97,recommended,Verified source and connected road snap
+IL,Chicago,Pritzker Military Museum & Library,OpenStreetMap,node/10958109386,41.8806197,-87.6246632,10958109357,15.91,9477.08,recommended,Verified source and connected road snap
+IL,Chicago,Quincy,OpenStreetMap,node/258940052,41.8787419,-87.6337584,262184215,1.46,10246.61,recommended,Verified source and connected road snap
+IL,Chicago,Racine,OpenStreetMap,node/258026055,41.8758936,-87.6594131,1639966982,65.54,12379.39,recommended,Verified source and connected road snap
+IL,Chicago,Richard H. Driehaus Museum,OpenStreetMap,node/4060205627,41.8942846,-87.6265031,1977370494,24.55,9666.57,recommended,Verified source and connected road snap
+IL,Chicago,Roosevelt,OpenStreetMap,node/3219617154,41.8684308,-87.6274802,4334495401,57.4,9731.33,recommended,Verified source and connected road snap
+IL,Chicago,Roosevelt,OpenStreetMap,node/6509194108,41.8674355,-87.6266528,5913511211,10.73,9650.31,recommended,Verified source and connected road snap
+IL,Chicago,Sedgwick,OpenStreetMap,node/7758428037,41.9104099,-87.6387688,12333419154,17.28,10638.38,recommended,Verified source and connected road snap
+IL,Chicago,Soldier Field Pick-up/Drop-off,OpenStreetMap,node/7185001546,41.858367,-87.6178398,287271898,73.14,8907.68,recommended,Verified source and connected road snap
+IL,Chicago,The Museum of Contemporary Photography,OpenStreetMap,node/3744841481,41.8742073,-87.6245139,2787305620,23.19,9465.85,recommended,Verified source and connected road snap
+IL,Chicago,UIC-Halsted,OpenStreetMap,node/258026049,41.8754875,-87.6496998,7282826620,95.16,11552.55,recommended,Verified source and connected road snap
+IL,Chicago,Van Buren Street,OpenStreetMap,node/5746145563,41.8769281,-87.6229217,27440241,75.26,9409.83,recommended,Verified source and connected road snap
+IL,Chicago,WNDR Museum,OpenStreetMap,node/12083308239,41.880525,-87.6559982,5492705646,77.07,12011.96,recommended,Verified source and connected road snap
+IL,Chicago,Washington,OpenStreetMap,node/289820702,41.8832522,-87.6294604,28290277,3.08,9887.18,recommended,Verified source and connected road snap
+IL,Chicago,Washington/Wabash,OpenStreetMap,node/5091005359,41.8825121,-87.6262113,10732478357,13.28,9620.08,recommended,Verified source and connected road snap
+IL,Chicago,Washington/Wells,OpenStreetMap,node/258940051,41.8824096,-87.6338517,10922694274,4.91,10253.87,recommended,Verified source and connected road snap

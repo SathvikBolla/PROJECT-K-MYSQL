@@ -33,9 +33,13 @@ erDiagram
 | `road_extracts` | One staged graph per city, with a digest, revision and input bounds. |
 | `road_nodes`, `road_edges` | Extract ID and OSM IDs anchor stable segment identity and both references. Edge indexes cover both directions. The geometry column is a MySQL `LINESTRING` with longitude as X and latitude as Y. Node and accident composite coordinate indexes support bounding-box filters. |
 | `road_restrictions` | Source OSM relation ID, members and restriction tags. Used later to enforce maneuvers. |
-| `government_users`, `government_roles`, `government_sessions` | Staff identities, role codes and hashed, expiring sessions. |
-| `audit_logs`, `dataset_revisions` | Append-only session and import audit history, and ordered data revisions. The runtime account lacks audit update and delete privileges. |
+| `government_users`, `government_roles`, `government_sessions` | Legacy staff identities, role codes and historical session storage retained by the original migrations. The runtime account has no table grants for these tables. |
+| `audit_logs`, `dataset_revisions` | Append-only import and change history, including any legacy session events, and ordered data revisions. The runtime account lacks audit update and delete privileges. |
 | `ml_model_versions`, `ml_fitted_history` | Frozen artifact identity and byte-exact lookup keys plus signed integer timestamps, tie-break ordinal and statistics. Key order supports searching backward by availability and ordinal. The fitted rows are reserved for Phase 4. |
 | `schema_migrations` | Applied filenames and contents digests. |
 
 Future accident updates should bind `WHERE id = ? AND version = ?` using driver placeholders, increment the version in SQL and inspect affected rows. Write the revision and audit entry through the same cursor and transaction as the update. The historical import writes one revision for the release in the same transaction as the batch and accounting results.
+
+## Login-free attribution
+
+Existing staff foreign keys and migrations are retained to preserve the operational database and legacy audit references. New system or permitted anonymous events store a null staff ID and the explicit actor kind in `audit_logs.details.actor_kind`. Their revision joins through `audit_logs.revision_id`. The current accident creation check still requires a staff FK for the legacy Government origin. Phase 3 must add a non-destructive migration that replaces this legacy attribution requirement with verified revision and audit provenance, and adds equivalent location version and soft-deletion behavior. Existing accident validation, uniqueness, optimistic version, and soft deletion fields are preserved.

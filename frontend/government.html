@@ -18,25 +18,13 @@
   <main id="main" class="wrap">
     <div class="hero compact">
       <h1>Government Portal</h1>
-      <p>Sign in to access the authorized road safety workspace.</p>
+      <p>Review historical accident data for road safety planning.</p>
     </div>
     <section class="panel single">
-      <noscript><p>Enable JavaScript to sign in.</p></noscript>
-      <form id="login" method="post" hidden>
-        <h2>Staff sign-in</h2>
-        <label for="username">Username</label>
-        <input id="username" name="username" autocomplete="username" required maxlength="64">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
-        <button class="action primary" type="submit">Sign in</button>
-      </form>
-      <div id="session" hidden>
-        <h2 id="identity" tabindex="-1"></h2>
-        <p id="revision"></p>
-        <p>The spatial dashboard and accident management are pending.</p>
-        <button id="logout" class="action secondary" type="button">Sign out</button>
-      </div>
-      <p id="status" role="status" aria-live="polite"></p>
+      <h2>Historical accident dataset</h2>
+      <p id="revision" role="status"></p>
+      <noscript><p>Enable JavaScript to check the latest dataset revision.</p></noscript>
+      <p>The spatial dashboard and accident management are pending.</p>
     </section>
   </main>
   <footer class="wrap foot">Project K · Historical road safety</footer>
