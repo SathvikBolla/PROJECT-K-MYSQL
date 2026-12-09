@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from pymysql import MySQLError
 
-from backend.database.connection import transaction
+from backend.database.connection import read_snapshot, transaction
 from backend.routing.catalogue import CITY_SQL, coverage, eligible, pilot_city
 from backend.routing.engine import RoutingLimit, Trip, alternatives, route_metrics
 from backend.routing.evidence import CORRIDOR, current_revision, evaluate, summary
@@ -31,18 +31,26 @@ class RouteBodyLimit:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http" or scope["method"] != "POST" or scope["path"].rstrip("/") != "/api/v1/routes/compare":
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        path = scope["path"].rstrip("/")
+        if scope["method"] == "POST" and path == "/api/v1/routes/compare":
+            limit = 2048
+        elif scope["method"] in {"POST", "PUT", "PATCH", "DELETE"} and path.startswith("/api/v1/government/"):
+            limit = 16384
+        else:
             return await self.app(scope, receive, send)
         body = bytearray()
         while True:
             message = await receive()
             if message["type"] != "http.request":
                 return
-            body.extend(message.get("body", b""))
-            if len(body) > 2048:
-                response = JSONResponse({"code": "request_too_large", "message": "Route request exceeds 2048 bytes",
+            chunk = message.get("body", b"")
+            if len(body) + len(chunk) > limit:
+                response = JSONResponse({"code": "request_too_large", "message": f"Request exceeds {limit} bytes",
                                          "requestId": scope["state"]["request_id"]}, status_code=413)
                 return await response(scope, receive, send)
+            body.extend(chunk)
             if not message.get("more_body"):
                 break
         replied = False
@@ -193,6 +201,8 @@ def compare_routes(request, query):
     if query.origin_id == query.destination_id:
         raise HTTPException(422, "Choose different pickup and destination locations")
     with transaction(settings) as db:
+        read_snapshot(db)
+        selection_revision = current_revision(db)
         city = require_city(db, query.city_id)
         if coverage(city) == "unavailable":
             raise HTTPException(422, "Native routing is unavailable in this city")
@@ -228,6 +238,8 @@ def compare_routes(request, query):
         with transaction(settings) as db:
             revision = current_revision(db)
         evidence = [("unavailable", []) for _ in routes]
+    if revision != selection_revision:
+        raise HTTPException(409, "The dataset changed during comparison. Find routes again.")
     for route, (status, rows) in zip(routes, evidence):
         route["historical"] = summary(status, rows, route["distance_m"])
         service(request).save(route["id"], revision, (status, rows))

@@ -15,13 +15,16 @@ from backend.config import ROOT
 
 
 @contextmanager
-def web_server(settings):
+def web_server(settings, *, writable=False):
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
     env = dict(os.environ, PK_DB_NAME=settings.database, PK_DB_USER=settings.username,
                PK_DB_PASSWORD=settings.password, PK_ENV="test", PK_WRITE_MODE="disabled")
+    if writable:
+        env.update(PK_WRITE_MODE="local-demo", PK_WRITE_ORIGIN=url,
+                   PK_WRITER_USER=settings.writer_username, PK_WRITER_PASSWORD=settings.writer_password)
     with subprocess.Popen([sys.executable, "-m", "uvicorn", "backend.main:app", "--no-proxy-headers", "--port", str(port)],
                           cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as process:
         try:
@@ -78,9 +81,9 @@ def test_portals_in_chromium(browser_run, tmp_path, width, height):
             expect(page.get_by_role("heading", level=1)).to_have_text("Citizen Portal")
             capture("citizen")
             page.get_by_role("link", name="Government", exact=True).click()
-            expect(page.get_by_role("heading", level=2)).to_have_text("Historical accident dataset")
+            expect(page.get_by_role("heading", name="Historical Spatial Dashboard", exact=True)).to_be_visible()
         assert revision.value.ok
-        expect(page.get_by_role("status")).to_have_text("The accident dataset is pending.")
+        expect(page.locator("#revision")).to_have_text("The accident dataset is pending.")
         capture("government")
         assert not any("authorization" in request.headers or "/auth/" in request.url for request in requests)
         assert page.evaluate("localStorage.length + sessionStorage.length") == 0

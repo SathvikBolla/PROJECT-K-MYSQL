@@ -1,5 +1,5 @@
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -16,10 +16,12 @@ class Settings:
     port: int
     database: str
     username: str
-    password: str
+    password: str = field(repr=False)
     tls_ca: str
     production: bool
     write_policy: WritePolicy
+    writer_username: str = ""
+    writer_password: str = field(default="", repr=False)
 
     @classmethod
     def from_env(cls):
@@ -27,7 +29,7 @@ class Settings:
         if environment not in {"development", "production", "test"}:
             raise ValueError("Unsupported PK_ENV")
         database = os.getenv("PK_DB_NAME", "project_k_mysql")
-        if database not in {"project_k_mysql", "project_k_mysql_test"}:
+        if database not in {"project_k_mysql", "project_k_mysql_test", "project_k_mysql_demo"}:
             raise ValueError("Use a dedicated Project K MySQL schema")
         production = environment == "production"
         write_policy = WritePolicy.configure(
@@ -45,4 +47,6 @@ class Settings:
             os.getenv("PK_DB_TLS_CA", ""),
             production,
             write_policy,
+            os.getenv("PK_WRITER_USER", ""),
+            os.getenv("PK_WRITER_PASSWORD", ""),
         )

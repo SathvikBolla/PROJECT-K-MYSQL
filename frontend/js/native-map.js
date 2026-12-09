@@ -1,7 +1,8 @@
 import {severityColor} from "./severity.js";
 
 const rad = Math.PI / 180;
-const world = ([lon, lat]) => [lon / 360, -Math.log(Math.tan(Math.PI / 4 + lat * rad / 2)) / (2 * Math.PI)];
+const world = ([lon, lat]) => [lon / 360,
+  -Math.log(Math.tan(Math.PI / 4 + Math.max(-85.05112878, Math.min(85.05112878, lat)) * rad / 2)) / (2 * Math.PI)];
 const geographical = ([x, y]) => [x * 360, (2 * Math.atan(Math.exp(-2 * Math.PI * y)) - Math.PI / 2) / rad];
 
 function segmentDistance(point, a, b) {
@@ -11,8 +12,8 @@ function segmentDistance(point, a, b) {
 }
 
 export class NativeMap {
-  constructor(base, canvas, {onRoute, onMarker, onViewport}) {
-    Object.assign(this, {base, canvas, onRoute, onMarker, onViewport});
+  constructor(base, canvas, {onRoute, onMarker, onViewport, minScale = 1400000}) {
+    Object.assign(this, {base, canvas, onRoute, onMarker, onViewport, minScale});
     this.center = [0, 0];
     this.scale = 7500000;
     this.roads = [];
@@ -95,7 +96,7 @@ export class NativeMap {
     const xs = projected.map(point => point[0]), ys = projected.map(point => point[1]);
     const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
     this.center = [(left + right) / 2, (top + bottom) / 2];
-    this.scale = Math.max(1400000, Math.min(16000000, (this.width - 56) / (right - left || .00001),
+    this.scale = Math.max(this.minScale, Math.min(16000000, (this.width - 56) / (right - left || .00001),
       (this.height - 105) / (bottom - top || .00001)));
     this.center[1] -= 13 / this.scale;
     this.changed();
@@ -104,7 +105,7 @@ export class NativeMap {
   zoom(factor, point = [this.width / 2, this.height / 2]) {
     if (!this.width) return;
     const anchor = world(this.unproject(point));
-    this.scale = Math.max(1400000, Math.min(33000000, this.scale * factor));
+    this.scale = Math.max(this.minScale, Math.min(33000000, this.scale * factor));
     this.center = [anchor[0] - (point[0] - this.width / 2) / this.scale,
       anchor[1] - (point[1] - this.height / 2) / this.scale];
     this.changed();

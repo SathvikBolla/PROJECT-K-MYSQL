@@ -42,3 +42,20 @@ def migration_settings():
         username=os.getenv("PK_MIGRATION_USER", "project_k_migrator"),
         password=os.getenv("PK_MIGRATION_PASSWORD", ""),
     )
+
+
+def writer_configured(settings):
+    return bool(settings.writer_username and settings.writer_password
+                and settings.writer_username != settings.username
+                and settings.writer_password != settings.password)
+
+
+def writer_settings(settings):
+    if not writer_configured(settings):
+        raise pymysql.OperationalError("Dedicated dataset writer is unavailable")
+    return replace(settings, username=settings.writer_username, password=settings.writer_password)
+
+
+def read_snapshot(db):
+    db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
+    db.execute("START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY")

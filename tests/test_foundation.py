@@ -18,8 +18,8 @@ from scripts.migrate import migrate
 def test_pages_openapi_and_health():
     with TestClient(create_app()) as client:
         for path, label in (("/", "Road safety, informed by history"), ("/citizen", "Citizen Portal"),
-                            ("/government", "Historical accident dataset"), ("/css/site.css", "background"),
-                            ("/js/government.js", "/government/dataset-revision"), ("/docs", "Swagger UI")):
+                            ("/government", "Historical Spatial Dashboard"), ("/css/site.css", "background"),
+                            ("/js/dataset.js", "/government/dataset-revision"), ("/docs", "Swagger UI")):
             response = client.get(path)
             assert response.status_code == 200
             assert label in response.text

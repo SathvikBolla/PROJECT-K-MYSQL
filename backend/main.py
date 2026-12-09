@@ -13,6 +13,7 @@ from backend.api.citizen import CitizenService, RouteBodyLimit, router as citize
 from backend.api.government import router
 from backend.config import ROOT, Settings
 from backend.database.connection import transaction
+from backend.government.analytics import SpatialCache
 from backend.security.write_policy import SAFE_METHODS
 
 LOGGER = logging.getLogger("project_k")
@@ -31,6 +32,7 @@ def create_app(settings=None):
                   redoc_url=None, openapi_url=API + "/openapi.json")
     app.state.settings = settings
     app.state.citizen = CitizenService(settings)
+    app.state.government = SpatialCache()
     app.add_middleware(RouteBodyLimit)
     app.include_router(router, prefix=API)
     app.include_router(citizen_router, prefix=API)
@@ -58,7 +60,7 @@ def create_app(settings=None):
             response.headers["Content-Security-Policy"] = (
                 "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
             )
-        if government_api:
+        if government_api or request.url.path.startswith((API + "/routes/", API + "/catalog/")):
             response.headers["Cache-Control"] = "no-store"
         if settings.production:
             response.headers["Strict-Transport-Security"] = "max-age=31536000"
@@ -74,8 +76,9 @@ def create_app(settings=None):
         return error(request, exc.status_code, codes.get(exc.status_code, "request_failed"), exc.detail, exc.headers)
 
     @app.exception_handler(RequestValidationError)
-    async def validation_error(request, _exc):
-        return error(request, 422, "invalid_request", "Request validation failed")
+    async def validation_error(request, exc):
+        fields = ", ".join(dict.fromkeys(str(item["loc"][-1]) for item in exc.errors() if item["loc"]))
+        return error(request, 422, "invalid_request", f"Check the submitted values ({fields or 'request'}).")
 
     @app.exception_handler(MySQLError)
     async def database_error(request, exc):
@@ -89,7 +92,7 @@ def create_app(settings=None):
     @app.get(API + "/ready", response_model=ServiceStatus, tags=["service"])
     def ready():
         with transaction(settings) as db:
-            db.execute("SELECT 1 FROM schema_migrations WHERE filename='006_pilot_location_checks.sql'")
+            db.execute("SELECT 1 FROM schema_migrations WHERE filename='007_government_mutations.sql'")
             if not db.fetchone():
                 raise HTTPException(503, "Database migrations are incomplete")
         return ServiceStatus(status="ready")
@@ -101,6 +104,14 @@ def create_app(settings=None):
     @app.get("/citizen", include_in_schema=False)
     def citizen():
         return FileResponse(FRONTEND / "citizen.html")
+
+    @app.get("/assets/government-basemap.json", include_in_schema=False)
+    def government_basemap():
+        asset = FRONTEND / "assets/government-basemap.json.gz"
+        if not asset.is_file():
+            raise HTTPException(404, "Context basemap is unavailable.")
+        return FileResponse(asset, media_type="application/json",
+                            headers={"Content-Encoding": "gzip", "Cache-Control": "public,max-age=86400"})
 
     @app.get("/government", include_in_schema=False)
     def government():

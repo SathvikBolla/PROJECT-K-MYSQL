@@ -27,18 +27,25 @@ All routes below use the `/api/v1` prefix. JSON errors use `{code, message, requ
 
 Compare accepts an ISO local time or an ISO offset timestamp. JSON uses longitude before latitude. A native route with no matching observations is distinguishable from absent evidence. A known city outside the pilot has no selectable routing locations. HTTP 422 denotes invalid inputs or unsupported endpoints, 409 means the dataset revision changed, 404 can signal an evicted comparison, 429 signals route saturation, and 413 guards request size.
 
-## Planned contracts
+## Government Portal
 
-These paths describe Phase 3 and Phase 4. The server currently exposes only the implemented operations above.
+| Method and path | Request | Result |
+| --- | --- | --- |
+| GET `/government/severity` | State, city ID or unassigned, date range, severity, origin and optional revision | Exact filtered total, per-class counts/percentages, unassigned total, bounding box and revision |
+| GET `/government/spatial` | Same filters, south/west/north/east and zoom 3–19 | Projected aggregate cells, true viewport count, represented count, grid level, coverage and revision |
+| GET `/government/write-capability` | Request origin and peer context | `{enabled, mode}` |
+| GET `/government/accidents` | Same filters, search, sort, limit and offset | Active accident page and next offset |
+| GET `/government/accidents/{id}` | Stable numeric ID | Active record, recorded and original severity, provenance and version |
+| POST `/government/accidents` | Accident fields, create request UUID and optional source reference | HTTP 201, committed revision, item and replay indicator |
+| PUT, PATCH `/government/accidents/{id}` | Complete or partial editable fields and `expected_version` | Updated record and revision |
+| DELETE `/government/accidents/{id}` | JSON `{expected_version}` | Soft-deleted record and revision |
+| GET `/government/locations` | State, city ID, search, sort, limit and offset | Active location page, provenance, routing evidence and version |
+| GET `/government/locations/{id}` | Stable numeric ID | Active record and routing assessment |
+| POST `/government/locations` | State, city ID, name, coordinates and create request UUID | HTTP 201, committed revision, item and replay indicator |
+| PATCH, DELETE `/government/locations/{id}` | Partial editable fields or deactivation, plus `expected_version` | Updated or inactive location and revision |
 
-| Phase | Proposed method and path | Access | Inputs and outputs |
-| --- | --- | --- | --- |
-| 3 | GET `/government/spatial` | Public | Query city, bounds, zoom, severity and date. Return aggregate cells with density, recorded severity distribution, revision and coverage metadata. |
-| 3 | GET, POST `/government/accidents` | Public reads, configured private or local writes | Cursor or validated accident fields. Return stable ID, origin, normalized and original severity, coordinates, occurrence and entity version. |
-| 3 | PATCH, DELETE `/government/accidents/{id}` | Configured private or local writes | Require an expected version, return 409 on conflict. Writes and soft deletions commit with the audit event and dataset revision. |
-| 3 | GET, POST `/government/locations` | Public reads, configured private or local writes | Page or create places with stable IDs and provenance. |
-| 3 | PATCH, DELETE `/government/locations/{id}` | Configured private or local writes | Versioned update or soft delete with a revision and audit entry. |
-| 3 | GET `/government/audit-logs` | Private operational access, design pending | Return cursor-paged append-only events. |
-| 4 | GET `/ml/model`, POST `/ml/predict` | Phase 4 exposure policy pending | Use the approved frozen release. Return model version, class mapping, raw class probabilities where approved and adjusted class decision. Return 503 until parity gates pass. |
+Government GET endpoints are public. Writes require an enabled policy, authorized direct peer, exact Origin and separate database credentials. JSON bodies are bounded to 16 KiB. List pages allow 1–100 items and offsets up to 200,000. Search accepts a literal substring up to 100 characters. Sort values are `newest`, `oldest` or `date`, with a stable ID tie-break. Geography filters use exact state/city pairs, and `start` and `end` are inclusive ISO dates. `unassigned=true` requires a state and is mutually exclusive with `city_id`.
 
-Future list responses use bounded cursor pagination and stable sorting. WGS84 coordinates are validated at the request boundary and in storage. Keep source dates, exact related city/state identity and the historical provenance of each observation.
+Invalid versions, stale revisions and reuse of a create UUID with different data return HTTP 409. Inactive or missing records return 404. Unsupported payloads return 422 and large payloads return 413. Dataset mutations and mutable reads use `Cache-Control: no-store`. The public audit endpoint returns aggregate status. See [Write policy](GOVERNMENT_WRITE_POLICY.md).
+
+Model contracts are reserved for Phase 4 and subject to full frozen-reference parity.

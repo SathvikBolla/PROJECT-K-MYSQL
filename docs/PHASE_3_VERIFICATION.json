@@ -1,0 +1,429 @@
+{
+  "scope": "Isolated demo copy, Chicago",
+  "scenarios": {
+    "baseline": {
+      "revision": 1,
+      "government_total": 3037,
+      "government_counts": {
+        "S1": 985,
+        "S2": 1760,
+        "S3": 292,
+        "Unknown": 0
+      },
+      "heatmap_total": 3037,
+      "routes": [
+        {
+          "total": 10,
+          "counts": {
+            "S1": 4,
+            "S2": 6,
+            "S3": 0,
+            "Unknown": 0
+          }
+        },
+        {
+          "total": 14,
+          "counts": {
+            "S1": 7,
+            "S2": 7,
+            "S3": 0,
+            "Unknown": 0
+          }
+        }
+      ]
+    },
+    "A_create": {
+      "revision": 79,
+      "government_total": 3038,
+      "government_counts": {
+        "S1": 985,
+        "S2": 1760,
+        "S3": 293,
+        "Unknown": 0
+      },
+      "heatmap_total": 3038,
+      "routes": [
+        {
+          "total": 11,
+          "counts": {
+            "S1": 4,
+            "S2": 6,
+            "S3": 1,
+            "Unknown": 0
+          }
+        },
+        {
+          "total": 15,
+          "counts": {
+            "S1": 7,
+            "S2": 7,
+            "S3": 1,
+            "Unknown": 0
+          }
+        }
+      ]
+    },
+    "B_severity": {
+      "revision": 81,
+      "government_total": 3038,
+      "government_counts": {
+        "S1": 985,
+        "S2": 1761,
+        "S3": 292,
+        "Unknown": 0
+      },
+      "heatmap_total": 3038,
+      "routes": [
+        {
+          "total": 11,
+          "counts": {
+            "S1": 4,
+            "S2": 7,
+            "S3": 0,
+            "Unknown": 0
+          }
+        },
+        {
+          "total": 15,
+          "counts": {
+            "S1": 7,
+            "S2": 8,
+            "S3": 0,
+            "Unknown": 0
+          }
+        }
+      ]
+    },
+    "C_coordinates": {
+      "revision": 82,
+      "government_total": 3038,
+      "government_counts": {
+        "S1": 985,
+        "S2": 1761,
+        "S3": 292,
+        "Unknown": 0
+      },
+      "heatmap_total": 3038,
+      "routes": [
+        {
+          "total": 10,
+          "counts": {
+            "S1": 4,
+            "S2": 6,
+            "S3": 0,
+            "Unknown": 0
+          }
+        },
+        {
+          "total": 15,
+          "counts": {
+            "S1": 7,
+            "S2": 8,
+            "S3": 0,
+            "Unknown": 0
+          }
+        }
+      ]
+    },
+    "D_soft_delete": {
+      "revision": 83,
+      "government_total": 3037,
+      "government_counts": {
+        "S1": 985,
+        "S2": 1760,
+        "S3": 292,
+        "Unknown": 0
+      },
+      "heatmap_total": 3037,
+      "routes": [
+        {
+          "total": 10,
+          "counts": {
+            "S1": 4,
+            "S2": 6,
+            "S3": 0,
+            "Unknown": 0
+          }
+        },
+        {
+          "total": 14,
+          "counts": {
+            "S1": 7,
+            "S2": 7,
+            "S3": 0,
+            "Unknown": 0
+          }
+        }
+      ]
+    },
+    "E_location_create": {
+      "revision": 84,
+      "eligible_count": 66,
+      "location_id": 131,
+      "snap_m": 0.0
+    },
+    "E_location_rename": {
+      "revision": 85,
+      "eligible_count": 66
+    },
+    "E_location_deactivate": {
+      "revision": 86,
+      "eligible_count": 65
+    }
+  },
+  "timings_ms": {
+    "cold_citizen_compare_ms": 2097.9,
+    "baseline_severity_ms": 59.9,
+    "baseline_spatial_ms": 44.1,
+    "A_create_write_ms": 20.2,
+    "A_create_severity_ms": 56.8,
+    "A_create_spatial_ms": 45.1,
+    "B_severity_write_ms": 17.6,
+    "B_severity_severity_ms": 58.4,
+    "B_severity_spatial_ms": 46.0,
+    "C_coordinates_write_ms": 20.3,
+    "C_coordinates_severity_ms": 57.7,
+    "C_coordinates_spatial_ms": 46.6,
+    "D_soft_delete_write_ms": 19.4,
+    "D_soft_delete_severity_ms": 57.3,
+    "D_soft_delete_spatial_ms": 44.9,
+    "E_location_create_write_ms": 226.2,
+    "E_location_rename_write_ms": 36.8,
+    "E_location_deactivate_write_ms": 23.2
+  },
+  "scenario_notes": [
+    "All accidental and location mutations ran in the isolated demo schema.",
+    "A rolled-back transaction can consume an auto-increment ID without publishing a revision.",
+    "The Chicago catalogue started with 65 selectable locations. The new location snapped to an actual graph node at 0 m.",
+    "Every stale Chicago route-observation and spatial request returned HTTP 409."
+  ],
+  "read_only_http": {
+    "environment": "Local read-only Uvicorn and MySQL 8.4 via Docker on macOS; sequential HTTP requests",
+    "requests": {
+      "state_catalogue": {
+        "samples_ms": [
+          31.3,
+          17.7,
+          17.2,
+          17.0,
+          16.9
+        ],
+        "median_ms": 17.2,
+        "response_bytes": 3608
+      },
+      "city_catalogue_page": {
+        "samples_ms": [
+          17.0,
+          15.9,
+          16.4,
+          16.3,
+          15.5
+        ],
+        "median_ms": 16.3,
+        "response_bytes": 17007
+      },
+      "miami_summary": {
+        "samples_ms": [
+          116.7,
+          103.9,
+          105.9,
+          106.5,
+          103.5
+        ],
+        "median_ms": 105.9,
+        "response_bytes": 226
+      },
+      "miami_spatial_cold": {
+        "samples_ms": [
+          48.4
+        ],
+        "median_ms": 48.4,
+        "response_bytes": 9977
+      },
+      "miami_spatial_cached": {
+        "samples_ms": [
+          14.6,
+          14.2,
+          14.2,
+          14.4,
+          14.4
+        ],
+        "median_ms": 14.4,
+        "response_bytes": 9977
+      },
+      "miami_table": {
+        "samples_ms": [
+          105.5,
+          114.4,
+          116.3,
+          121.0,
+          115.1
+        ],
+        "median_ms": 115.1,
+        "response_bytes": 14904
+      },
+      "miami_filtered_search": {
+        "samples_ms": [
+          118.3,
+          117.1,
+          118.3,
+          111.0,
+          111.6
+        ],
+        "median_ms": 117.1,
+        "response_bytes": 15019
+      },
+      "revision_poll": {
+        "samples_ms": [
+          15.1,
+          12.7,
+          13.2,
+          12.9,
+          12.6
+        ],
+        "median_ms": 12.9,
+        "response_bytes": 14
+      }
+    },
+    "uvicorn_rss_mib_before": 49.06,
+    "miami": {
+      "revision": 1,
+      "total": 3100,
+      "counts": {
+        "S1": 1990,
+        "S2": 612,
+        "S3": 498,
+        "Unknown": 0
+      },
+      "percentages": {
+        "S1": 64.19,
+        "S2": 19.74,
+        "S3": 16.06,
+        "Unknown": 0.0
+      },
+      "unassigned": 0,
+      "bounds": [
+        25.553622,
+        -80.48295,
+        25.97053,
+        -80.14712
+      ],
+      "status": "complete"
+    },
+    "public_write_capability": {
+      "enabled": false,
+      "mode": "disabled"
+    },
+    "demo_write_capability": {
+      "enabled": true,
+      "mode": "local-demo"
+    },
+    "mysql_explain": {
+      "severity_scope": [
+        {
+          "type": "index_merge",
+          "key": "city_id,ix_accidents_active_id",
+          "rows": 1550,
+          "Extra": "Using intersect(city_id,ix_accidents_active_id); Using where; Using temporary"
+        }
+      ],
+      "spatial_scope": [
+        {
+          "type": "ref",
+          "key": "ix_accidents_scope",
+          "rows": 19,
+          "Extra": "Using index condition; Using where"
+        }
+      ],
+      "table_scope": [
+        {
+          "type": "ref",
+          "key": "ix_accidents_scope",
+          "rows": 5204,
+          "Extra": "Using where; Using index; Using filesort"
+        }
+      ]
+    },
+    "uvicorn_rss_mib_after": 52.59
+  },
+  "writer_transaction_scope": [
+    {
+      "operation": "accident_create",
+      "writer_transaction_scope_ms": 18.1
+    },
+    {
+      "operation": "accident_create",
+      "writer_transaction_scope_ms": 11.9,
+      "replayed": true
+    },
+    {
+      "operation": "accident_update",
+      "writer_transaction_scope_ms": 14.2
+    },
+    {
+      "operation": "accident_update",
+      "writer_transaction_scope_ms": 18.9
+    },
+    {
+      "operation": "accident_delete",
+      "writer_transaction_scope_ms": 18.1
+    },
+    {
+      "operation": "location_create",
+      "writer_transaction_scope_ms": 56.0
+    },
+    {
+      "operation": "location_update",
+      "writer_transaction_scope_ms": 19.0
+    },
+    {
+      "operation": "location_deactivate",
+      "writer_transaction_scope_ms": 20.7
+    },
+    {
+      "operation": "location_create",
+      "writer_transaction_scope_ms": 16.5
+    }
+  ],
+  "writer_scope_note": "Independent scenario replay. Timings span writer connection, SQL, commit and close. Routing validation runs before the location writer transaction.",
+  "chromium": {
+    "chicago-1440": {
+      "submitted_write_to_citizen_comparison_ms": 702.1
+    },
+    "chicago-390": {
+      "submitted_write_to_citizen_comparison_ms": 607.5
+    },
+    "miami-1440": {
+      "zoom_response_and_render_ms": 282.0,
+      "pan_response_and_render_ms": 250.0
+    },
+    "miami-390": {
+      "zoom_response_and_render_ms": 276.1,
+      "pan_response_and_render_ms": 250.0
+    }
+  },
+  "verified": {
+    "tests_passed": 76,
+    "tests_failed": 0,
+    "suite_seconds": 69.42,
+    "original_csv_payloads": 200000,
+    "state_dc_codes": 49,
+    "named_state_city_pairs": 9265,
+    "unassigned_observations": 7,
+    "active_severity": {
+      "S1": 132253,
+      "S2": 37480,
+      "S3": 30267,
+      "Unknown": 0
+    },
+    "road_nodes": 1195739,
+    "directed_road_edges": 2380156,
+    "location_rows": 119,
+    "selectable_locations": {
+      "Los Angeles": 38,
+      "Chicago": 65,
+      "Fort Collins": 9
+    },
+    "frozen_model_artifact_hashes": 127
+  }
+}

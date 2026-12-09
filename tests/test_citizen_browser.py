@@ -91,15 +91,19 @@ def test_actual_pilot_route_browser(browser_pilot, tmp_path, width, height, pilo
             expect(page.get_by_role("img", name=f"Severity distribution, {route['historical']['total']} observations")).to_be_visible()
         page.get_by_role("button", name="Route 1", exact=False).click()
         started = perf_counter()
-        with page.expect_response(lambda result: "/map/roads?" in result.url, timeout=7000) as zoomed:
+        with page.expect_event("requestfinished", predicate=lambda request: "/map/roads?" in request.url,
+                               timeout=10000) as zoomed:
             page.get_by_role("button", name="Zoom in").click()
-        assert zoomed.value.json()["items"]
+        road_data = zoomed.value.response().json()
+        assert road_data["items"]
+        expect(page.locator("#map-status")).to_have_text("Zoom in to show more roads" if road_data["truncated"] else "Pilot roads")
         page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
         zoom_ms = (perf_counter() - started) * 1000
         canvas = page.locator("#map")
         canvas.focus()
         started = perf_counter()
-        with page.expect_response(lambda result: "/map/roads?" in result.url, timeout=7000):
+        with page.expect_event("requestfinished", predicate=lambda request: "/map/roads?" in request.url,
+                               timeout=10000):
             canvas.press("ArrowRight")
         page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
         metrics = {"zoom_to_response_and_frames_ms": round(zoom_ms, 1),
@@ -166,9 +170,12 @@ def test_unsupported_selection_and_network_error(browser_pilot):
         select(page, "Destination", "Pershing Square ·")
         expect(page.get_by_role("button", name="Find routes")).to_be_disabled()
         select(page, "Destination", "7th Street/Metro Center ·")
+        page.get_by_label("Departure in local time").fill("2026-12-09T12:00")
         page.route("**/routes/compare", lambda route: route.fulfill(
             status=503, json={"message": "Routing is temporarily unavailable"}))
-        page.get_by_role("button", name="Find routes").click()
+        with page.expect_response(lambda result: result.url.endswith("/routes/compare")) as response:
+            page.get_by_role("button", name="Find routes").click()
+        assert response.value.status == 503
         expect(page.get_by_text("Routing is temporarily unavailable")).to_be_visible()
     finally:
         page.close()

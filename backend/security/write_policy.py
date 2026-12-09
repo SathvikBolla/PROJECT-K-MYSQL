@@ -1,4 +1,4 @@
-"""Request policy for future Government dataset mutations."""
+"""Request policy for Government dataset mutations."""
 from dataclasses import dataclass
 from ipaddress import ip_address, ip_network
 from typing import Optional
@@ -44,9 +44,12 @@ class WritePolicy:
             raise ValueError("Private-network writes require an HTTPS origin and explicit private CIDRs")
         return cls(mode, origin, networks)
 
-    def actor(self, request) -> Optional[ChangeActor]:
+    def actor(self, request, *, capability=False) -> Optional[ChangeActor]:
+        origins = request.headers.getlist("origin")
+        if capability and not origins and request.headers.get("sec-fetch-site") != "cross-site":
+            origins = [f"{request.url.scheme}://{request.url.netloc}"]
         if (self.mode == "disabled" or request.client is None
-                or request.headers.getlist("origin") != [self.origin]
+                or origins != [self.origin]
                 or FORWARDING_HEADERS.intersection(request.headers.keys())):
             return None
         try:

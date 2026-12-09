@@ -1,6 +1,6 @@
 # Project K MySQL
 
-Independent road-safety application with a public Citizen Portal and login-free Government Portal. The Citizen Portal provides native route comparisons, historical severity, and navigation simulation across three pilot areas. [Phase 1 handoff](docs/PHASE_1_HANDOFF.md)
+Independent road-safety application with a public Citizen Portal and login-free Government Portal. The Citizen Portal provides native route comparisons, historical severity, and navigation simulation across three pilot areas. The Government Portal covers the full historical dataset with spatial and severity analysis plus accident and location management. [Phase 3 handoff](docs/PHASE_3_HANDOFF.md)
 
 ## Local setup
 
@@ -65,26 +65,35 @@ python -m scripts.validate_route_locations --save --report data/phase2-catalogue
 
 Open [Citizen](http://127.0.0.1:8018/citizen) and select Los Angeles, Chicago, or Fort Collins. For scope, verification and remaining work see the [Phase 2 handoff](docs/PHASE_2_HANDOFF.md).
 
+## Start the isolated Government CRUD demo
+
+Once the operational data and roads are installed, run from a fresh shell with the project virtual environment active.
+
+```sh
+python -m scripts.migrate
+python -m scripts.setup_government_demo
+set -a
+source .env.phase3-demo
+set +a
+python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8019
+```
+
+Open the [Government demo](http://127.0.0.1:8019/government) and [Citizen demo](http://127.0.0.1:8019/citizen) at the same origin to see revision synchronization. The setup script keeps the demo in a separate MySQL schema and writes its credentials to an ignored file. Use a separate shell for the read-only instance and for verification.
+
 ## Run regression and data verification
 
 ```sh
-python -m scripts.verify_phase1
-python -m scripts.verify_phase1 --verify-installed-data --historical-snapshot /path/to/V12/data/historical/historical.sqlite3 \
+python -m scripts.verify_phase3 \
+  --historical-snapshot /path/to/V12/data/historical/historical.sqlite3 \
+  --historical-csv /path/to/US_Accidents_Last_200k.csv \
   --road-pbfs data/osm --model-artifacts /path/to/V12/data/artifacts
 ```
 
-The full browser suite reads the installed pilot catalogue. It migrates the separate `project_k_mysql_test` database and uses it for all test writes. Full verification reads the operational MySQL schema and hashes external model files without opening the serialized estimators. For an existing compatible Chromium binary, set `PK_BROWSER_EXECUTABLE`. Set `PK_SCREENSHOTS` to save browser test captures to a chosen directory.
+The tests read the operational pilot and history without mutating it. Effectful checks write only to the isolated demo or dedicated test schema. For an existing compatible Chromium binary, set `PK_BROWSER_EXECUTABLE`. To save populated captures and scenario evidence, set `PK_PHASE3_SCREENSHOTS` and `PK_PHASE3_EVIDENCE`.
 
 ## Government write policy
 
-The dashboard and both portals are public. `PK_WRITE_MODE=disabled` is the default. The backend denies Government mutation requests, and Phase 1 has no CRUD handlers. To prepare a loopback-only instance for the Phase 3 local demonstration, start it with these settings.
-
-```sh
-PK_WRITE_MODE=local-demo PK_WRITE_ORIGIN=http://127.0.0.1:8018 \
-  python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8018
-```
-
-For a future private writer, configure `PK_WRITE_MODE=private-network`, an exact HTTPS `PK_WRITE_ORIGIN`, and explicit `PK_TRUSTED_WRITE_NETWORKS`. Separate the private listener from public ingress. See [Government write policy](docs/GOVERNMENT_WRITE_POLICY.md) for the deployment requirements and Phase 3 permissions.
+`PK_WRITE_MODE=disabled` is the default. Both portals, analytics and management reads open directly. The backend denies anonymous mutation and the ordinary runtime reader lacks accident and location write privileges. A trusted deployment can use `PK_WRITE_MODE=private-network`, exact HTTPS origin and explicit private CIDR ranges with separate writer credentials and a dedicated listener. [Government write policy](docs/GOVERNMENT_WRITE_POLICY.md)
 
 Run the read-only route benchmark with `python -m scripts.benchmark_citizen --output data/phase2-benchmark.json`. Set `PK_PHASE2_SCREENSHOTS` to save populated pilot browser captures and interaction timings.
 

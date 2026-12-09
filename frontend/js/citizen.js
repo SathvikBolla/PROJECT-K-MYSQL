@@ -1,3 +1,4 @@
+import {api, watchRevision} from "./dataset.js";
 import {NativeMap} from "./native-map.js";
 import {Navigation, metres, duration} from "./navigation.js";
 import {CLASSES, donut, html, swatch} from "./severity.js";
@@ -11,18 +12,8 @@ const severityFilters = new Set(CLASSES.map(([id]) => id));
 let cities = [], places = [], comparison, selected, markers = [], nextCursor = null;
 let routing, cityRequest, placeRequest, markerRequest, mapRequest, viewportTimer;
 
-async function api(path, options = {}) {
-  let response;
-  try {
-    response = await fetch(`/api/v1${path}`, {credentials: "omit", ...options});
-  } catch (error) {
-    if (error.name === "AbortError") throw error;
-    throw new Error("The service is unreachable. Try again shortly.");
-  }
-  const body = await response.json().catch(() => null);
-  if (!response.ok || !body) throw new Error(body?.message || "The service could not complete this request.");
-  return body;
-}
+let observedRevision, refreshGeneration = 0;
+const notice = byId("dataset-notice");
 
 const map = new NativeMap(byId("basemap"), byId("map"), {
   onRoute: id => chooseRoute(id), onMarker: showMarker, onViewport: scheduleMap,
@@ -30,6 +21,21 @@ const map = new NativeMap(byId("basemap"), byId("map"), {
 const simulation = new Navigation(point => {
   map.vehicle = point;
   map.draw();
+}, async route => {
+  const snapshot = comparison;
+  if (!snapshot || !snapshot.routes.includes(route)) return false;
+  try {
+    const {revision} = await api("/government/dataset-revision");
+    if (comparison !== snapshot) return false;
+    if (revision !== snapshot.dataset_revision) {
+      refreshRevision(revision);
+      return false;
+    }
+    return true;
+  } catch {
+    if (comparison === snapshot) stopForUnavailableRevision();
+    return false;
+  }
 });
 
 function options(element, rows, placeholder) {
@@ -213,6 +219,10 @@ byId("journey").addEventListener("submit", async event => {
         "No route could be established for this pair and departure within the pilot and restriction policy.";
       return;
     }
+    if (observedRevision != null && (response.dataset_revision == null || observedRevision > response.dataset_revision)) {
+      status.textContent = "The dataset changed while routes were being compared. Find routes again.";
+      return;
+    }
     comparison = response;
     status.textContent = `${comparison.routes.length} route${comparison.routes.length === 1 ? "" : "s"} found`;
     results.hidden = false;
@@ -303,7 +313,13 @@ async function loadMarkers(cursor) {
     nextCursor = response.next_cursor;
     renderMarkers();
   } catch (error) {
-    if (!request.signal.aborted) byId("marker-status").textContent = error.message;
+    if (!request.signal.aborted) {
+      if (error.status === 409) {
+        const {revision} = await api("/government/dataset-revision").catch(() => ({revision: null}));
+        if (revision === null || revision === comparison?.dataset_revision) stopForUnavailableRevision();
+        else refreshRevision(revision);
+      } else byId("marker-status").textContent = error.message;
+    }
   } finally {
     if (markerRequest === request) byId("more-markers").disabled = false;
   }
@@ -342,3 +358,42 @@ for (const [id, label, color] of CLASSES) {
 api("/catalog/states").then(data => {
   options(state, data.items.map(row => ({id: row.code, label: row.name})), "Choose a state");
 }).catch(error => { coverage.textContent = error.message; });
+
+function stopForUnavailableRevision() {
+  if (!comparison) return;
+  clearRoutes();
+  updateButton();
+  notice.textContent = "The dataset revision could not be verified. Navigation stopped. Find routes again when the service is available.";
+}
+
+async function refreshRevision(revision) {
+  const firstRead = observedRevision === undefined;
+  observedRevision = revision;
+  const outdated = comparison && comparison.dataset_revision !== revision;
+  if (firstRead && !outdated) return;
+  if (!city.value || !places.length) return;
+  const turn = ++refreshGeneration, scope = city.value, from = pickup.value, to = destination.value;
+  if (outdated) {
+    clearRoutes();
+    updateButton();
+    notice.textContent = "The dataset changed. Navigation stopped while route evidence refreshes.";
+  }
+  try {
+    const data = await api(`/catalog/locations?city_id=${scope}`);
+    if (turn !== refreshGeneration || city.value !== scope || pickup.value !== from || destination.value !== to) return;
+    places = data.items;
+    coverage.textContent = `Partial pilot coverage · ${places.length} selectable locations. Historical coverage extends beyond the pilot.`;
+    filterPlaces();
+    if ((from && !pickup.value) || (to && !destination.value)) {
+      clearRoutes();
+      updateButton();
+      notice.textContent = "A selected location is no longer available. Choose a new pickup or destination.";
+    } else if (outdated && !find.disabled) {
+      byId("journey").requestSubmit();
+    }
+  } catch (error) {
+    if (turn === refreshGeneration) notice.textContent = error.message;
+  }
+}
+
+watchRevision(refreshRevision, stopForUnavailableRevision);

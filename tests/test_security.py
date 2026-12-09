@@ -73,8 +73,8 @@ def check_write_boundary(settings, policy, peer, headers, expected, actor):
         assert response.status_code == expected
         if expected == 200:
             assert response.json() == {"actor": actor}
-            assert client.post(BASE + "/accidents", headers=headers).status_code == 404
-            assert client.post(BASE + "/locations", headers=headers).status_code == 404
+            assert client.post(BASE + "/accidents", headers=headers).status_code == 422
+            assert client.post(BASE + "/locations", headers=headers).status_code == 422
 
 
 @pytest.mark.parametrize("mode,origin,networks,production", [

@@ -5,28 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Government Portal | Project K</title>
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/government.css">
   <script type="module" src="/js/government.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <div class="wrap bar">
-      <a class="brand" href="/">Project K</a>
-      <nav aria-label="Main"><a href="/citizen">Citizen</a><a href="/government" aria-current="page">Government</a></nav>
-    </div>
-  </header>
-  <main id="main" class="wrap">
-    <div class="hero compact">
-      <h1>Government Portal</h1>
-      <p>Review historical accident data for road safety planning.</p>
-    </div>
-    <section class="panel single">
-      <h2>Historical accident dataset</h2>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/">Project K</a>
+    <nav aria-label="Main"><a href="/citizen">Citizen</a><a href="/government" aria-current="page">Government</a></nav>
+  </div></header>
+  <main id="main" class="wrap government">
+    <div class="gov-heading">
+      <div><h1>Government Portal</h1><p>Review recorded accidents and manage the shared dataset.</p></div>
       <p id="revision" role="status"></p>
-      <noscript><p>Enable JavaScript to check the latest dataset revision.</p></noscript>
-      <p>The spatial dashboard and accident management are pending.</p>
+    </div>
+    <nav class="gov-nav" aria-label="Government sections">
+      <a href="#spatial">Historical Spatial Dashboard</a><a href="#severity-analysis">Severity Analysis</a>
+      <a href="#dataset">Dataset Management</a>
+    </nav>
+    <section id="spatial" class="gov-section" aria-labelledby="spatial-title">
+      <h2 id="spatial-title">Historical Spatial Dashboard</h2>
+      <form class="gov-filters panel" id="spatial-filters">
+        <label>State<select id="dashboard-state" required><option value="">Choose a state</option></select></label>
+        <label>City<select id="dashboard-city" disabled><option value="">All cities and unassigned</option></select></label>
+        <label>From date<input type="date" id="dashboard-start"></label>
+        <label>Through date<input type="date" id="dashboard-end"></label>
+        <label>Recorded severity<select id="dashboard-severity"><option value="">All classes</option></select></label>
+        <button type="submit" class="action primary">Load City</button>
+      </form>
+      <p class="quiet" id="scope-status" role="status">Select a state and city, or choose all cities in a state.</p>
+      <div class="summary-grid" id="summary-cards" aria-label="Filtered historical totals">
+        <div class="panel"><span>Active observations</span><strong id="summary-total">—</strong></div>
+        <div class="panel s1"><span>S1 Low</span><strong id="summary-s1">—</strong></div>
+        <div class="panel s2"><span>S2 Moderate</span><strong id="summary-s2">—</strong></div>
+        <div class="panel s3"><span>S3 High</span><strong id="summary-s3">—</strong></div>
+        <div class="panel unknown"><span>Unknown</span><strong id="summary-unknown">—</strong></div>
+      </div>
+      <div class="panel gov-map-panel">
+        <div class="map-top">
+          <div><h3>Historical accident map</h3><p id="viewport-status" class="quiet" role="status">Load a city or state to see geographical coverage.</p></div>
+          <div class="toggle-row" aria-label="Heatmap modes"><button type="button" data-mode="density" aria-pressed="true">Density</button>
+            <button type="button" data-mode="severity" aria-pressed="false">Severity</button>
+            <button type="button" data-mode="combined" aria-pressed="false">Combined</button></div>
+        </div>
+        <div class="gov-map" id="gov-map">
+          <canvas id="gov-basemap" aria-hidden="true"></canvas>
+          <canvas id="gov-overlay" tabindex="0" aria-label="Historical heatmap. Arrow keys pan, plus and minus zoom."></canvas>
+          <div class="gov-map-controls">
+            <button type="button" id="gov-zoom-in" aria-label="Zoom in">+</button><button type="button" id="gov-zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="gov-fit">Fit to data</button><button type="button" id="gov-reset">Reset</button>
+          </div>
+          <div id="cell-popup" class="cell-popup" hidden>
+            <button type="button" id="cell-close" aria-label="Close cell details">×</button>
+            <h4>Aggregated cell</h4><p id="cell-detail"></p>
+          </div>
+          <a class="gov-attribution" href="https://www.naturalearthdata.com/about/terms-of-use/">Made with Natural Earth</a>
+        </div>
+        <div class="map-legends">
+          <p id="map-source" class="quiet"></p>
+          <div id="density-legend" class="quiet"><span class="density-ramp"></span> Fewer → more observations per km² in this view</div>
+          <fieldset id="gov-layers"><legend>Visible severity layers</legend></fieldset>
+        </div>
+        <details id="cell-list"><summary>Inspect visible cells by keyboard</summary><ol></ol></details>
+      </div>
+    </section>
+    <section id="severity-analysis" class="gov-section" aria-labelledby="severity-title">
+      <h2 id="severity-title">Severity Analysis</h2>
+      <div class="panel chart-panel">
+        <div id="gov-distribution" class="gov-distribution"><p>Load a city or state to see its recorded severity distribution.</p></div>
+        <div><p class="quiet" id="chart-summary"></p><p>Recorded severity describes historical traffic impact. The chart shows the full filtered selection.</p></div>
+      </div>
+    </section>
+    <section id="dataset" class="gov-section" aria-labelledby="dataset-title">
+      <h2 id="dataset-title">Accident Dataset Management</h2>
+      <div class="panel manager">
+        <div class="manage-heading">
+          <div class="toggle-row" aria-label="Dataset tables"><button type="button" data-entity="accidents" aria-pressed="true">Accidents</button>
+            <button type="button" data-entity="locations" aria-pressed="false">Location catalogue</button></div>
+          <p id="write-status" class="quiet" role="status">Checking write access…</p>
+        </div>
+        <form id="manage-filters" class="gov-filters">
+          <label>Search records<input id="manage-search" type="search" maxlength="100" placeholder="ID, description, road or place"></label>
+          <label>Filter state<select id="manage-state"><option value="">All states</option></select></label>
+          <label>Filter city<select id="manage-city" disabled><option value="">All cities</option></select></label>
+          <label class="accident-filter">Filter severity<select id="manage-severity"><option value="">All classes</option></select></label>
+          <label class="accident-filter">Source type<select id="manage-origin"><option value="">All sources</option>
+            <option value="historical">Imported historical</option><option value="government">Government entry</option></select></label>
+          <label class="accident-filter">Filter from<input id="manage-start" type="date"></label>
+          <label class="accident-filter">Filter through<input id="manage-end" type="date"></label>
+          <label>Sort records<select id="manage-sort"><option value="newest">Newest ID first</option><option value="oldest">Oldest ID first</option>
+            <option value="date">Most recent date first</option></select></label>
+          <button type="submit" class="action secondary">Search</button>
+        </form>
+        <div class="manage-heading table-tools">
+          <p id="manage-status" role="status" class="quiet">Loading records…</p>
+          <div><button type="button" id="refresh-records" class="action secondary">Refresh</button>
+            <button type="button" id="add-record" class="action primary" hidden>Add Accident</button></div>
+        </div>
+        <div class="table-wrap" tabindex="0" aria-label="Dataset table">
+          <table><thead id="record-head"></thead><tbody id="record-rows"></tbody></table>
+        </div>
+        <div class="table-pages"><button type="button" id="previous-page" disabled>Previous</button>
+          <span id="page-number">Page 1</span><button type="button" id="next-page" disabled>Next</button></div>
+      </div>
     </section>
   </main>
+  <dialog id="record-dialog" aria-labelledby="record-title">
+    <div class="dialog-head"><h2 id="record-title"></h2><button type="button" id="dialog-close" aria-label="Close record dialog">×</button></div>
+    <div id="record-detail"></div>
+    <form id="record-form" hidden>
+      <p id="geo-requirement" class="quiet">Choose a matching state and city. Coordinate membership within municipal boundaries is unverified.</p>
+      <div class="editor-grid">
+        <label>Record state<select id="record-state" name="state" required></select></label>
+        <label>Record city<select id="record-city" name="city_id" required></select></label>
+        <label>Latitude<input name="latitude" type="number" step="any" min="-90" max="90" required></label>
+        <label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180" required></label>
+        <label id="record-name" hidden>Location name<input name="name" maxlength="255"></label>
+        <label class="accident-field">Recorded severity<select name="severity"></select></label>
+        <label class="accident-field">Local date and time<input name="occurred_at" type="datetime-local"></label>
+        <label class="accident-field">Road name<input name="street" maxlength="255"></label>
+        <label id="source-reference" class="accident-field">Source reference<input name="source_reference" maxlength="160"></label>
+        <label class="accident-field wide">Description<textarea name="description" maxlength="2000" rows="4"></textarea></label>
+      </div>
+      <p class="quiet" id="route-validation-note" hidden>Routing eligibility is checked against the pilot graph. Unvalidated locations stay out of Citizen selections.</p>
+      <button class="action primary" type="submit" id="save-record">Save</button>
+    </form>
+    <button class="action primary" type="button" id="confirm-delete" hidden>Confirm removal</button>
+    <p id="dialog-status" role="status"></p>
+  </dialog>
   <footer class="wrap foot">Project K · Historical road safety</footer>
 </body>
 </html>

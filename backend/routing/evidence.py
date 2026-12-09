@@ -2,7 +2,7 @@
 from collections import defaultdict
 from math import floor
 
-from backend.database.connection import transaction
+from backend.database.connection import read_snapshot, transaction
 from backend.routing.geo import bounds, distance, project
 
 CORRIDOR = 50
@@ -41,13 +41,9 @@ def current_revision(db):
 
 def evaluate(settings, routes):
     with transaction(settings) as db:
-        db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
-        db.execute("START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY")
+        read_snapshot(db)
         revision = current_revision(db)
         if revision is None:
-            return revision, [("unavailable", []) for _ in routes]
-        db.execute("SELECT 1 FROM dataset_revisions WHERE operation='historical_import' LIMIT 1")
-        if db.fetchone() is None:
             return revision, [("unavailable", []) for _ in routes]
         result = []
         for points in routes:
@@ -55,10 +51,10 @@ def evaluate(settings, routes):
             db.execute("""SELECT /*+ MAX_EXECUTION_TIME(2500) */ a.id, a.latitude, a.longitude,
                                  a.severity_code AS severity, a.original_severity, a.occurred_at,
                                  a.source_timezone, LEFT(a.description, 500) AS description, a.street,
-                                 a.state_code AS state, c.name AS city, a.source_name
+                                 a.state_code AS state, c.name AS city, a.source_name, a.origin
                           FROM accidents a FORCE INDEX (ix_accidents_geo)
                           LEFT JOIN cities c ON c.id=a.city_id
-                          WHERE a.deleted_at IS NULL AND a.origin='historical'
+                          WHERE a.deleted_at IS NULL
                             AND a.latitude BETWEEN %s AND %s AND a.longitude BETWEEN %s AND %s
                           LIMIT %s""", (south, north, west, east, MAX_CANDIDATES + 1))
             rows = db.fetchall()

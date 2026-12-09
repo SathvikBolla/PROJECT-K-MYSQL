@@ -7,8 +7,9 @@ const byId = id => document.getElementById(id);
 const LOOKAHEAD = 180;
 
 export class Navigation {
-  constructor(onMove) {
+  constructor(onMove, verifyEvidence = async () => true) {
     this.onMove = onMove;
+    this.verifyEvidence = verifyEvidence;
     this.voice = byId("voice");
     byId("voice-label").hidden = !("speechSynthesis" in window);
     for (const control of ["start", "pause", "resume", "stop"]) byId(control).onclick = () => this[control]();
@@ -100,17 +101,26 @@ export class Navigation {
   }
 
   warn(travelled) {
-    this.route.historical.advisories.forEach((cluster, index) => {
+    const route = this.route;
+    const pending = [];
+    route.historical.advisories.forEach((cluster, index) => {
       if (this.warned.has(index) || cluster.at_m < travelled - 30 || cluster.at_m > travelled + LOOKAHEAD) return;
       this.warned.add(index);
-      const classes = CLASSES.filter(([id]) => cluster.counts[id]).map(([id, label]) => `${cluster.counts[id]} ${label.toLowerCase()}`);
-      const message = `Historical observations nearby · ${classes.join(", ")}.`;
-      const list = byId("advisories");
-      list.prepend(html("p", message));
-      while (list.children.length > 4) list.lastChild.remove();
-      if (this.voice.checked && "speechSynthesis" in window) {
-        this.spoke = true;
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance(message));
+      pending.push(cluster);
+    });
+    if (!pending.length) return;
+    this.verifyEvidence(route).then(current => {
+      if (!current || route !== this.route || this.state !== "playing") return;
+      for (const cluster of pending) {
+        const classes = CLASSES.filter(([id]) => cluster.counts[id]).map(([id, label]) => `${cluster.counts[id]} ${label.toLowerCase()}`);
+        const message = `Historical observations nearby · ${classes.join(", ")}.`;
+        const list = byId("advisories");
+        list.prepend(html("p", message));
+        while (list.children.length > 4) list.lastChild.remove();
+        if (this.voice.checked && "speechSynthesis" in window) {
+          this.spoke = true;
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(message));
+        }
       }
     });
   }
