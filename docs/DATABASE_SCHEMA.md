@@ -37,7 +37,7 @@ erDiagram
 | `routing_location_checks` | Stable location, graph/input digests, observed anchor and time for pilot reachability. |
 | `government_users`, `government_roles`, `government_sessions` | Legacy staff identities, role codes and historical session storage retained by the original migrations. The runtime account has no table grants for these tables. |
 | `audit_logs`, `dataset_revisions` | Append-only import and change history, including any legacy session events, and ordered data revisions. The runtime account lacks audit update and delete privileges. |
-| `ml_model_versions`, `ml_fitted_history` | Frozen artifact identity and byte-exact lookup keys plus signed integer timestamps, tie-break ordinal and statistics. Key order supports searching backward by availability and ordinal. The fitted rows are reserved for Phase 4. |
+| `ml_model_versions`, `ml_fitted_history` | Frozen artifact identity and byte-exact lookup keys plus signed integer timestamps, tie-break ordinal and statistics. Key order supports searching backward by availability and ordinal. Phase 4 published and reconciled 699,918 immutable fitted rows in each installed local schema. The reader has SELECT-only access and the writer has no model table grants. [Frozen lookup](ML_FROZEN_HISTORY_MIGRATION.md) |
 | `schema_migrations` | Applied filenames and contents digests. |
 
 Future accident updates should bind `WHERE id = ? AND version = ?` using driver placeholders, increment the version in SQL and inspect affected rows. Write the revision and audit entry through the same cursor and transaction as the update. The historical import writes one revision for the release in the same transaction as the batch and accounting results.

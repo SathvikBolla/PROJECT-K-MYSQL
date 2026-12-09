@@ -130,6 +130,23 @@
       <p class="quiet" id="route-validation-note" hidden>Routing eligibility is checked against the pilot graph. Unvalidated locations stay out of Citizen selections.</p>
       <button class="action primary" type="submit" id="save-record">Save</button>
     </form>
+    <details id="ml-suggestion" class="ml-suggestion" hidden>
+      <summary>Optional severity prediction</summary>
+      <p id="ml-status" role="status" class="quiet"></p>
+      <p>Predicted traffic-impact severity is a suggestion. The recorded severity stays under your control.</p>
+      <details id="ml-extra" hidden>
+        <summary>Optional source weather</summary>
+        <div class="editor-grid">
+          <label>Temperature (°F)<input type="number" step="any" data-source="Temperature(F)"></label>
+          <label>Humidity (%)<input type="number" step="any" data-source="Humidity(%)"></label>
+          <label>Pressure (in)<input type="number" step="any" data-source="Pressure(in)"></label>
+          <label>Visibility (mi)<input type="number" step="any" data-source="Visibility(mi)"></label>
+          <label>Wind speed (mph)<input type="number" step="any" data-source="Wind_Speed(mph)"></label>
+        </div>
+      </details>
+      <button type="button" id="ml-predict" class="action secondary" disabled>Predict Severity</button>
+      <p id="ml-result" role="status"></p>
+    </details>
     <button class="action primary" type="button" id="confirm-delete" hidden>Confirm removal</button>
     <p id="dialog-status" role="status"></p>
   </dialog>

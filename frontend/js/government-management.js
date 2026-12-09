@@ -1,5 +1,6 @@
 import {api, announceRevision, catalogue, params} from "./dataset.js";
 import {CLASSES, html} from "./severity.js";
+import {setupPrediction} from "./government-prediction.js";
 
 const $ = id => document.getElementById(id);
 const status = $("manage-status"), dialog = $("record-dialog"), editor = $("record-form");
@@ -8,10 +9,11 @@ const recordState = $("record-state"), recordCity = $("record-city");
 const input = name => editor.elements.namedItem(name);
 const PAGE_SIZE = 25;
 let entity = "accidents", writable = false, offset = 0, next = null, rowsRequest, dialogRequest, editorCatalogue;
-let openItem, operation, requestKey, changed;
+let openItem, operation, requestKey, changed, suggestion;
 
 export function setupManagement(onChanged, recheckRevision) {
   changed = onChanged;
+  suggestion = setupPrediction(editor, recordCity);
   catalogue(managementState, managementCity, {statePlaceholder: "All states", cityPlaceholder: "All cities",
     onError: error => { status.textContent = error.message; }});
   editorCatalogue = catalogue(recordState, recordCity, {statePlaceholder: "Choose a state", cityPlaceholder: "Choose a city",
@@ -35,6 +37,7 @@ export function setupManagement(onChanged, recheckRevision) {
   $("next-page").onclick = () => { if (next !== null) { offset = next; loadRows(); } };
   $("add-record").onclick = () => openDialog("add");
   $("dialog-close").onclick = () => { dialogRequest?.abort(); dialog.close(); };
+  dialog.addEventListener("close", () => suggestion(null, false));
   dialog.addEventListener("cancel", () => dialogRequest?.abort());
   $("confirm-delete").onclick = () => save("DELETE", {expected_version: openItem.version});
   editor.onsubmit = event => {
@@ -167,12 +170,17 @@ async function openDialog(mode, id) {
   $("dialog-status").textContent = id ? "Loading record…" : "";
   $("record-detail").replaceChildren();
   $("confirm-delete").hidden = editor.hidden = true;
+  suggestion(null, false);
   if (!dialog.open) dialog.showModal();
   try {
     if (id) openItem = await api(`/government/${entity}/${id}`, {signal: run.signal});
     if (run.signal.aborted) return;
     $("dialog-status").textContent = "";
-    if (mode === "view") return showDetail(openItem, isAccident);
+    if (mode === "view") {
+      showDetail(openItem, isAccident);
+      suggestion(openItem, isAccident && openItem.origin === "historical");
+      return;
+    }
     if (mode === "remove") {
       $("record-detail").append(html("p", isAccident ?
         `Remove accident #${id} in ${openItem.city || openItem.state} from active analysis?` :
@@ -201,6 +209,7 @@ async function openDialog(mode, id) {
       if (key !== "state" && key !== "city_id") input(key).value = value ?? "";
     }
     editor.hidden = false;
+    suggestion(openItem, isAccident);
   } catch (error) {
     if (!run.signal.aborted) $("dialog-status").textContent = error.message;
   }

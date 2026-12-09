@@ -22,6 +22,8 @@ class Settings:
     write_policy: WritePolicy
     writer_username: str = ""
     writer_password: str = field(default="", repr=False)
+    ml_enabled: bool = False
+    ml_artifacts: str = ""
 
     @classmethod
     def from_env(cls):
@@ -49,4 +51,6 @@ class Settings:
             write_policy,
             os.getenv("PK_WRITER_USER", ""),
             os.getenv("PK_WRITER_PASSWORD", ""),
+            os.getenv("PK_ML_ENABLED", "0") == "1",
+            os.getenv("PK_ML_ARTIFACTS", ""),
         )

@@ -36,6 +36,8 @@ class RouteBodyLimit:
         path = scope["path"].rstrip("/")
         if scope["method"] == "POST" and path == "/api/v1/routes/compare":
             limit = 2048
+        elif scope["method"] == "POST" and path == "/api/v1/ml/predict":
+            limit = 8192
         elif scope["method"] in {"POST", "PUT", "PATCH", "DELETE"} and path.startswith("/api/v1/government/"):
             limit = 16384
         else:

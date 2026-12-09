@@ -8,3 +8,4 @@ __pycache__/
 data/*
 !data/README.md
 !data/road-scopes.json
+.venv-phase4/

@@ -1,0 +1,359 @@
+{
+  "passed": true,
+  "model_version": "rf-s20-w2-adjusted-7d1e7c9fa0bd",
+  "manifest_sha256": "543050ab42f5809cdb61b464dd18e8aacc3addd50c82efd1a70d543f3d61b837",
+  "reference": {
+    "measurements": {
+      "startup_cluster": 5,
+      "startup_max_probability_delta": 0.0,
+      "original_model_and_startup_seconds": 2.17,
+      "original_canonical_replay_seconds": 3.895
+    },
+    "startup": {
+      "features": {
+        "Start_Time": "2019-05-01T13:00:00",
+        "Start_Lat": 37.876,
+        "Start_Lng": -107.885,
+        "Temperature(F)": 34,
+        "Humidity(%)": 93,
+        "Pressure(in)": 21.46,
+        "Visibility(mi)": 7,
+        "Wind_Speed(mph)": 3,
+        "State": "CO",
+        "Wind_Direction": "SSE",
+        "Weather_Condition": "Light Rain",
+        "Sunrise_Sunset": "Day",
+        "Amenity": false,
+        "Bump": false,
+        "Crossing": false,
+        "Give_Way": false,
+        "Junction": false,
+        "No_Exit": false,
+        "Railway": false,
+        "Roundabout": false,
+        "Station": false,
+        "Stop": false,
+        "Traffic_Calming": false,
+        "Traffic_Signal": false,
+        "Turning_Loop": false
+      },
+      "expected": {
+        "raw_cluster": 5,
+        "raw_probabilities": [
+          0.2873926553857999,
+          0.1967802205079917,
+          0.5158271241062082
+        ],
+        "class_order": [
+          1,
+          2,
+          3
+        ],
+        "original_severity": 4
+      },
+      "source_contract_sha256": "605a4fc8036f256ceb630fba6603e1ac8786473a3772a8a4aa07454b210096c8"
+    },
+    "test_ids": 30000,
+    "snapshot_split_labels_matched": 30000,
+    "source_record_ids_matched": 30000,
+    "exact_source_csv_text_rows": 0,
+    "ordered_ids_sha256": "008e9cc52a49c25a6a2a48f1cb5329cc6d37eeb1c756a853549d3f510c3f2e7f",
+    "test_sha256": "e4337f3bb81c94324c164559c6a109c3acc88ab2152b006bc736e70d7a89344a",
+    "snapshot_sha256": "dc6e5f6a573b40a918bce1e354e0b5fa59d8ad6dd4bcbdebdd04c78ed9fbea0d",
+    "source_csv_sha256": "dd6754879e389a6e4510b7dd2ac07c4c238a834bed16cade6f7963a80bcd77ef",
+    "reference_basis": "independent_pinned_runtime_replay",
+    "reference_commit": "7da20300084abb81b534f6ff55b0c63057f9603f",
+    "expected_archived_npz_sha256": "321ae20eb5058bdc6e7cec02357f431d6822937d364d71295f5f04f0e278e95a",
+    "implementation_sha256": {
+      "backend/inference.py": "0bef891ae1884f6887817ceaf4c1e8f3cce1e56dd93f1628f082bd65c2d6f692",
+      "backend/model_storage.py": "cb08924946836c4d72a80779eda0fa99215aece3cf37492be6f8eec84beeb7e7",
+      "backend/release.py": "514b6e51021a14cdb926039e7bea599eb262330a71c932c9e3a7d7ff54155b0d",
+      "backend/b8_model_pin.py": "52fee7eb99dfea1396e0442bd2432dbf756e40aa75a8b1608c46507d4f84c547",
+      "contracts/openapi.shared.proposed.yaml": "605a4fc8036f256ceb630fba6603e1ac8786473a3772a8a4aa07454b210096c8",
+      "contracts/openapi.v12.yaml": "67896b9f59cf144808823191376d096948f95c30f58d28fae11a7fb222b6eace",
+      "data/startup-parity.json": "d4163118e452cc3ea2fc021fe632feedeac1a273105260d3fea2af8b3262f856"
+    },
+    "fitted_history_source_sha256": "3e13b39b7c912cf09573b23a04a9d458c41a7fb214586307c9a046c3abd0eb42",
+    "verified_payloads": 127,
+    "runtime": "3.13.18",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.7.2",
+      "joblib": "1.5.2"
+    },
+    "reference_sha256": "b976f29c1e4bc85c83a047bb3250d0fc7f734150008d8125becc302e257e5228"
+  },
+  "startup_mysql": {
+    "cluster": 5,
+    "raw_probabilities": [
+      0.2873926553857999,
+      0.1967802205079917,
+      0.5158271241062082
+    ],
+    "original_severity": 4,
+    "max_absolute_probability_difference": 0.0
+  },
+  "canonical": {
+    "reference_records": 30000,
+    "matching_ids": 30000,
+    "missing_ids": 0,
+    "duplicate_ids": 0,
+    "source_label_mismatches": 0,
+    "feature_columns": 159,
+    "feature_row_mismatches": 0,
+    "feature_value_mismatches": 0,
+    "max_absolute_feature_difference": 0.0,
+    "cluster_mismatches": 0,
+    "original_severity_mismatches": 0,
+    "normalized_severity_mismatches": 0,
+    "probability_elements": 90000,
+    "max_absolute_probability_difference": 0.0,
+    "mean_absolute_probability_difference": 0.0,
+    "probability_values_outside_tolerance": 0,
+    "probability_tolerance": 1e-12
+  },
+  "held_out_metrics": {
+    "accuracy": 0.7454666666666667,
+    "balanced_accuracy": 0.6203387462520066,
+    "macro_precision": 0.6062240924146425,
+    "macro_recall": 0.6203387462520066,
+    "macro_f1": 0.6127434789741809,
+    "original_label_order": [
+      2,
+      3,
+      4
+    ],
+    "confusion_matrix": [
+      [
+        18035,
+        2095,
+        1420
+      ],
+      [
+        1715,
+        2413,
+        564
+      ],
+      [
+        1159,
+        683,
+        1916
+      ]
+    ],
+    "s3_recall": 0.5098456625864821
+  },
+  "mysql_fitted_history": {
+    "rows": 699918,
+    "sha256": "85be21c200e885791e97158537c1a7bfbcec7121e0afbe612c6024ecd5e25d58",
+    "levels": {
+      "City": {
+        "rows": 139980,
+        "sha256": "a3ef4f36c58d942ecd57beb41025c83f0b20cf762afdd4f01a72162cae9e6e0c",
+        "sum_count_total_high": [
+          37966283,
+          53044082,
+          2751881
+        ]
+      },
+      "County": {
+        "rows": 139987,
+        "sha256": "36e2691848c84cbf79f32f6371cdc7442296cff393fcfd35819c0c54bb729f9f",
+        "sum_count_total_high": [
+          131123571,
+          175150307,
+          8821263
+        ]
+      },
+      "Location": {
+        "rows": 139987,
+        "sha256": "82fa8c2e5845ee2c6779e8859d48530b99d4610cd8965d61416802e92b536413",
+        "sum_count_total_high": [
+          850046,
+          1190946,
+          78357
+        ]
+      },
+      "Location_Fine": {
+        "rows": 139987,
+        "sha256": "34eca1866d5b487bd6306755d29c0650e4a4b0dac1b2f7bae4bb12eb4f913fc6",
+        "sum_count_total_high": [
+          396009,
+          555434,
+          36942
+        ]
+      },
+      "Street": {
+        "rows": 139977,
+        "sha256": "eccf63c877e617119b7a2552a8187a4b3f3a9d334d7cfa49809092cfb7bbb4a6",
+        "sum_count_total_high": [
+          2844549,
+          4000063,
+          199798
+        ]
+      }
+    }
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "timing": {
+    "runtime_artifact_verification_ms": 69.30962495971471,
+    "mysql_frozen_digest_ms": 3159.638083016034,
+    "cold_model_initialization_ms": 4364.24674995942,
+    "kmeans_ms": 0.3165419911965728,
+    "mysql_lookup_ms": 18.399874970782548,
+    "preprocessing_ms": 18.680249922908843,
+    "forest_ms": 2.5418329751119018,
+    "warm_prediction_ms": 40.0315829901956,
+    "mysql_canonical_replay_seconds": 29.285
+  },
+  "process_rss_mib": {
+    "before": 143.73,
+    "after_model": 382.98,
+    "after_canonical": 432.69
+  },
+  "lookup_publication": {
+    "import-operational": {
+      "schema": "project_k_mysql",
+      "inserted": true,
+      "verified_payloads": 127,
+      "artifact_verification_seconds": 0.133,
+      "publication_and_reconciliation_seconds": 16.827
+    },
+    "import-demo": {
+      "schema": "project_k_mysql_demo",
+      "inserted": true,
+      "verified_payloads": 127,
+      "artifact_verification_seconds": 0.146,
+      "publication_and_reconciliation_seconds": 17.081
+    },
+    "import-operational-rerun": {
+      "schema": "project_k_mysql",
+      "inserted": false,
+      "verified_payloads": 127,
+      "artifact_verification_seconds": 0.134,
+      "publication_and_reconciliation_seconds": 5.133
+    },
+    "import-demo-rerun": {
+      "schema": "project_k_mysql_demo",
+      "inserted": false,
+      "verified_payloads": 127,
+      "artifact_verification_seconds": 0.103,
+      "publication_and_reconciliation_seconds": 5.16
+    }
+  },
+  "archived_npz": {
+    "exact_digest_recovered": false,
+    "candidate_commit": "2cecd1307e4d9177016f4e0eb4b419b614cde76a",
+    "candidate_sha256": "9617064b53368356b08db896b08b598fcf4bdd41d3f2eb021574de744c5d9a73",
+    "candidate_used_for_expected_values": false,
+    "authorized_github_releases": 0,
+    "authorized_github_actions_artifacts": 0
+  },
+  "weighted_decision_check": {
+    "decisions_different_from_unweighted_argmax": 2058
+  },
+  "mysql_grants": {
+    "operational_reader": {
+      "model_table_privileges": [
+        "GRANT SELECT ON `project_k_mysql`.`ml_fitted_history`",
+        "GRANT SELECT ON `project_k_mysql`.`ml_model_versions`"
+      ],
+      "schema_wide_or_global_nonusage_grants": 0
+    },
+    "demo_reader": {
+      "model_table_privileges": [
+        "GRANT SELECT ON `project_k_mysql_demo`.`ml_fitted_history`",
+        "GRANT SELECT ON `project_k_mysql_demo`.`ml_model_versions`"
+      ],
+      "schema_wide_or_global_nonusage_grants": 0
+    },
+    "demo_writer": {
+      "model_table_privileges": [],
+      "schema_wide_or_global_nonusage_grants": 0
+    }
+  },
+  "live_http": {
+    "public_mode": "disabled",
+    "demo_mode": "verified_equivalent",
+    "live_cold_status_ms": 5432.1,
+    "warm_http_ms": [
+      44.65,
+      42.18,
+      43.19,
+      48.42,
+      45.96,
+      61.57,
+      53.15,
+      56.67,
+      55.23
+    ],
+    "warm_http_median_ms": 48.42,
+    "simultaneous_http_statuses": [
+      [
+        200,
+        429
+      ],
+      [
+        200,
+        429
+      ],
+      [
+        200,
+        429
+      ]
+    ],
+    "demo_rss_mib_before": 52.58,
+    "demo_rss_mib_after": 430.12,
+    "public_model_disabled_rss_mib": 37.84,
+    "dataset_revision_and_audit_unchanged": true
+  },
+  "tests": {
+    "phase_3_restored_baseline_passed": 76,
+    "phase_4_added": 9,
+    "passed": 85,
+    "failed": 0,
+    "warnings": 1,
+    "suite_seconds": 87.42
+  },
+  "browser": {
+    "desktop": [
+      1440,
+      900
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "operator_selection_preserved_when_prediction_differs": true,
+    "captures": [
+      "browser-verification/phase-4/prediction-disabled-1440.png",
+      "browser-verification/phase-4/prediction-disabled-390.png",
+      "browser-verification/phase-4/verified-prediction-1440.png",
+      "browser-verification/phase-4/verified-prediction-390.png"
+    ]
+  },
+  "operational_integrity": {
+    "accidents": 200000,
+    "source_payloads_verified": 200000,
+    "severity": {
+      "S1": 132253,
+      "S2": 37480,
+      "S3": 30267,
+      "Unknown": 0
+    },
+    "states_and_dc": 49,
+    "named_city_pairs": 9265,
+    "road_graphs": 3,
+    "road_nodes": 1195739,
+    "directed_road_edges": 2380156,
+    "selectable_locations": 112,
+    "original_model_payload_hashes_verified": 127
+  },
+  "acceptance": {
+    "phase_4": "PASS",
+    "live_demo": "ENABLED",
+    "public_default": "DISABLED",
+    "reference_basis": "independent_pinned_runtime_replay"
+  }
+}

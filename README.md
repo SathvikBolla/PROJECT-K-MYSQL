@@ -91,6 +91,12 @@ python -m scripts.verify_phase3 \
 
 The tests read the operational pilot and history without mutating it. Effectful checks write only to the isolated demo or dedicated test schema. For an existing compatible Chromium binary, set `PK_BROWSER_EXECUTABLE`. To save populated captures and scenario evidence, set `PK_PHASE3_SCREENSHOTS` and `PK_PHASE3_EVIDENCE`.
 
+## Optional verified severity prediction
+
+Phase 4 reuses the existing frozen Random Forest + K-Means release. The Government form can request an optional prediction while recorded severity remains manually controlled. Public and default startup keep the model disabled.
+
+Use Python 3.13 and the versions in `requirements-ml.txt` to run the model. For artifact verification, frozen-history import, original reference replay, unified regression and a model-enabled loopback demo, follow the [Phase 4 handoff](docs/PHASE_4_HANDOFF.md). [Model API](docs/ML_INPUT_SCHEMA.md) · [Parity results](docs/ML_PARITY_REPORT.md)
+
 ## Government write policy
 
 `PK_WRITE_MODE=disabled` is the default. Both portals, analytics and management reads open directly. The backend denies anonymous mutation and the ordinary runtime reader lacks accident and location write privileges. A trusted deployment can use `PK_WRITE_MODE=private-network`, exact HTTPS origin and explicit private CIDR ranges with separate writer credentials and a dedicated listener. [Government write policy](docs/GOVERNMENT_WRITE_POLICY.md)

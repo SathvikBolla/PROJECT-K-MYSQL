@@ -1,0 +1,58 @@
+{
+  "version": "rf-s20-w2-adjusted-7d1e7c9fa0bd",
+  "manifest_sha256": "543050ab42f5809cdb61b464dd18e8aacc3addd50c82efd1a70d543f3d61b837",
+  "history_sha256": "85be21c200e885791e97158537c1a7bfbcec7121e0afbe612c6024ecd5e25d58",
+  "reference_commit": "7da20300084abb81b534f6ff55b0c63057f9603f",
+  "test_sha256": "e4337f3bb81c94324c164559c6a109c3acc88ab2152b006bc736e70d7a89344a",
+  "reference_sha256": "b976f29c1e4bc85c83a047bb3250d0fc7f734150008d8125becc302e257e5228",
+  "canonical_records": 30000,
+  "feature_row_mismatches": 0,
+  "cluster_mismatches": 0,
+  "prediction_mismatches": 0,
+  "probability_values_outside_tolerance": 0,
+  "max_absolute_probability_difference": 0.0,
+  "startup": {
+    "features": {
+      "Start_Time": "2019-05-01T13:00:00",
+      "Start_Lat": 37.876,
+      "Start_Lng": -107.885,
+      "Temperature(F)": 34,
+      "Humidity(%)": 93,
+      "Pressure(in)": 21.46,
+      "Visibility(mi)": 7,
+      "Wind_Speed(mph)": 3,
+      "State": "CO",
+      "Wind_Direction": "SSE",
+      "Weather_Condition": "Light Rain",
+      "Sunrise_Sunset": "Day",
+      "Amenity": false,
+      "Bump": false,
+      "Crossing": false,
+      "Give_Way": false,
+      "Junction": false,
+      "No_Exit": false,
+      "Railway": false,
+      "Roundabout": false,
+      "Station": false,
+      "Stop": false,
+      "Traffic_Calming": false,
+      "Traffic_Signal": false,
+      "Turning_Loop": false
+    },
+    "expected": {
+      "raw_cluster": 5,
+      "raw_probabilities": [
+        0.2873926553857999,
+        0.1967802205079917,
+        0.5158271241062082
+      ],
+      "class_order": [
+        1,
+        2,
+        3
+      ],
+      "original_severity": 4
+    },
+    "source_contract_sha256": "605a4fc8036f256ceb630fba6603e1ac8786473a3772a8a4aa07454b210096c8"
+  }
+}

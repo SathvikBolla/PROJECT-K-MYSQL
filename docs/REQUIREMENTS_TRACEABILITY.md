@@ -1,6 +1,6 @@
 # Requirements traceability
 
-The separate **PROJECT K — FINAL CODEX MASTER PROMPT** was referenced in both instructions. The supplied material contained the Phase 1 brief and the Phase 1 final corrections. This matrix traces the supplied Phase 1–3 instructions, with the latest applicable instructions taking precedence. Requirements present only in the master prompt remain blocked for reconciliation.
+The separate **PROJECT K — FINAL CODEX MASTER PROMPT** was referenced in both instructions. The supplied material contained the Phase 1 brief and the Phase 1 final corrections. This matrix traces the supplied Phase 1–4 instructions, with the latest applicable instructions taking precedence. Requirements present only in the master prompt remain blocked for reconciliation.
 
 | Requirement | Classification | Implementation or evidence |
 | --- | --- | --- |
@@ -23,7 +23,9 @@ The separate **PROJECT K — FINAL CODEX MASTER PROMPT** was referenced in both 
 | Audit and dataset revision utilities, anonymous attribution, accident version and soft deletion foundation | Implemented and verified | Tested in one isolated transaction. Migration 007 supports explicit anonymous actors and preserves legacy references. Phase 3 checks rollback, stale versions and writer grants. |
 | Cross-portal dataset synchronization | Implemented and verified | Accident and location scenario matrix with revision, aggregate and corridor evidence. [Synchronization](DATASET_SYNCHRONIZATION.md) |
 | Frozen fitted-history schema and verified RF artifact preservation | Implemented and verified | Read-only model manifest and 127 payload hash checks. [ML readiness](ML_INTEGRATION_READINESS.md) |
-| Full model compatibility, MySQL fitted-history population and inference parity | Scheduled for a later phase | Phase 4. The reference NPZ or verified equivalent is still required for full row-level parity. |
+| Full model compatibility, MySQL fitted-history population and inference parity | Implemented and verified | 699,918 exact lookup rows, exact startup results and zero differences on the independently replayed 30,000-record reference. [Parity](ML_PARITY_REPORT.md) |
+| Original archived reference NPZ recovery | Blocked | Exact archive remains unavailable. The verified equivalent is an independent replay of the pinned runtime. |
+| Optional Government prediction and retained manual severity | Implemented and verified | Protected inference with explicit deployment settings, isolated CRUD tests and Chromium. [Phase 4 handoff](PHASE_4_HANDOFF.md) |
 | Runtime deployment container | Implemented and verified | Non-root image built and smoke-tested with Government writes disabled. |
 | End-to-end production HTTPS and MySQL TLS configuration | Implemented but not verified | Configuration hooks exist. Verification was local and used Docker MySQL. No new hosted deployment was requested. |
 | Requirements unique to the separate master prompt | Blocked | Awaiting the master prompt. The corrections can be verified independently. |

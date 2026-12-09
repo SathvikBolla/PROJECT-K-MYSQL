@@ -11,9 +11,11 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend.api.citizen import CitizenService, RouteBodyLimit, router as citizen_router
 from backend.api.government import router
+from backend.api.ml import router as ml_router
 from backend.config import ROOT, Settings
 from backend.database.connection import transaction
 from backend.government.analytics import SpatialCache
+from backend.ml.service import InferenceService
 from backend.security.write_policy import SAFE_METHODS
 
 LOGGER = logging.getLogger("project_k")
@@ -33,9 +35,11 @@ def create_app(settings=None):
     app.state.settings = settings
     app.state.citizen = CitizenService(settings)
     app.state.government = SpatialCache()
+    app.state.inference = InferenceService(settings)
     app.add_middleware(RouteBodyLimit)
     app.include_router(router, prefix=API)
     app.include_router(citizen_router, prefix=API)
+    app.include_router(ml_router, prefix=API)
     app.mount("/css", StaticFiles(directory=FRONTEND / "css"), name="styles")
     app.mount("/js", StaticFiles(directory=FRONTEND / "js"), name="scripts")
 
@@ -43,7 +47,11 @@ def create_app(settings=None):
     async def response_headers(request: Request, call_next):
         request.state.request_id = uuid4().hex
         government_api = request.url.path == API + "/government" or request.url.path.startswith(API + "/government/")
-        if government_api and request.method not in SAFE_METHODS:
+        model_api = request.url.path.startswith(API + "/ml/")
+        if request.url.path.rstrip("/") == API + "/ml/predict" and request.method == "POST" and settings.write_policy.actor(request) is None:
+            response = error(request, 403, "prediction_forbidden",
+                             "Model prediction requires an authorized local demo or trusted private network")
+        elif government_api and request.method not in SAFE_METHODS:
             actor = settings.write_policy.actor(request)
             if actor is None:
                 response = error(request, 403, "dataset_writes_disabled", "Dataset writes are disabled for this request")
@@ -60,7 +68,7 @@ def create_app(settings=None):
             response.headers["Content-Security-Policy"] = (
                 "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
             )
-        if government_api or request.url.path.startswith((API + "/routes/", API + "/catalog/")):
+        if government_api or model_api or request.url.path.startswith((API + "/routes/", API + "/catalog/")):
             response.headers["Cache-Control"] = "no-store"
         if settings.production:
             response.headers["Strict-Transport-Security"] = "max-age=31536000"

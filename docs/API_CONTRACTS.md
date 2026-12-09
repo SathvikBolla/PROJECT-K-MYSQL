@@ -48,4 +48,11 @@ Government GET endpoints are public. Writes require an enabled policy, authorize
 
 Invalid versions, stale revisions and reuse of a create UUID with different data return HTTP 409. Inactive or missing records return 404. Unsupported payloads return 422 and large payloads return 413. Dataset mutations and mutable reads use `Cache-Control: no-store`. The public audit endpoint returns aggregate status. See [Write policy](GOVERNMENT_WRITE_POLICY.md).
 
-Model contracts are reserved for Phase 4 and subject to full frozen-reference parity.
+## Optional frozen model
+
+| Method and path | Access | Result |
+| --- | --- | --- |
+| GET `/ml/model` | Public, read-only | Pinned model identity, separate readiness and verification status, required inputs, class order and severity mapping |
+| POST `/ml/predict` | Explicit local demo or trusted private origin and direct peer | Actual prediction for one active original imported observation or validated raw feature set, model identity, source, raw probabilities, weighted scores, cluster and limitations |
+
+Prediction is limited to one active request per worker and 8 KiB per body. HTTP 403 indicates the network or exact Origin boundary denied access, 422 indicates invalid or insufficient inputs, 429 indicates an active prediction, and 503 indicates unverified or unavailable model resources. Responses use `no-store`. Model status may initialize the optional resource on an eligible request. Prediction does not mutate the dataset, audit records or revision. [Input schema](ML_INPUT_SCHEMA.md)

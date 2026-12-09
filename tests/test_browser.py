@@ -21,7 +21,8 @@ def web_server(settings, *, writable=False):
         port = listener.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
     env = dict(os.environ, PK_DB_NAME=settings.database, PK_DB_USER=settings.username,
-               PK_DB_PASSWORD=settings.password, PK_ENV="test", PK_WRITE_MODE="disabled")
+               PK_DB_PASSWORD=settings.password, PK_ENV="test", PK_WRITE_MODE="disabled",
+               PK_ML_ENABLED="1" if settings.ml_enabled else "0", PK_ML_ARTIFACTS=settings.ml_artifacts)
     if writable:
         env.update(PK_WRITE_MODE="local-demo", PK_WRITE_ORIGIN=url,
                    PK_WRITER_USER=settings.writer_username, PK_WRITER_PASSWORD=settings.writer_password)

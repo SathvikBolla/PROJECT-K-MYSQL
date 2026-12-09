@@ -79,3 +79,8 @@ dialog::backdrop { background:#15324576; }
   .gov-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .gov-map { height:22rem; }
 }
+
+.ml-suggestion { border-top: 1px solid var(--line, #d4e0df); margin-top: .8rem; padding-top: .8rem; }
+.ml-suggestion summary { cursor: pointer; font-weight: 650; }
+.ml-suggestion .action { margin-top: .7rem; }
+.ml-suggestion p { margin: .6rem 0; }
