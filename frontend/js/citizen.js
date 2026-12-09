@@ -251,8 +251,9 @@ function renderCards() {
     button.dataset.route = route.id;
     button.style.setProperty("--route", route.color);
     const evidence = route.historical;
-    button.append(html("strong", `Route ${index + 1}`),
-      html("span", `${metres(route.distance_m)} · ${duration(route.duration_s)} estimated`),
+    const measures = html("span", `${metres(route.distance_m)} · ${duration(route.duration_s)} estimated`);
+    measures.className = "route-measures";
+    button.append(html("strong", `Route ${index + 1}`), measures,
       html("span", evidence.total === null ? `Evidence ${evidence.status}` :
         `${evidence.total} observations · ${evidence.per_km} per km`));
     if (evidence.counts) button.append(html("span", CLASSES.map(([id]) =>

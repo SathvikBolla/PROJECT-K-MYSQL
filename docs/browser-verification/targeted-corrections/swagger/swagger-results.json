@@ -1,0 +1,219 @@
+{
+  "schema": "project_k_mysql_demo",
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/government/accidents",
+      "parameters": null,
+      "status": 201,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/government/accidents",
+      "parameters": {
+        "q": "Swagger QA fixture"
+      },
+      "status": 200,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/government/accidents/200082",
+      "parameters": {
+        "key": 200082
+      },
+      "status": 200,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/government/accidents/200082",
+      "parameters": {
+        "key": 200082
+      },
+      "status": 200,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/government/accidents/200082",
+      "parameters": {
+        "key": 200082
+      },
+      "status": 200,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/government/accidents/200082",
+      "parameters": {
+        "key": 200082
+      },
+      "status": 200,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/government/accidents/200082",
+      "parameters": {
+        "key": 200082
+      },
+      "status": 404,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/government/locations",
+      "parameters": null,
+      "status": 201,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/government/locations",
+      "parameters": {
+        "q": "Swagger QA location"
+      },
+      "status": 200,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/government/locations/172",
+      "parameters": {
+        "key": 172
+      },
+      "status": 200,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/government/locations/172",
+      "parameters": {
+        "key": 172
+      },
+      "status": 200,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/government/locations/172",
+      "parameters": {
+        "key": 172
+      },
+      "status": 200,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/government/locations/172",
+      "parameters": {
+        "key": 172
+      },
+      "status": 404,
+      "profile": "protected_local_demo"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/government/accidents",
+      "parameters": null,
+      "status": 403,
+      "profile": "public_read_only"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/government/accidents/200082",
+      "parameters": {
+        "key": 200082
+      },
+      "status": 403,
+      "profile": "public_read_only"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/government/accidents/200082",
+      "parameters": {
+        "key": 200082
+      },
+      "status": 403,
+      "profile": "public_read_only"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/government/accidents/200082",
+      "parameters": {
+        "key": 200082
+      },
+      "status": 403,
+      "profile": "public_read_only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/government/locations",
+      "parameters": null,
+      "status": 403,
+      "profile": "public_read_only"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/government/locations/172",
+      "parameters": {
+        "key": 172
+      },
+      "status": 403,
+      "profile": "public_read_only"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/government/locations/172",
+      "parameters": {
+        "key": 172
+      },
+      "status": 403,
+      "profile": "public_read_only"
+    }
+  ],
+  "accident": {
+    "actions": [
+      "create",
+      "update",
+      "update",
+      "delete"
+    ],
+    "entity_versions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "dataset_revisions": [
+      366,
+      367,
+      368,
+      369
+    ],
+    "actor_kind": "anonymous_local_demo",
+    "entity_id": 200082
+  },
+  "location": {
+    "actions": [
+      "create",
+      "update",
+      "deactivate"
+    ],
+    "entity_versions": [
+      1,
+      2,
+      3
+    ],
+    "dataset_revisions": [
+      370,
+      371,
+      372
+    ],
+    "actor_kind": "anonymous_local_demo",
+    "entity_id": 172
+  },
+  "public_revision_and_audit_unchanged": true
+}

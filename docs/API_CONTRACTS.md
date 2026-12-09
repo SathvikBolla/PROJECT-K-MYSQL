@@ -1,6 +1,6 @@
 # API contracts
 
-All routes below use the `/api/v1` prefix. JSON errors use `{code, message, requestId}`. Government responses use `Cache-Control: no-store`. Both portals and ordinary read endpoints are available directly. Normal error codes include `403` for a denied Government write request, `422` for constraint validation and `503` for unavailable MySQL.
+All routes below use the `/api/v1` prefix. JSON errors use `{code, message, requestId}`. Government responses use `Cache-Control: no-store`. Both portals and ordinary read endpoints are available directly. Citizen and model responses are also sent with `Cache-Control: no-store`. Normal error codes include `403` for a denied Government write request, `422` for constraint validation and `503` for unavailable MySQL.
 
 ## Implemented
 
@@ -16,14 +16,16 @@ All routes below use the `/api/v1` prefix. JSON errors use `{code, message, requ
 
 ## Citizen Portal
 
-| Method and path | Query or body | Result |
+| Method and path | Query or body | OpenAPI 200 schema |
 | --- | --- | --- |
-| GET `/catalog/states` | None | State/DC codes and names, historical city counts and pilot city counts. |
-| GET `/catalog/cities` | `state`, `cursor`, `limit` (maximum 250) | Stable city IDs, historical catalogue flag, and `partial` or `unavailable` routing. |
-| GET `/catalog/locations` | `city_id` | Proven locations, name/context label, OSM identity, location and snap coordinates, distance, city timezone and current city local time. |
-| POST `/routes/compare` | JSON `{city_id, origin_id, destination_id, departure}`, up to 2048 bytes | Route status, coverage, departure, endpoints, limitations, revision, timings, and up to three GeoJSON LineStrings with distance, duration, maneuvers, cumulative measures, evidence and advisory groups. |
-| GET `/routes/{id}/observations` | `revision`, `cursor`, `limit` (maximum 200) | Stable route/revision, evidence status, full total and bounded page of public observations. |
-| GET `/map/roads` | `city_id`, `south`, `west`, `north`, `east`, `detail` (0–2) | Bounded road display polylines, road class, optional name and attribution. |
+| GET `/catalog/states` | None | `CatalogStates` contains state/DC codes and names, historical city counts and pilot city counts. |
+| GET `/catalog/cities` | `state`, `cursor`, `limit` (maximum 250) | `CatalogCities` contains stable city IDs, historical catalogue flags, routing status and nullable `next_cursor`. |
+| GET `/catalog/locations` | `city_id` | `CatalogLocations` contains proven locations, names/context labels, source IDs, coordinates, snap coordinates/distance, and nullable timezone and current city local time. |
+| POST `/routes/compare` | JSON `{city_id, origin_id, destination_id, departure}`, up to 2048 bytes | `RouteComparison` contains status, coverage, departure, endpoints, limitations, revision, timings, and up to three routes with GeoJSON LineStrings, distance, duration, maneuvers, cumulative measures and historical evidence. |
+| GET `/routes/{id}/observations` | `revision`, `cursor`, `limit` (maximum 200) | `RouteObservations` contains route ID, revision, evidence status, nullable total, typed public observations and nullable `next_cursor`. |
+| GET `/map/roads` | `city_id`, `south`, `west`, `north`, `east`, `detail` (0–2) | `RoadGeometry` contains bounded road display polylines, truncation and attribution. Each item retains `[minor, [[longitude, latitude], ...], name]` with a nullable name. |
+
+FastAPI validates these success responses before serialization. OpenAPI describes the existing JSON error envelope for the documented Citizen, model and Government CRUD error codes. Status, nullable fields and pagination retain their existing wire forms. A route's historical summary uses `matched` or `zero` with numeric counts, or `partial` or `unavailable` with null totals, counts, percentages and observations per kilometre.
 
 Compare accepts an ISO local time or an ISO offset timestamp. JSON uses longitude before latitude. A native route with no matching observations is distinguishable from absent evidence. A known city outside the pilot has no selectable routing locations. HTTP 422 denotes invalid inputs or unsupported endpoints, 409 means the dataset revision changed, 404 can signal an evicted comparison, 429 signals route saturation, and 413 guards request size.
 
@@ -52,7 +54,9 @@ Invalid versions, stale revisions and reuse of a create UUID with different data
 
 | Method and path | Access | Result |
 | --- | --- | --- |
-| GET `/ml/model` | Public, read-only | Pinned model identity, separate readiness and verification status, required inputs, class order and severity mapping |
-| POST `/ml/predict` | Explicit local demo or trusted private origin and direct peer | Actual prediction for one active original imported observation or validated raw feature set, model identity, source, raw probabilities, weighted scores, cluster and limitations |
+| GET `/ml/model` | Public, read-only | `ModelStatus` contains pinned identity, separate readiness and verification status, required inputs, class order and severity mapping. |
+| POST `/ml/predict` | Explicit local demo or trusted private origin and direct peer | `ModelPrediction` contains the input source, model identity, recorded severity when known, distinct predicted labels, three raw probabilities and weighted scores in the pinned class order, cluster and limitations. |
 
 Prediction is limited to one active request per worker, 32 requests per ten seconds per enabled worker, and 8 KiB per body. HTTP 403 indicates the network or exact Origin boundary denied access, 422 indicates invalid or insufficient inputs, 429 indicates an active prediction, and 503 indicates unverified or unavailable model resources. Responses use `no-store`. Model status may initialize the optional resource on an eligible request. Prediction does not mutate the dataset, audit records or revision. [Input schema](ML_INPUT_SCHEMA.md)
+
+See [targeted verification](TARGETED_CORRECTION_VERIFICATION.md) for the generated-schema checks, deliberate malformed-response tests and protected Swagger evidence.

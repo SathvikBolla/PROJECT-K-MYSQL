@@ -13,6 +13,10 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from pymysql import MySQLError
 
+from backend.api.response_models import (
+    CatalogCities, CatalogLocations, CatalogStates, RoadGeometry, RouteComparison, RouteObservations,
+    error_responses,
+)
 from backend.database.connection import read_snapshot, transaction
 from backend.routing.catalogue import CITY_SQL, coverage, eligible, pilot_city
 from backend.routing.engine import RoutingLimit, Trip, alternatives, route_metrics
@@ -145,7 +149,7 @@ def graph_for(request, city):
     return graph, envelope, zone
 
 
-@router.get("/catalog/states")
+@router.get("/catalog/states", response_model=CatalogStates, responses=error_responses(503))
 def states(request: Request):
     with transaction(request.app.state.settings) as db:
         db.execute("""SELECT s.code, s.name, COUNT(c.id) AS historical_cities
@@ -160,7 +164,7 @@ def states(request: Request):
     return {"items": [dict(row, pilot_cities=native.get(row["code"], 0)) for row in rows]}
 
 
-@router.get("/catalog/cities")
+@router.get("/catalog/cities", response_model=CatalogCities, responses=error_responses(404, 422, 503))
 def cities(request: Request, state: str = Query(pattern=STATE_RE),
            cursor: int = Query(0, ge=0, le=MAX_ID), limit: int = Query(200, ge=1, le=250)):
     with transaction(request.app.state.settings) as db:
@@ -175,7 +179,7 @@ def cities(request: Request, state: str = Query(pattern=STATE_RE),
             "next_cursor": rows[limit - 1]["id"] if len(rows) > limit else None}
 
 
-@router.get("/catalog/locations")
+@router.get("/catalog/locations", response_model=CatalogLocations, responses=error_responses(404, 422, 503))
 def locations(request: Request, city_id: int = Query(gt=0, le=MAX_ID)):
     with transaction(request.app.state.settings) as db:
         city = require_city(db, city_id)
@@ -186,7 +190,8 @@ def locations(request: Request, city_id: int = Query(gt=0, le=MAX_ID)):
             "local_time": datetime.now(ZoneInfo(pilot[1])).strftime("%Y-%m-%dT%H:%M") if pilot else None}
 
 
-@router.post("/routes/compare")
+@router.post("/routes/compare", response_model=RouteComparison,
+             responses=error_responses(404, 409, 413, 422, 429, 503))
 def compare(request: Request, query: RouteQuery):
     app = service(request)
     if not app.slots.acquire(blocking=False):
@@ -257,7 +262,8 @@ def compare_routes(request, query):
                           "routing": round(1000 * (routed - search), 1), "evidence": round(1000 * (monotonic() - routed), 1)}}
 
 
-@router.get("/routes/{route_id}/observations")
+@router.get("/routes/{route_id}/observations", response_model=RouteObservations,
+            responses=error_responses(404, 409, 422, 503))
 def observations(request: Request, route_id: str, revision: Optional[int] = Query(None, ge=1, le=MAX_ID),
                  cursor: int = Query(0, ge=0, le=20_000), limit: int = Query(100, ge=1, le=200)):
     if len(route_id) != 32 or any(ch not in "0123456789abcdef" for ch in route_id):
@@ -274,7 +280,7 @@ def observations(request: Request, route_id: str, revision: Optional[int] = Quer
             "items": rows[cursor:cursor + limit], "next_cursor": cursor + limit if cursor + limit < len(rows) else None}
 
 
-@router.get("/map/roads")
+@router.get("/map/roads", response_model=RoadGeometry, responses=error_responses(404, 422, 503))
 def map_roads(request: Request, city_id: int = Query(gt=0, le=MAX_ID),
               south: float = Query(ge=-90, le=90), north: float = Query(ge=-90, le=90),
               west: float = Query(ge=-180, le=180), east: float = Query(ge=-180, le=180),
@@ -311,7 +317,7 @@ def map_roads(request: Request, city_id: int = Query(gt=0, le=MAX_ID),
             if count + len(line) > 12000 or len(items) >= 2000:
                 truncated = True
                 break
-            items.append([rank > 4, line, name if detail == 2 else None])
+            items.append((rank > 4, line, name if detail == 2 else None))
             count += len(line)
         if truncated:
             break

@@ -1,6 +1,7 @@
 import {severityColor} from "./severity.js";
 
 const rad = Math.PI / 180;
+const ROAD_NAME_SCALE = 7500000;
 const world = ([lon, lat]) => [lon / 360,
   -Math.log(Math.tan(Math.PI / 4 + Math.max(-85.05112878, Math.min(85.05112878, lat)) * rad / 2)) / (2 * Math.PI)];
 const geographical = ([x, y]) => [x * 360, (2 * Math.atan(Math.exp(-2 * Math.PI * y)) - Math.PI / 2) / rad];
@@ -122,7 +123,7 @@ export class NativeMap {
     this.draw();
     const [west, north] = this.unproject([0, 0]);
     const [east, south] = this.unproject([this.width, this.height]);
-    this.onViewport({west, south, east, north, detail: this.scale > 9500000 ? 2 : this.scale > 3300000 ? 1 : 0});
+    this.onViewport({west, south, east, north, detail: this.scale >= ROAD_NAME_SCALE ? 2 : this.scale > 3300000 ? 1 : 0});
   }
 
   setRoads(roads) {
@@ -142,25 +143,34 @@ export class NativeMap {
     if (!this.width) return;
     const ctx = this.base.getContext("2d");
     ctx.clearRect(0, 0, this.width, this.height);
-    for (const [minor, color, size] of [[true, "#b9c6bb", 1.0], [false, "#a6b5a9", 3.2], [false, "#fcfaf1", 1.7]]) {
+    for (const [minor, color, size] of [[true, "#bec9c3", 1.0], [false, "#899c93", 3.1], [false, "#fffdf4", 1.9]]) {
       ctx.beginPath();
       for (const [category, line] of this.roads) if (category === minor) this.line(ctx, line);
       ctx.strokeStyle = color;
       ctx.lineWidth = size;
       ctx.stroke();
     }
-    if (this.scale < 10500000) return;
+    if (this.scale < ROAD_NAME_SCALE) return;
     const names = new Set();
-    ctx.font = "10px sans-serif";
-    ctx.fillStyle = "#4c5a53";
+    const labels = [];
+    ctx.font = "11px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#324a45";
+    ctx.strokeStyle = "#fffdf4";
+    ctx.lineWidth = 2.8;
+    ctx.lineJoin = "round";
     for (const [minor, line, name] of this.roads) {
       if (minor || !name || names.has(name)) continue;
       const [x, y] = this.project(line[Math.floor(line.length / 2)]);
-      if (x > 14 && x < this.width - 30 && y > 45 && y < this.height - 22) {
-        names.add(name);
-        ctx.fillText(name, x, y - 4);
-      }
-      if (names.size > 32) break;
+      const half = ctx.measureText(name).width / 2 + 4;
+      const left = x - half, right = x + half;
+      if (left < 8 || right > this.width - 8 || y < 59 || y > this.height - 22 ||
+          labels.some(label => Math.abs(y - label.y) < 17 && left < label.right && right > label.left)) continue;
+      names.add(name);
+      labels.push({left, right, y});
+      ctx.strokeText(name, x, y - 4);
+      ctx.fillText(name, x, y - 4);
+      if (names.size === 32) break;
     }
   }
 

@@ -11,7 +11,8 @@ export class Navigation {
     this.onMove = onMove;
     this.verifyEvidence = verifyEvidence;
     this.voice = byId("voice");
-    byId("voice-label").hidden = !("speechSynthesis" in window);
+    this.voiceAvailable = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
+    byId("voice-label").hidden = !this.voiceAvailable;
     for (const control of ["start", "pause", "resume", "stop"]) byId(control).onclick = () => this[control]();
     byId("reset-sim").onclick = () => this.setRoute(this.route);
     this.setRoute(null);
@@ -54,6 +55,7 @@ export class Navigation {
 
   cancel() {
     cancelAnimationFrame(this.frame);
+    this.pending = new Set();
     if (this.spoke) window.speechSynthesis?.cancel();
     this.spoke = false;
   }
@@ -101,25 +103,31 @@ export class Navigation {
   }
 
   warn(travelled) {
+    if (this.state !== "playing") return;
     const route = this.route;
-    const pending = [];
+    const pending = this.pending;
+    const eligible = [];
     route.historical.advisories.forEach((cluster, index) => {
-      if (this.warned.has(index) || cluster.at_m < travelled - 30 || cluster.at_m > travelled + LOOKAHEAD) return;
-      this.warned.add(index);
-      pending.push(cluster);
+      if (this.warned.has(index) || pending.has(index) ||
+          cluster.at_m < travelled - 30 || cluster.at_m > travelled + LOOKAHEAD) return;
+      pending.add(index);
+      eligible.push([index, cluster]);
     });
-    if (!pending.length) return;
+    if (!eligible.length) return;
     this.verifyEvidence(route).then(current => {
-      if (!current || route !== this.route || this.state !== "playing") return;
-      for (const cluster of pending) {
+      if (this.pending !== pending) return;
+      for (const [index] of eligible) pending.delete(index);
+      if (!current || this.state !== "playing") return;
+      for (const [index, cluster] of eligible) {
+        this.warned.add(index);
         const classes = CLASSES.filter(([id]) => cluster.counts[id]).map(([id, label]) => `${cluster.counts[id]} ${label.toLowerCase()}`);
         const message = `Historical observations nearby · ${classes.join(", ")}.`;
         const list = byId("advisories");
         list.prepend(html("p", message));
         while (list.children.length > 4) list.lastChild.remove();
-        if (this.voice.checked && "speechSynthesis" in window) {
+        if (this.voice.checked && this.voiceAvailable) {
           this.spoke = true;
-          window.speechSynthesis.speak(new SpeechSynthesisUtterance(message));
+          window.speechSynthesis.speak(new window.SpeechSynthesisUtterance(message));
         }
       }
     });

@@ -5,6 +5,7 @@ from typing import Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ValidationError
 
+from backend.api.response_models import error_responses
 from backend.database.connection import transaction, writer_configured
 from backend.government.analytics import MAX_MERCATOR_LAT, severity
 from backend.government.locations import mutate_location
@@ -16,6 +17,7 @@ from backend.government.schemas import (AccidentCreate, AccidentPatch, AccidentR
 from backend.routing.evidence import current_revision
 
 router = APIRouter(prefix="/government", tags=["government"])
+WRITE_ERRORS = error_responses(403, 404, 409, 413, 422, 503)
 
 
 class RevisionStatus(BaseModel):
@@ -76,7 +78,7 @@ def spatial(request: Request, south: float = Query(ge=-MAX_MERCATOR_LAT, le=MAX_
     return request.app.state.government.load(request.app.state.settings, scope, revision, (south, west, north, east), zoom)
 
 
-@router.get("/accidents", response_model=AccidentPage)
+@router.get("/accidents", response_model=AccidentPage, responses=error_responses(422, 503))
 def accidents(request: Request, scope: Filters = Depends(filters), q: str = Query("", max_length=100),
               sort: Literal["newest", "oldest", "date"] = "newest", limit: int = Query(25, ge=1, le=100),
               offset: int = Query(0, ge=0, le=200000)):
@@ -84,7 +86,7 @@ def accidents(request: Request, scope: Filters = Depends(filters), q: str = Quer
                      limit=limit, offset=offset)
 
 
-@router.get("/accidents/{key}", response_model=AccidentRecord)
+@router.get("/accidents/{key}", response_model=AccidentRecord, responses=error_responses(404, 422, 503))
 def accident(request: Request, key: Id):
     with transaction(request.app.state.settings) as db:
         return required_record(db, "accidents", key)
@@ -94,27 +96,27 @@ def write_accident(request, action, model, key=None):
     return mutate_accident(request.app.state.settings, request.state.write_actor, action, model, key)
 
 
-@router.post("/accidents", response_model=AccidentMutation, status_code=201)
+@router.post("/accidents", response_model=AccidentMutation, status_code=201, responses=WRITE_ERRORS)
 def create_accident(request: Request, model: AccidentCreate):
     return write_accident(request, "create", model)
 
 
-@router.put("/accidents/{key}", response_model=AccidentMutation)
+@router.put("/accidents/{key}", response_model=AccidentMutation, responses=WRITE_ERRORS)
 def replace_accident(request: Request, key: Id, model: AccidentReplace):
     return write_accident(request, "update", model, key)
 
 
-@router.patch("/accidents/{key}", response_model=AccidentMutation)
+@router.patch("/accidents/{key}", response_model=AccidentMutation, responses=WRITE_ERRORS)
 def update_accident(request: Request, key: Id, model: AccidentPatch):
     return write_accident(request, "update", model, key)
 
 
-@router.delete("/accidents/{key}", response_model=AccidentMutation)
+@router.delete("/accidents/{key}", response_model=AccidentMutation, responses=WRITE_ERRORS)
 def delete_accident(request: Request, key: Id, model: Versioned):
     return write_accident(request, "delete", model, key)
 
 
-@router.get("/locations", response_model=LocationPage)
+@router.get("/locations", response_model=LocationPage, responses=error_responses(422, 503))
 def locations(request: Request, state: Optional[StateCode] = None, city_id: Optional[Id] = None,
               q: str = Query("", max_length=100), sort: Literal["newest", "oldest", "date"] = "newest",
               limit: int = Query(25, ge=1, le=100), offset: int = Query(0, ge=0, le=200000)):
@@ -126,7 +128,7 @@ def locations(request: Request, state: Optional[StateCode] = None, city_id: Opti
                      limit=limit, offset=offset)
 
 
-@router.get("/locations/{key}", response_model=LocationRecord)
+@router.get("/locations/{key}", response_model=LocationRecord, responses=error_responses(404, 422, 503))
 def location(request: Request, key: Id):
     with transaction(request.app.state.settings) as db:
         return required_record(db, "locations", key)
@@ -137,16 +139,16 @@ def write_location(request, action, model, key=None):
                            request.state.write_actor, action, model, key)
 
 
-@router.post("/locations", response_model=LocationMutation, status_code=201)
+@router.post("/locations", response_model=LocationMutation, status_code=201, responses=WRITE_ERRORS)
 def create_location(request: Request, model: LocationCreate):
     return write_location(request, "create", model)
 
 
-@router.patch("/locations/{key}", response_model=LocationMutation)
+@router.patch("/locations/{key}", response_model=LocationMutation, responses=WRITE_ERRORS)
 def update_location(request: Request, key: Id, model: LocationPatch):
     return write_location(request, "update", model, key)
 
 
-@router.delete("/locations/{key}", response_model=LocationMutation)
+@router.delete("/locations/{key}", response_model=LocationMutation, responses=WRITE_ERRORS)
 def deactivate_location(request: Request, key: Id, model: Versioned):
     return write_location(request, "deactivate", model, key)

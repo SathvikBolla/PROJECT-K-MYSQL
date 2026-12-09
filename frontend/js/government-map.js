@@ -9,7 +9,7 @@ const tint = Array.from({length: 256}, (_, index) => {
   return gradient[start].map((value, channel) => value + fraction * (gradient[start + 1][channel] - value));
 });
 const styles = {
-  boundaries: ["#899e95", 1.2], lakes: ["#7daac1", 1.6], coast: ["#7daac1", 1.6], roads: ["#b5b3a3", .85],
+  boundaries: ["#82968d", 1.15], lakes: ["#5791aa", 1.8], coast: ["#5791aa", 1.8], roads: ["#a09b87", 1.0],
 };
 
 export class GovernmentMap extends NativeMap {

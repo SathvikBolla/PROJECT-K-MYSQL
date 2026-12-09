@@ -8,6 +8,7 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
+from backend.api.response_models import ModelPrediction, ModelStatus, error_responses
 from backend.database.connection import read_snapshot, transaction
 from backend.ml.release import CLASS_ORDER, DATASET_LABELS, FEATURE_COUNT, MODEL_ID, NAME, VERSION
 
@@ -106,7 +107,7 @@ def identity():
     return {"model_id": MODEL_ID, "model_name": NAME, "model_version": VERSION}
 
 
-@router.get("/model")
+@router.get("/model", response_model=ModelStatus)
 def model_status(request: Request):
     settings = request.app.state.settings
     can_predict = settings.write_policy.actor(request, capability=True) is not None
@@ -119,7 +120,7 @@ def model_status(request: Request):
                                  for code, label in zip(CLASS_ORDER, DATASET_LABELS)]}
 
 
-@router.post("/predict")
+@router.post("/predict", response_model=ModelPrediction, responses=error_responses(403, 413, 422, 429, 503))
 def predict(request: Request, query: PredictionRequest):
     if request.app.state.settings.write_policy.actor(request) is None:
         raise HTTPException(403, "Model prediction requires an authorized local demo or trusted private network")
@@ -165,7 +166,8 @@ def predict(request: Request, query: PredictionRequest):
         return {**identity(), "available": True, "input_source": source, "accident_id": query.accident_id,
                 "recorded_severity": recorded, "predicted_normalized_severity": SEVERITY[label],
                 "predicted_original_severity": label, "class_order": CLASS_ORDER,
-                "raw_class_probabilities": raw.tolist(), "adjusted_decision_scores": (raw * model.multipliers).tolist(),
+                "raw_class_probabilities": tuple(raw.tolist()),
+                "adjusted_decision_scores": tuple((raw * model.multipliers).tolist()),
                 "cluster": int(result.clusters[0]), "input_limitations": limitations,
                 "meaning": "Predicted traffic-impact severity. The recorded severity is a separate observation."}
     finally:
