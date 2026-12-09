@@ -117,7 +117,7 @@ def test_accident_constraints_and_atomic_audit(test_database):
             assert db.fetchone()["n"] == 0
 
 
-def test_append_only_runtime_grants():
+def test_public_runtime_has_select_only_grants():
     settings = Settings.from_env()
     assert settings.database == "project_k_mysql"
     assert settings.username == "project_k_app"
@@ -125,8 +125,8 @@ def test_append_only_runtime_grants():
         db.execute("SHOW GRANTS")
         grants = [next(iter(row.values())) for row in db]
     audit = [grant for grant in grants if "audit_logs" in grant]
-    assert len(audit) == 1 and audit[0].startswith("GRANT SELECT, INSERT ")
-    assert not any(word in grant for word in ("UPDATE", "DELETE", "ALL PRIVILEGES", "government_sessions")
+    assert len(audit) == 1 and audit[0].startswith("GRANT SELECT ")
+    assert not any(word in grant for word in ("INSERT", "UPDATE", "DELETE", "ALL PRIVILEGES", "government_sessions")
                    for grant in grants)
     assert not any("project_k_mysql`.*" in grant for grant in grants)
 

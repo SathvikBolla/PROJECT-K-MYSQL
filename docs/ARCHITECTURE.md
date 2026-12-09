@@ -1,38 +1,39 @@
-# Architecture
+# Project K architecture
 
-Project K serves a public landing page and exactly two portals. Both portals open directly and expose public read-only functionality. FastAPI serves the HTML, CSS, vanilla JavaScript and versioned JSON APIs from one origin. JavaScript uses same-origin Fetch for public reads. The application persists data in MySQL 8.4 using parameterized PyMySQL queries.
+FastAPI serves a public landing page and two login-free portals from the same origin. The browser uses HTML, CSS, vanilla JavaScript, Canvas and SVG. MySQL 8.4 is the only runtime database. Separate least-privilege identities handle public reads, protected changes and offline migrations.
 
 ```mermaid
 flowchart LR
-    Browser["Landing · Citizen Portal · Government Portal"]
-    API["FastAPI · /api/v1"]
-    DB["MySQL 8.4 · project_k_mysql"]
-    Import["Offline Python import and migration tools"]
-    Sources["Pinned V12 CSV and snapshot · OSM PBF"]
-    Browser -->|"HTML, CSS and JSON over HTTPS"| API
-    API -->|"Parameterized SQL and InnoDB transactions"| DB
-    Sources --> Import --> DB
+    C[Citizen Portal] -->|same-origin JSON| A[FastAPI]
+    G[Government Portal] -->|same-origin JSON| A
+    A --> R[Python route search and evidence]
+    A --> Q[Government summaries and viewport cells]
+    A --> W[Origin and direct-peer checks]
+    W --> T[CRUD transaction]
+    W --> M[Fitted RF and K-Means inference]
+    R --> DB[(MySQL 8.4)]
+    Q --> DB
+    T --> DB
+    M --> F[Immutable fitted history in MySQL]
+    O[Verified CSV, PBF and offline SQLite sources] --> I[Python migration scripts]
+    I --> DB
+    I --> F
 ```
 
-- `backend/main.py` serves static pages, HTTP error envelopes, request IDs, liveness, readiness and OpenAPI.
-- `backend/api/government.py` serves public dataset and aggregate audit status. `backend/security/write_policy.py` evaluates the configured deployment boundary before future Government write handlers run.
-- `backend/database/connection.py` opens a bounded-timeout connection per synchronous transaction and closes it after commit or rollback. A distinct migration account runs checksum-checked SQL migrations under a named lock.
-- `backend/services/revisions.py` writes revisions and audit entries through a caller-owned transaction. The future accident-write flow can update a record and advance its version, create a revision, and add an audit row in one commit. The Phase 1 runtime account has table-scoped read and audit-append privileges. Unverified actor provenance is recorded in linked audit details.
-- `scripts/` holds operational commands. Historical snapshot and fitted lookup SQLite reads are immutable, offline inspection only. Raw data, road extracts and pickle artifacts are outside the runtime image.
-- `Dockerfile` packages the application as a non-root process. Place the production app behind HTTPS, set `PK_ENV=production`, keep Government writes disabled on public ingress, and supply the database CA through `PK_DB_TLS_CA`. Uvicorn starts with proxy-header trust disabled. The Docker Compose database is local development infrastructure.
+## Citizen data flow
 
-## Dependencies
+The browser selects an active location with a verified road snap and directed reachability. Python loads a bounded graph from the pinned PBF import in MySQL. Route search applies direction, access, barriers, turn restrictions and the departure time, then returns genuinely distinct alternatives when present. The browser uses each route's geometry, distance, elapsed time and maneuvers for interactive playback. [Routing engine](ROUTING_ENGINE.md)
 
-| Package | Use |
-| --- | --- |
-| FastAPI | Typed HTTP endpoints, automatic OpenAPI and static mounting |
-| Uvicorn | ASGI server |
-| PyMySQL with RSA support | MySQL 8.4 driver and local server authentication |
-| python-dotenv | Local environment configuration |
-| pytest and HTTPX | Isolated integration and HTTP checks |
-| Playwright and Chromium | Development-only browser checks |
-| pyosmium (PyPI `osmium`) | Offline PBF ingestion |
+Candidate historical observations come from indexed coordinate bounds. A geometric projection then matches each observation within 50 metres of a route independently. The same record may legitimately match alternatives. Each route carries its own ID, severity summary, evidence pages and revision. The app identifies empty, unavailable and unsupported states. [Historical proximity](HISTORICAL_PROXIMITY.md)
 
-## Feature boundaries
+## Government data flow
 
-Phase 1 exposes shell pages, public dataset revision and aggregate audit status, and a deployment-level write policy. Route comparison, accident spatial analytics, management and model inference are specified in [API contracts](API_CONTRACTS.md). Navigation and maps will use Canvas and SVG with the new MySQL-backed graph. Government charts and maps use recorded severity without treating historical evidence as a prediction.
+State and city filters query the complete historical inventory. SQL produces grouped severity totals. The spatial endpoint reads a bounded viewport and returns projected cells with counts and densities. Canvas renders Density, Severity or zoom-dependent Combined overlays above the regional Natural Earth basemap. SVG draws the filtered severity distribution. [Heatmap engine](HEATMAP_ENGINE.md)
+
+A protected accident or location change commits validation, versioning, record changes, the dataset revision and an append-only audit event in a single transaction. Source keys and payloads are immutable. Public reads filter soft-deleted and inactive records. Shared revision checks and a browser BroadcastChannel refresh the views. Navigation stops or refreshes when evidence becomes stale. [Dataset management](DATASET_MANAGEMENT.md) · [Synchronization](DATASET_SYNCHRONIZATION.md)
+
+## Frozen inference and deployment
+
+The optional prediction lane loads the verified original Random Forest + K-Means once in the protected worker. Its fitted-history reads use a separate immutable MySQL table and check strict microsecond eligibility. Predictions remain separate from recorded severity and dataset revisions. Public deployments start in read-only mode with the model disabled. [ML integration](ML_INTEGRATION.md) · [Deployment guide](DEPLOYMENT_GUIDE.md)
+
+FastAPI exposes liveness, database readiness and versioned OpenAPI. The security boundary checks the direct TCP peer and exact Origin using proxy-free Uvicorn. Requests have bounded bodies, query windows, release caches and concurrency. The public account has table-scoped SELECT grants. The protected writer can append audit events and modify permitted columns. [Database ER and constraints](DATABASE_SCHEMA.md) · [API contracts](API_CONTRACTS.md)

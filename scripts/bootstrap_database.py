@@ -6,10 +6,16 @@ from backend.config import Settings
 from backend.database.connection import connect
 
 
-def main():
+def local_settings():
     settings = Settings.from_env()
-    if settings.host != "127.0.0.1" or settings.port != 33306 or settings.production:
-        raise SystemExit("Bootstrap targets the dedicated local Docker instance on 127.0.0.1:33306")
+    if (settings.host != "127.0.0.1" or settings.database != "project_k_mysql"
+            or settings.production or not 1 <= settings.port <= 65535):
+        raise SystemExit("Bootstrap targets only the dedicated Project K MySQL on loopback")
+    return settings
+
+
+def main():
+    settings = local_settings()
     accounts = {
         "project_k_app": os.getenv("PK_DB_PASSWORD"),
         "project_k_migrator": os.getenv("PK_MIGRATION_PASSWORD"),
@@ -31,9 +37,7 @@ def main():
 
 
 def configure_runtime_grants():
-    settings = Settings.from_env()
-    if settings.host != "127.0.0.1" or settings.port != 33306 or settings.production:
-        raise SystemExit("Runtime grant helper targets the dedicated local MySQL instance")
+    settings = local_settings()
     root = replace(settings, username="root", password=os.getenv("MYSQL_ROOT_PASSWORD", ""))
     with connect(root, database=False) as connection, connection.cursor() as db:
         tables = ("schema_migrations", "dataset_revisions", "audit_logs", "accidents", "states",
@@ -41,10 +45,10 @@ def configure_runtime_grants():
                   "road_edges", "road_restrictions", "road_node_barriers", "road_barrier_imports", "routing_location_checks", "ml_model_versions", "ml_fitted_history")
         for table in tables:
             db.execute(f"GRANT SELECT ON project_k_mysql.{table} TO 'project_k_app'@'%'")
-        db.execute("GRANT INSERT ON project_k_mysql.audit_logs TO 'project_k_app'@'%'")
+        db.execute("REVOKE IF EXISTS INSERT ON project_k_mysql.audit_logs FROM 'project_k_app'@'%'")
         db.execute("REVOKE IF EXISTS SELECT ON project_k_mysql.* FROM 'project_k_app'@'%'")
         db.execute("REVOKE IF EXISTS INSERT, DELETE ON project_k_mysql.government_sessions FROM 'project_k_app'@'%'")
-    print("Runtime read and audit grants applied. Legacy session writes revoked.")
+    print("Public runtime SELECT grants applied. Legacy audit and session writes revoked.")
 
 
 if __name__ == "__main__":

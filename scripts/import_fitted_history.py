@@ -63,8 +63,7 @@ def import_history(settings, artifacts):
 
 
 def demo_migrator(settings):
-    if (settings.host, settings.port, settings.database, settings.production) != (
-            "127.0.0.1", 33306, "project_k_mysql", False):
+    if (settings.host, settings.database, settings.production) != ("127.0.0.1", "project_k_mysql", False):
         raise SystemExit("Run --demo from an ordinary local Project K shell")
     return replace(settings, database="project_k_mysql_demo", username="root", password=os.environ["MYSQL_ROOT_PASSWORD"])
 

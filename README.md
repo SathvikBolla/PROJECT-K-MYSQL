@@ -17,7 +17,7 @@ python -m scripts.init_local_env
 docker compose up -d mysql
 ```
 
-The environment initializer writes independent, random local credentials into `.env` with mode 0600. Check `docker compose logs mysql` for the initial MySQL startup. Once ready, bootstrap the two schemas, migrate the operational schema, apply the read and audit grants, and start the server.
+The environment initializer writes independent, random local credentials into `.env` with mode 0600. Check `docker compose logs mysql` for the initial MySQL startup. Once ready, bootstrap the two schemas, migrate the operational schema, apply the public SELECT grants, and start the server.
 
 ```sh
 python -m scripts.bootstrap_database
@@ -104,3 +104,8 @@ Use Python 3.13 and the versions in `requirements-ml.txt` to run the model. For 
 Run the read-only route benchmark with `python -m scripts.benchmark_citizen --output data/phase2-benchmark.json`. Set `PK_PHASE2_SCREENSHOTS` to save populated pilot browser captures and interaction timings.
 
 Production needs independent MySQL credentials, the database CA, and HTTPS. Build the runtime image with `docker build -t project-k-mysql .`. See [architecture](docs/ARCHITECTURE.md), [schema](docs/DATABASE_SCHEMA.md) and [API contracts](docs/API_CONTRACTS.md).
+
+
+## Final release
+
+Use [the deployment guide](docs/DEPLOYMENT_GUIDE.md) for the public and protected Docker build targets, fresh installation and TLS evidence. [Final acceptance](docs/FINAL_ACCEPTANCE_MATRIX.md) records the test scope and open geographic and hosted requirements. [Demonstration steps](docs/DEMONSTRATION_GUIDE.md) use genuine routes and an isolated writable dataset.

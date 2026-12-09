@@ -139,6 +139,10 @@ def predict(request: Request, query: PredictionRequest):
         model = service.get(initialize=True)
         if model is None:
             raise HTTPException(503, "Prediction unavailable — frozen model verification or configuration is incomplete.")
+        retry_after = service.prediction_retry_after()
+        if retry_after:
+            raise HTTPException(429, "Model prediction request limit reached. Try again shortly.",
+                                headers={"Retry-After": str(retry_after)})
         import pandas as pd
         from backend.ml.inference import SOURCE_COLUMNS, WEATHER_RANGES
 

@@ -82,7 +82,7 @@ def populate(db):
 
 def setup():
     settings = Settings.from_env()
-    if (settings.database, settings.host, settings.port, settings.production) != (SOURCE, "127.0.0.1", 33306, False):
+    if (settings.database, settings.host, settings.production) != (SOURCE, "127.0.0.1", False):
         raise SystemExit("Run this initializer from the base local Project K environment.")
     envfile = ROOT / ".env.phase3-demo"
     if not envfile.exists():

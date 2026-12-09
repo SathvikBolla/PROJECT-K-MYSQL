@@ -102,7 +102,7 @@
           <div><button type="button" id="refresh-records" class="action secondary">Refresh</button>
             <button type="button" id="add-record" class="action primary" hidden>Add Accident</button></div>
         </div>
-        <div class="table-wrap" tabindex="0" aria-label="Dataset table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Dataset table">
           <table><thead id="record-head"></thead><tbody id="record-rows"></tbody></table>
         </div>
         <div class="table-pages"><button type="button" id="previous-page" disabled>Previous</button>
@@ -122,7 +122,7 @@
         <label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180" required></label>
         <label id="record-name" hidden>Location name<input name="name" maxlength="255"></label>
         <label class="accident-field">Recorded severity<select name="severity"></select></label>
-        <label class="accident-field">Local date and time<input name="occurred_at" type="datetime-local"></label>
+        <label class="accident-field occurrence-field">Local date and time<input name="occurred_at" type="datetime-local"></label>
         <label class="accident-field">Road name<input name="street" maxlength="255"></label>
         <label id="source-reference" class="accident-field">Source reference<input name="source_reference" maxlength="160"></label>
         <label class="accident-field wide">Description<textarea name="description" maxlength="2000" rows="4"></textarea></label>

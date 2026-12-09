@@ -9,7 +9,7 @@ import pytest
 
 from test_browser import web_server
 from test_citizen_browser import choose, PILOTS
-from test_government import demo_settings, fixtures
+from test_government import coordinate_candidates, demo_settings, fixtures
 
 
 @pytest.fixture(scope="module")
@@ -146,8 +146,8 @@ def test_browser_crud_refreshes_open_citizen(live_demo, tmp_path, fixtures, widt
         route_data = initial.value.json()
         first = route_data["routes"][0]
         anchor = route_data["origin"]
-        points = first["geometry"]["coordinates"]
-        lng, lat = points[len(points) // 2]
+        (lng, lat), (destination_lng, destination_lat) = coordinate_candidates(route_data["routes"])
+        alternate_count = route_data["routes"][1]["historical"]["total"]
         original = first["historical"]["total"]
         government.goto(root + "/government")
         initial_scope = dashboard(government, "Illinois", "Chicago")
@@ -174,7 +174,7 @@ def test_browser_crud_refreshes_open_citizen(live_demo, tmp_path, fixtures, widt
                 modal.get_by_role("button", name="Save").click()
         assert result.value.status == 201, result.value.text()
         item = result.value.json()["item"]
-        assert refreshed.value.json()["routes"][0]["historical"]["total"] == original + 1
+        assert [route["historical"]["total"] for route in refreshed.value.json()["routes"]] == [original + 1, alternate_count + 1]
         refresh_ms = round((perf_counter() - started) * 1000, 1)
         expect(government.locator("#summary-total")).to_have_text(f"{initial_scope['total'] + 1:,}")
         expect(citizen.locator("#marker-list button")).to_have_count(original + 1)
@@ -195,13 +195,13 @@ def test_browser_crud_refreshes_open_citizen(live_demo, tmp_path, fixtures, widt
         expect(citizen.locator("#marker-list button")).to_have_count(original + 1)
         expect(citizen.locator("#marker-list button").filter(has_text="S3")).to_have_count(0)
         government.get_by_role("button", name=f"Edit record {key}", exact=True).click()
-        modal.get_by_label("Latitude").fill("41.81")
-        modal.get_by_label("Longitude").fill("-87.62")
+        modal.get_by_label("Latitude").fill(str(destination_lat))
+        modal.get_by_label("Longitude").fill(str(destination_lng))
         with citizen.expect_response(lambda r: r.url.endswith("/routes/compare") and r.ok, timeout=18000) as moved:
             with government.expect_response(lambda r: r.request.method == "PATCH" and r.url.endswith(f"/{key}")) as edit_coords:
                 modal.get_by_role("button", name="Save").click()
         assert edit_coords.value.ok
-        assert moved.value.json()["routes"][0]["historical"]["total"] == original
+        assert [route["historical"]["total"] for route in moved.value.json()["routes"]] == [original, alternate_count + 1]
         screenshot(government, output, f"chicago-management-{width}")
         government.get_by_role("button", name=f"Delete record {key}", exact=True).click()
         with government.expect_response(lambda r: r.request.method == "DELETE" and r.url.endswith(f"/{key}")) as removed:
@@ -230,6 +230,15 @@ def test_browser_crud_refreshes_open_citizen(live_demo, tmp_path, fixtures, widt
         place = created.value.json()["item"]
         assert place["routing"] == "validated"
         option = citizen.get_by_label("Pickup", exact=True).locator("option").filter(has_text=spot)
+        expect(option).to_have_count(1, timeout=16000)
+        government.get_by_role("button", name=f"Edit record {place['id']}", exact=True).click()
+        renamed = spot + " renamed"
+        modal.get_by_label("Location name").fill(renamed)
+        with government.expect_response(lambda r: r.request.method == "PATCH"
+                                        and r.url.endswith(f"/locations/{place['id']}")) as edited_location:
+            modal.get_by_role("button", name="Save").click()
+        assert edited_location.value.ok and edited_location.value.json()["item"]["routing"] == "validated"
+        option = citizen.get_by_label("Pickup", exact=True).locator("option").filter(has_text=renamed)
         expect(option).to_have_count(1, timeout=16000)
         government.get_by_role("button", name=f"Deactivate record {place['id']}").click()
         with government.expect_response(lambda r: r.request.method == "DELETE"

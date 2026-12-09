@@ -1,0 +1,97 @@
+# Project K deployment guide
+
+The independent application is served by two verified build targets. Both start in the read-only profile unless the protected instance is explicitly configured. The verified Docker architecture is Linux ARM64 on Docker Desktop for macOS ARM64. Host development was verified on macOS ARM64. Other architectures and provider plans are unverified.
+
+| Profile | Image target | Python | Runtime |
+| --- | --- | --- | --- |
+| Public read-only | `public` | 3.12 | Both portals, navigation, Government analytics and record inspection. Model packages and artifacts are unnecessary. |
+| Protected demo | `protected` | 3.13 | Same read scopes plus accident and location CRUD and optional verified predictions. Loopback for a local demo or an explicitly configured trusted private listener. |
+
+## Exact data and dependency acquisition
+
+1. Check out the independent repository. Create a separate Python 3.13 environment and install `requirements-dev.txt` and `requirements-ml.txt`. PyYAML 6.0.3 is needed only when executing the isolated original reference module. Install Chromium for browser acceptance.
+2. Obtain the pinned historical CSV and V12 SQLite snapshot described in the [import report](DATA_IMPORT_REPORT.md). Obtain the three exact BBBike/OSM PBFs listed in the [road-source inventory](GEOSPATIAL_DATA_REPORT.md), retaining attribution. Use verified cached bytes when available. SHA-256 verification rejects current extracts that differ from the approved snapshots.
+3. Obtain the approved optimized `data/artifacts/` directory from the authorized V12 release at the [pinned commit](https://github.com/SathvikBolla/PROJECT-K-PS17/tree/7da20300084abb81b534f6ff55b0c63057f9603f). Verify all payloads using `python -m scripts.verify_model /path/to/artifacts`. The frozen SQLite file is used offline for importing. A runtime mount can contain only the manifest, verified sharded model and preprocessing CSVs.
+4. Initialize MySQL and install history, roads, barriers, location proofs and the fitted lookup using the [README](../README.md#local-setup) and [frozen lookup instructions](PHASE_4_HANDOFF.md#prepare-the-model-enabled-environment). The bootstrap and import commands reconcile existing releases. A conflicting checksum or an incomplete release is rejected.
+
+## Install the ordinary local profiles
+
+From the repository root, after provisioning the data:
+
+```sh
+PK_ENV=development PK_WRITE_MODE=disabled PK_ML_ENABLED=0 \
+  python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8018
+```
+
+Use a fresh shell with Python 3.13 and its ML dependencies for the writable demo:
+
+```sh
+python -m scripts.setup_government_demo
+python -m scripts.import_fitted_history /path/to/approved/artifacts --demo
+set -a
+source .env.phase3-demo
+set +a
+PK_ML_ENABLED=1 PK_ML_ARTIFACTS=/path/to/approved/artifacts \
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8019
+```
+
+Both demo portals use the same origin and the separate `project_k_mysql_demo` schema. Keep the generated mode-0600 environment file private. The bounded demo copies approved records and pilot envelopes once and preserves an existing demo database on reruns.
+
+## Deploy the public container
+
+```sh
+docker build --target public -t project-k-mysql:public .
+docker build --target protected -t project-k-mysql:protected .
+```
+
+Provision a separately authorized MySQL service on a private network with persistent storage. Use an administrative connection to apply migrations and import the exact snapshots. Provision the app account with table-scoped SELECT grants, including SELECT on the audit status table. The local grant helper can apply these grants to the local MySQL host. Apply an equivalent reviewed grant set for hosted MySQL.
+
+Create a mode-0600 env file outside the image with `PK_ENV=production`, `PK_WRITE_MODE=disabled`, `PK_ML_ENABLED=0`, `PK_DB_HOST`, `PK_DB_PORT`, `PK_DB_NAME=project_k_mysql`, `PK_DB_USER`, `PK_DB_PASSWORD`, and `PK_DB_TLS_CA=/run/db-ca/ca.pem`. Set the hostname to a SAN on the MySQL server certificate. Keep the migrator, root and writer credentials on separate administrative surfaces.
+
+The example below uses Uvicorn TLS directly. A production edge proxy serving the public read-only profile is also supported through the same application boundary. Provide real certificates, a private Docker network reaching MySQL, and a listener permitted by the hosting operator.
+
+```sh
+docker run --name project-k-public --network project-k-private \
+  --env-file /secure/project-k-public.env \
+  --mount type=bind,source=/secure/mysql-ca,target=/run/db-ca,readonly \
+  --mount type=bind,source=/secure/https,target=/run/https,readonly \
+  --publish 443:8000 project-k-mysql:public \
+  uvicorn backend.main:app --no-proxy-headers --host 0.0.0.0 --port 8000 \
+  --ssl-certfile=/run/https/cert.pem --ssl-keyfile=/run/https/key.pem
+```
+
+Mount certificates with read permission for UID 10001. Monitor `/api/v1/health` and `/api/v1/ready` separately. Check HTTPS and MySQL TLS identity, persistence, connection recovery and public write denial in the actual hosted environment before claiming hosted readiness.
+
+## Run the protected image on isolated loopback
+
+The local container profile binds Uvicorn to **container loopback** and publishes no port. This preserves the same direct-peer and Origin checks under Docker Desktop NAT. Use the native loopback profile above for an interactive host browser demonstration. An actual private HTTPS deployment needs a separate private listener with verified CIDRs, certs and source-peer handling.
+
+The demo env file for the container uses the dedicated demo reader and writer, the internal MySQL hostname and CA, `PK_ENV=development`, `PK_WRITE_MODE=local-demo`, `PK_WRITE_ORIGIN=http://127.0.0.1:8000`, `PK_ML_ENABLED=1` and `PK_ML_ARTIFACTS=/frozen`.
+
+```sh
+docker run --name project-k-protected --network project-k-private \
+  --env-file /secure/project-k-demo.env \
+  --mount type=bind,source=/secure/mysql-ca,target=/run/db-ca,readonly \
+  --mount type=bind,source=/secure/verified-runtime-model,target=/frozen,readonly \
+  project-k-mysql:protected \
+  uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8000
+docker exec project-k-protected python -c \
+  'from urllib.request import urlopen; print(urlopen("http://127.0.0.1:8000/api/v1/ml/model").status)'
+```
+
+For model status use `/api/v1/ml/model`. Keep one model worker per instance. With the model and all three pilot graph caches loaded, the Mac demo reached a sampled 507 MiB RSS and the Linux ARM64 protected worker reached 528 MiB RSS. Docker reported 468 MiB of container memory for that Linux sample. Start resource planning with at least 1 GiB for a single protected app worker and additional headroom for concurrent traffic. Size MySQL separately for the imported data and its buffer pool. Validate the chosen provider with the combined workload before accepting a plan. [Measured workload](PHASE_5_VERIFICATION.json)
+
+## Reproduce the isolated deployment acceptance
+
+Run from the provisioned developer environment with Docker, OpenSSL and the exact source paths. The verifier creates a new Venv, Docker network, MySQL volume, CA and credentials. It imports onto that isolated volume and removes only its generated resources when done.
+
+```sh
+python -m scripts.verify_deployment \
+  --historical-csv /path/to/US_Accidents_Last_200k.csv \
+  --historical-snapshot /path/to/V12/historical.sqlite3 \
+  --road-pbfs data/osm --artifacts /path/to/approved/artifacts \
+  --report data/phase5-fresh.json
+```
+
+The local test uses certificate-verified HTTPS and MySQL TLS. Hosted deployment requires separate authorized infrastructure, resources and a testable network boundary. [Acceptance status](FINAL_ACCEPTANCE_MATRIX.md)

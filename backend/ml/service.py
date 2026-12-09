@@ -1,14 +1,19 @@
 """Optional, fail-closed ML resources with an independent capacity limit."""
+from collections import deque
 import json
 import logging
+from math import ceil
 from pathlib import Path
 from threading import BoundedSemaphore, Lock
+from time import monotonic
 
 from backend.ml.loader import load_model, verify_startup
 from backend.ml.release import MANIFEST_SHA, REFERENCE_COMMIT, TEST_SHA, VERSION
 
 ACCEPTANCE = Path(__file__).with_name("parity-acceptance.json")
 LOGGER = logging.getLogger("project_k.ml")
+PREDICTION_BURST = 32
+PREDICTION_WINDOW_SECONDS = 10
 
 
 def accepted_release():
@@ -31,6 +36,18 @@ class InferenceService:
         self.state = "pending" if self.requested else "disabled"
         self.load_lock = Lock()
         self.capacity = BoundedSemaphore(1)
+        self.rate_lock = Lock()
+        self.arrivals = deque()
+
+    def prediction_retry_after(self):
+        with self.rate_lock:
+            now = monotonic()
+            while self.arrivals and now - self.arrivals[0] >= PREDICTION_WINDOW_SECONDS:
+                self.arrivals.popleft()
+            if len(self.arrivals) >= PREDICTION_BURST:
+                return max(1, ceil(PREDICTION_WINDOW_SECONDS - (now - self.arrivals[0])))
+            self.arrivals.append(now)
+            return 0
 
     def get(self, *, initialize=False):
         if not initialize or self.state != "pending" or not self.load_lock.acquire(blocking=False):

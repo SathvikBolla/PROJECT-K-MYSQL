@@ -56,3 +56,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .map-shell { min-height: 22rem; height: 22rem; }
   .citizen-heading { padding-top: 1.65rem; }
 }
+
+@media (min-width:741px) and (max-width:900px) {
+  .workspace { grid-template-columns:minmax(13rem, 15rem) minmax(0,1fr); }
+  .workspace > .panel { padding:.8rem; }
+}

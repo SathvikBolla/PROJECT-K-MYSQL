@@ -1,6 +1,6 @@
 # Requirements traceability
 
-The separate **PROJECT K — FINAL CODEX MASTER PROMPT** was referenced in both instructions. The supplied material contained the Phase 1 brief and the Phase 1 final corrections. This matrix traces the supplied Phase 1–4 instructions, with the latest applicable instructions taking precedence. Requirements present only in the master prompt remain blocked for reconciliation.
+The separate **PROJECT K — FINAL CODEX MASTER PROMPT** was referenced in both instructions. The supplied material contained the Phase 1 brief and the Phase 1 final corrections. This matrix traces the supplied Phase 1–5 instructions, with the latest applicable instructions taking precedence. Requirements present only in the master prompt remain blocked for reconciliation.
 
 | Requirement | Classification | Implementation or evidence |
 | --- | --- | --- |
@@ -29,3 +29,6 @@ The separate **PROJECT K — FINAL CODEX MASTER PROMPT** was referenced in both 
 | Runtime deployment container | Implemented and verified | Non-root image built and smoke-tested with Government writes disabled. |
 | End-to-end production HTTPS and MySQL TLS configuration | Implemented but not verified | Configuration hooks exist. Verification was local and used Docker MySQL. No new hosted deployment was requested. |
 | Requirements unique to the separate master prompt | Blocked | Awaiting the master prompt. The corrections can be verified independently. |
+
+
+The final [acceptance matrix](FINAL_ACCEPTANCE_MATRIX.md) covers all 20 embedded acceptance criteria and the separate deployment and geography checks. Local native and container scopes are verified. The exact master file and independent hosted infrastructure remain outstanding.
