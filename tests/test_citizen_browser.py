@@ -1,6 +1,7 @@
 """Browser checks use the operational catalogue read-only and a separate app process."""
 import json
 import os
+import re
 from time import perf_counter
 from pathlib import Path
 
@@ -27,7 +28,7 @@ def browser_pilot():
 
 def select(page, label, prefix):
     field = page.get_by_label(label, exact=True)
-    option = field.locator("option").filter(has_text=prefix).first
+    option = field.locator("option").filter(has_text=re.compile("^" + re.escape(prefix))).first
     expect(option).to_be_attached(timeout=12000)
     field.select_option(option.get_attribute("value"))
 
@@ -35,10 +36,11 @@ def select(page, label, prefix):
 def choose(page, pilot):
     state, city, pickup, destination = pilot
     page.get_by_label("State", exact=True).select_option(state)
-    select(page, "City", city + " ·")
-    select(page, "Pickup", pickup + " ·")
-    select(page, "Destination", destination + " ·")
-    page.get_by_label("Departure in local time").fill("2026-12-09T12:00")
+    select(page, "City", city)
+    select(page, "Pickup location", pickup + " ·")
+    select(page, "Destination location", destination + " ·")
+    page.locator("#journey-options > summary").click()
+    page.get_by_label("Optional departure in local time").fill("2026-12-09T12:00")
 
 
 @pytest.mark.parametrize("width,height,pilot", [(width, height, p) for width, height in ((1440, 900), (390, 844)) for p in PILOTS])
@@ -57,14 +59,14 @@ def test_actual_pilot_route_browser(browser_pilot, tmp_path, width, height, pilo
         assert response.ok and response.url.endswith("/citizen")
         expect(page.get_by_role("heading", level=1)).to_have_text("Citizen Portal")
         choose(page, pilot)
-        with page.expect_response(lambda result: result.url.endswith("/routes/compare"), timeout=14000) as comparison:
-            page.get_by_role("button", name="Find routes").click()
+        with page.expect_response(lambda result: result.url.endswith("/routing/journey"), timeout=14000) as comparison:
+            page.get_by_role("button", name="Find Routes").click()
         data = comparison.value.json()
         assert comparison.value.ok and data["status"] == "available"
         for route in data["routes"]:
             assert len(route["geometry"]["coordinates"]) >= 2
             assert route["historical"]["total"] == sum(route["historical"]["counts"].values())
-        expect(page.get_by_text("Pilot roads", exact=True).or_(page.get_by_text("Zoom in to show more roads"))).to_be_visible(timeout=12000)
+        expect(page.get_by_text("Local street map", exact=True).or_(page.get_by_text("Zoom in to show more roads"))).to_be_visible(timeout=12000)
         expect(page.locator("#route-cards button")).to_have_count(len(data["routes"]))
         expect(page.get_by_role("img", name="Severity distribution", exact=False)).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -96,7 +98,7 @@ def test_actual_pilot_route_browser(browser_pilot, tmp_path, width, height, pilo
             page.get_by_role("button", name="Zoom in").click()
         road_data = zoomed.value.response().json()
         assert road_data["items"]
-        expect(page.locator("#map-status")).to_have_text("Zoom in to show more roads" if road_data["truncated"] else "Pilot roads")
+        expect(page.locator("#map-status")).to_have_text("Zoom in to show more roads" if road_data["truncated"] else "Local street map")
         page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
         zoom_ms = (perf_counter() - started) * 1000
         canvas = page.locator("#map")
@@ -156,25 +158,25 @@ def test_actual_pilot_route_browser(browser_pilot, tmp_path, width, height, pilo
         context.close()
 
 
-def test_unsupported_selection_and_network_error(browser_pilot):
+def test_ordinary_city_selection_duplicate_endpoint_and_network_error(browser_pilot):
     browser, root = browser_pilot
     page = browser.new_page()
     try:
         page.goto(root + "/citizen")
         page.get_by_label("State", exact=True).select_option("CA")
-        select(page, "City", "Anaheim ·")
-        expect(page.get_by_text("Native Citizen routing is unavailable", exact=False)).to_be_visible()
-        expect(page.get_by_role("button", name="Find routes")).to_be_disabled()
-        select(page, "City", "Los Angeles ·")
-        select(page, "Pickup", "Pershing Square ·")
-        select(page, "Destination", "Pershing Square ·")
-        expect(page.get_by_role("button", name="Find routes")).to_be_disabled()
-        select(page, "Destination", "7th Street/Metro Center ·")
-        page.get_by_label("Departure in local time").fill("2026-12-09T12:00")
-        page.route("**/routes/compare", lambda route: route.fulfill(
+        select(page, "City", "Anaheim")
+        expect(page.locator("#journey-hint")).to_have_text("Choose or search for your pickup and destination.")
+        expect(page.get_by_role("button", name="Choose pickup on map")).to_be_enabled()
+        expect(page.get_by_role("button", name="Find Routes")).to_be_disabled()
+        select(page, "City", "Los Angeles")
+        select(page, "Pickup location", "Pershing Square ·")
+        select(page, "Destination location", "Pershing Square ·")
+        expect(page.get_by_role("button", name="Find Routes")).to_be_disabled()
+        select(page, "Destination location", "7th Street/Metro Center ·")
+        page.route("**/routing/journey", lambda route: route.fulfill(
             status=503, json={"message": "Routing is temporarily unavailable"}))
-        with page.expect_response(lambda result: result.url.endswith("/routes/compare")) as response:
-            page.get_by_role("button", name="Find routes").click()
+        with page.expect_response(lambda result: result.url.endswith("/routing/journey")) as response:
+            page.get_by_role("button", name="Find Routes").click()
         assert response.value.status == 503
         expect(page.get_by_text("Routing is temporarily unavailable")).to_be_visible()
     finally:

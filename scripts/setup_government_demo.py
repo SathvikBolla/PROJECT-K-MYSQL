@@ -6,6 +6,7 @@ import secrets
 
 from backend.config import ROOT, Settings
 from backend.database.connection import connect, transaction
+from backend.routing.geography import GEOGRAPHY_TABLES
 from backend.routing.store import PILOTS
 from scripts.migrate import migrate
 
@@ -104,7 +105,7 @@ def setup():
     with transaction(root) as db:
         populate(db)
     with connect(root, database=False) as con, con.cursor() as db:
-        for table in READABLE + ("ml_model_versions", "ml_fitted_history"):
+        for table in READABLE + GEOGRAPHY_TABLES + ("ml_model_versions", "ml_fitted_history"):
             db.execute(f"GRANT SELECT ON {DEMO_DB}.{table} TO %s@'%%'", (DEMO_READER,))
         writer_grants(db, DEMO_DB, DEMO_WRITER)
     print("Isolated demo credentials are available in .env.phase3-demo (mode 0600).")

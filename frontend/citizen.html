@@ -29,42 +29,49 @@
         <label for="state">State</label>
         <select id="state" required><option value="">Choose a state</option></select>
         <label for="city-search">Search cities</label>
-        <input id="city-search" type="search" disabled>
+        <input id="city-search" type="search" maxlength="100" disabled>
+        <button type="button" id="find-city" class="place-map" hidden>Find city by name</button>
         <label for="city">City</label>
         <select id="city" required disabled><option value="">Choose a city</option></select>
-        <p class="coverage" id="coverage" aria-live="polite">Choose a state to see historical coverage and native routing availability.</p>
-        <label for="place-search">Search places</label>
-        <input id="place-search" type="search" disabled>
-        <fieldset class="online-places" id="online-places" hidden>
-          <legend>Find an online place</legend>
-          <label for="online-place-query">Street, station, university or landmark</label>
-          <input id="online-place-query" type="search" maxlength="100">
-          <button type="button" id="search-online" class="action secondary">Search places online</button>
-          <p class="quiet">Search sends the place and city to an external provider. Route requests send pickup and destination coordinates. Use public places and streets.</p>
-          <p id="online-place-status" role="status"></p>
-          <ul id="online-place-results"></ul>
+        <p id="journey-hint" class="quiet" role="status">Choose a state and city.</p>
+        <fieldset id="endpoints" disabled>
+          <div class="endpoint">
+            <label for="pickup">Pickup location</label>
+            <select id="pickup" required><option value="">Choose a pickup</option></select>
+            <div class="place-tools">
+              <input id="pickup-query" aria-label="Search pickup location" type="search" maxlength="100" placeholder="Street, address or place">
+              <button id="pickup-search" type="button">Search pickup</button>
+            </div>
+            <button id="pickup-map" class="place-map" type="button">Choose pickup on map</button>
+            <p id="pickup-status" class="quiet" role="status"></p>
+          </div>
+          <div class="endpoint">
+            <label for="destination">Destination location</label>
+            <select id="destination" required><option value="">Choose a destination</option></select>
+            <div class="place-tools">
+              <input id="destination-query" aria-label="Search destination location" type="search" maxlength="100" placeholder="Street, address or place">
+              <button id="destination-search" type="button">Search destination</button>
+            </div>
+            <button id="destination-map" class="place-map" type="button">Choose destination on map</button>
+            <p id="destination-status" class="quiet" role="status"></p>
+          </div>
+          <p class="quiet">Use public places and streets. Search text and selected coordinates are sent to map services.</p>
+          <details id="journey-options">
+            <summary>More location options</summary>
+            <label class="references"><input id="historical-points" type="checkbox"> Include historical reference points</label>
+            <p class="quiet" id="reference-status">Historical reference points come from accident observations and may differ from street addresses.</p>
+            <label for="departure">Optional departure in local time</label>
+            <input id="departure" type="datetime-local">
+          </details>
         </fieldset>
-        <div id="routing-mode-field" hidden>
-          <label for="routing-mode">Routing mode</label>
-          <select id="routing-mode"><option value="online">Online first</option><option value="offline">Offline pilot routing</option></select>
-        </div>
-        <label for="pickup">Pickup</label>
-        <select id="pickup" required disabled><option value="">Choose a pickup</option></select>
-        <label for="destination">Destination</label>
-        <select id="destination" required disabled><option value="">Choose a destination</option></select>
-        <div id="departure-field">
-          <label for="departure">Departure in local time</label>
-          <input id="departure" type="datetime-local" required disabled>
-          <p id="timezone" class="quiet"></p>
-        </div>
-        <button id="find" class="action primary" type="submit" disabled>Find routes</button>
+        <button id="find" class="action primary" type="submit" disabled>Find Routes</button>
         <p id="request-status" class="quiet" role="status"></p>
         <p id="dataset-notice" class="quiet" role="status"></p>
       </form>
       <section class="panel map-panel" aria-labelledby="map-title">
         <div class="section-heading">
           <h2 id="map-title">Journey map</h2>
-          <span id="map-status" class="quiet" role="status">Choose a pilot city.</span>
+          <span id="map-status" class="quiet" role="status">Choose a city.</span>
         </div>
         <div class="map-shell" id="map-shell">
           <div id="tile-basemap" class="tile-basemap" aria-hidden="true"></div>
@@ -75,6 +82,7 @@
             <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
             <button type="button" id="fit" disabled>Fit route</button>
             <button type="button" id="reset-map">Reset view</button>
+            <button type="button" id="use-center" hidden>Use map center</button>
           </div>
           <section id="popup" class="popup" aria-label="Historical observation" hidden>
             <button type="button" id="close-popup" aria-label="Close observation">×</button>

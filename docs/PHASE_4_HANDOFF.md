@@ -17,6 +17,7 @@ python -m scripts.migrate
 python -m scripts.import_fitted_history "$PK_MODEL_ASSETS"
 python -m scripts.setup_government_demo
 python -m scripts.import_fitted_history "$PK_MODEL_ASSETS" --demo
+python -m scripts.import_us_geography --demo
 ```
 
 The original PBFs, accident rows and model files remain in their existing locations. The optimized pins and the separately held fitted SQLite source are required for migration and offline verification. The runtime directory needs only the 126 approved transform and estimator payloads and their manifest. [Impact and permissions](ML_FROZEN_HISTORY_MIGRATION.md)
@@ -62,11 +63,8 @@ The unified run passed 85 tests in 87.42 seconds and repeated the complete numer
 In a fresh shell with the Python 3.13 environment active:
 
 ```sh
-set -a
-source .env.phase3-demo
-set +a
-PK_ML_ENABLED=1 PK_ML_ARTIFACTS="$PK_MODEL_ASSETS" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8019
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  python -m scripts.serve_local demo --artifacts "$PK_MODEL_ASSETS"
 ```
 
 Open the [Government demo](http://127.0.0.1:8019/government), then choose Dataset Management and edit an imported accident. Expand **Optional severity prediction**. The same local origin serves [Citizen](http://127.0.0.1:8019/citizen).
@@ -76,8 +74,7 @@ Open the [Government demo](http://127.0.0.1:8019/government), then choose Datase
 In an ordinary shell without the demo environment:
 
 ```sh
-PK_ML_ENABLED=0 PK_WRITE_MODE=disabled \
-  python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8018
+python -m scripts.serve_local public
 ```
 
 Public startup, historical analytics and routing do not depend on the optional model. The exact archived NPZ is still absent. The independently replayed pinned reference satisfies the alternate acceptance gate. Production private HTTPS ingress is outside the local verification, and phase work stopped after Phase 4.

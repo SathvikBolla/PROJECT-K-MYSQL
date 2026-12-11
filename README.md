@@ -1,10 +1,10 @@
 # Project K MySQL
 
-Independent road-safety application with a public Citizen Portal and login-free Government Portal. The Citizen Portal uses configurable OSRM routing across its historical city catalogue, with Leaflet map tiles, route-specific historical severity and navigation simulation. Three native pilot graphs remain available offline. The Government Portal covers the full historical dataset with spatial and severity analysis plus accident and location management. [Phase 3 handoff](docs/PHASE_3_HANDOFF.md)
+Independent road-safety application with login-free Citizen and Government Portals. The Citizen Portal supports 50 US states and Washington, DC, with automatic driving routes, Leaflet maps, route-specific historical evidence and navigation simulation. The Government Portal uses the complete original historical dataset and preserves protected accident and location management. [Citizen coverage and verification](docs/CITIZEN_NATIONWIDE_COVERAGE.md)
 
 ## Local setup
 
-Use Python 3.9 or later and Docker with the Compose plugin. On macOS or Windows, launch Docker Desktop first. These commands use a shell such as Bash or Zsh. Windows users can run them in WSL.
+Use Python 3.12 or later and Docker with the Compose plugin. On macOS or Windows, launch Docker Desktop first. These commands use a shell such as Bash or Zsh. Windows users can run them in WSL.
 
 ```sh
 git clone https://github.com/SathvikBolla/PROJECT-K-MYSQL.git
@@ -17,16 +17,13 @@ python -m scripts.init_local_env
 docker compose up -d mysql
 ```
 
-The environment initializer writes independent, random local credentials into `.env` with mode 0600. Check `docker compose logs mysql` for the initial MySQL startup. Once ready, bootstrap the two schemas, migrate the operational schema, apply the public SELECT grants, and start the server.
+The environment initializer writes independent, random local credentials into `.env` with mode 0600. Check `docker compose logs mysql` for the initial MySQL startup. Once ready, bootstrap the two schemas, migrate the operational schema, apply the public SELECT grants, and prepare the data imports below.
 
 ```sh
 python -m scripts.bootstrap_database
 python -m scripts.migrate
 python -m scripts.bootstrap_database --runtime-grants
-python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8018
 ```
-
-Open [Project K](http://127.0.0.1:8018/), [Government Portal](http://127.0.0.1:8018/government), [Swagger](http://127.0.0.1:8018/docs) or [readiness](http://127.0.0.1:8018/api/v1/ready). Both portals open directly. For online routing, search and details on the map, configure the approved providers before starting Uvicorn. [Provider configuration](docs/DEPLOYMENT_GUIDE.md#online-provider-configuration)
 
 ## Load approved data
 
@@ -52,7 +49,7 @@ python -m scripts.import_roads fort-collins data/osm/FortCollins.osm.pbf \
 
 See the geospatial report for BBBike download links, snapshot identity and refresh behavior.
 
-## Prepare the Citizen pilot catalogue
+## Preserve or prepare offline routing
 
 Existing Phase 2 databases already contain the additive routing and barrier tables. On a new installation, migrate and configure runtime grants after loading the road extracts. The enrichment and catalogue proof commands use the retained local PBFs and the verified Phase 1 candidate file.
 
@@ -63,19 +60,27 @@ python -m scripts.import_barriers data/osm
 python -m scripts.validate_route_locations --save --report data/phase2-catalogue-validation.json
 ```
 
-The offline profile supports Los Angeles, Chicago and Fort Collins. With online providers configured, select a historical city and search for two genuine places. [Citizen workflow](docs/CITIZEN_PORTAL.md) · [Restoration verification](docs/ROUTING_MAPPING_RESTORATION_REPORT.md)
+The offline engine retains its Los Angeles, Chicago and Fort Collins road graphs. Online routes work independently of the offline data.
+
+## Import the US city catalogue and start the Citizen Portal
+
+The geography importer reads pinned Census and USGS archives. It creates separate geography records, associates historical cities where verified and leaves the original accident foreign keys in place. Run it after historical import so aliases and saved places can be linked. Existing installations can run the importer directly.
+
+```sh
+python -m scripts.import_us_geography
+python -m scripts.serve_local public
+```
+
+Open [Project K](http://127.0.0.1:8018/), the [Citizen Portal](http://127.0.0.1:8018/citizen), the [Government Portal](http://127.0.0.1:8018/government) or [Swagger](http://127.0.0.1:8018/docs). In the Citizen Portal, select a state and city, choose saved places or use search or map pins, then select **Find Routes**. The launcher supplies the local provider defaults. [Provider configuration](docs/DEPLOYMENT_GUIDE.md#online-provider-configuration)
 
 ## Start the isolated Government CRUD demo
 
 Once the operational data and roads are installed, run from a fresh shell with the project virtual environment active.
 
 ```sh
-python -m scripts.migrate
 python -m scripts.setup_government_demo
-set -a
-source .env.phase3-demo
-set +a
-python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8019
+python -m scripts.import_us_geography --demo
+python -m scripts.serve_local demo
 ```
 
 Open the [Government demo](http://127.0.0.1:8019/government) and [Citizen demo](http://127.0.0.1:8019/citizen) at the same origin to see revision synchronization. The setup script keeps the demo in a separate MySQL schema and writes its credentials to an ignored file. Use a separate shell for the read-only instance and for verification.

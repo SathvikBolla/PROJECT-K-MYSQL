@@ -27,10 +27,15 @@ def local_provider():
             path = urlsplit(self.path)
             if path.path == "/search":
                 query = parse_qs(path.query)["q"][0]
-                body = ([location(ORIGIN, "Ferry Terminal", 1)] if query.startswith("Ferry")
-                        else [location(DESTINATION, "San Francisco City Hall", 2)])
+                if "Medora" in query:
+                    body = []
+                elif query.startswith("Ferry"):
+                    body = [location(ORIGIN, "Ferry Terminal", 1)]
+                else:
+                    body = [location(DESTINATION, "San Francisco City Hall", 2)]
             elif path.path.startswith("/route/v1/driving/"):
-                body = payload()
+                endpoints = [tuple(map(float, value.split(","))) for value in path.path.rsplit("/", 1)[1].split(";")]
+                body = payload(*endpoints)
             else:
                 self.send_error(404)
                 return
@@ -76,19 +81,19 @@ def test_online_search_and_route_with_leaflet_and_government_failure_fallback(le
     try:
         assert page.goto(url + "/citizen").ok
         page.get_by_label("State", exact=True).select_option("CA")
-        select(page, "City", "San Francisco ·")
-        expect(page.locator("#coverage")).to_contain_text("Online coverage is unverified")
-        for name, action in (("Ferry Terminal", "Use as pickup"), ("San Francisco City Hall", "Use as destination")):
-            box = page.get_by_label("Street, station, university or landmark")
-            box.fill(name)
-            page.get_by_role("button", name="Search places online").click()
-            expect(page.locator("#online-place-results")).to_contain_text(name)
-            expect(page.locator("#online-place-results")).to_contain_text("Nominatim-compatible search")
-            page.get_by_role("button", name=action).click()
-        with page.expect_response(lambda response: response.url.endswith("/routing/compare")) as event:
-            page.get_by_role("button", name="Find routes").click()
+        select(page, "City", "San Francisco")
+        expect(page.locator("#journey-hint")).to_have_text("Choose or search for your pickup and destination.")
+        for name, target in (("Ferry Terminal", "pickup"), ("San Francisco City Hall", "destination")):
+            page.get_by_label(f"Search {target} location").fill(name)
+            page.get_by_role("button", name=f"Search {target}", exact=True).click()
+            expect(page.locator(f"#{target} option:checked")).to_contain_text(name)
+        with page.expect_response(lambda response: response.url.endswith("/routing/journey")) as event:
+            page.get_by_role("button", name="Find Routes").click()
         assert event.value.ok, event.value.text()
-        expect(page.locator("#route-note")).to_contain_text("Departure time and live traffic do not affect")
+        expect(page.locator("#request-status")).to_have_text("2 routes found.")
+        for text in ("coverage unverified", "pilot routing", "historical only", "no offline pilot graph"):
+            assert text not in page.locator("body").inner_text().lower()
+            assert text not in page.locator("#city").inner_text().lower()
         expect(page.locator("#map-shell")).to_have_class("map-shell tiles-drawn")
         assert page.evaluate("window.L.version") == "1.9.4"
         tiles = page.locator("#tile-basemap .leaflet-tile-loaded")
@@ -114,5 +119,41 @@ def test_online_search_and_route_with_leaflet_and_government_failure_fallback(le
             expect(button).to_have_attribute("aria-pressed", "true")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors
+    finally:
+        page.close()
+
+
+@pytest.mark.parametrize("width,height", [(1440, 900), (390, 844)])
+def test_map_only_rural_workflow_with_no_saved_or_historical_locations(leaflet_app, width, height):
+    browser, url = leaflet_app
+    page = browser.new_page(viewport={"width": width, "height": height}, has_touch=width < 500)
+    page.route("https://tiles.example.test/**", lambda route: route.fulfill(status=200, content_type="image/png", body=PNG))
+    try:
+        page.goto(url + "/citizen")
+        page.get_by_label("State", exact=True).select_option("ND")
+        select(page, "City", "Medora")
+        expect(page.locator("#journey-hint")).to_have_text("Choose or search for your pickup and destination.")
+        expect(page.locator("#pickup option")).to_have_count(1)
+        page.get_by_label("Search pickup location").fill("No indexed place")
+        page.get_by_role("button", name="Search pickup", exact=True).click()
+        expect(page.locator("#pickup-status")).to_contain_text("No places found")
+        canvas = page.locator("#map")
+        for target, shift in (("pickup", -30), ("destination", 27)):
+            page.get_by_role("button", name=f"Choose {target} on map", exact=True).click()
+            box = canvas.bounding_box()
+            position = {"x": box["width"]/2 + shift, "y": box["height"]/2 + shift}
+            if width < 500:
+                canvas.tap(position=position)
+            else:
+                canvas.click(position=position)
+            expect(page.locator(f"#{target} option:checked")).to_contain_text("Map pin")
+        with page.expect_response(lambda response: response.url.endswith("/routing/journey")) as planned:
+            page.get_by_role("button", name="Find Routes", exact=True).click()
+        result = planned.value.json()
+        assert planned.value.ok and result["provider"] == "osrm" and result["routes"]
+        assert result["origin"]["source_name"] == "Map selection"
+        expect(page.get_by_role("img", name="Severity distribution, 0 observations")).to_be_visible()
+        page.get_by_role("button", name="Start", exact=True).click()
+        expect(page.locator("#simulation-status")).to_contain_text("Playing")
     finally:
         page.close()

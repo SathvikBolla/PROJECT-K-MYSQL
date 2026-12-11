@@ -113,7 +113,7 @@ def test_invalid_or_unavailable_provider(case):
     provider = OSRM(OSRM_CONFIG, transport=httpx.MockTransport(responder))
     with pytest.raises(ProviderError) as failure:
         provider.route((ORIGIN, DESTINATION))
-    assert failure.value.status == {"outage": 503, "redirect": 503, "timeout": 504, "rate": 429}.get(case, 502)
+    assert failure.value.status == {"outage": 503, "redirect": 503, "timeout": 504, "rate": 429, "bad_snap": 422}.get(case, 502)
     if case == "rate":
         with pytest.raises(ProviderError, match="paced"):
             provider.route((DESTINATION, ORIGIN))
@@ -123,7 +123,7 @@ def test_pace_and_pending_limit(monkeypatch):
     now = 42
     monkeypatch.setattr("backend.routing.providers.monotonic", lambda: now)
     provider = OSRM(replace(OSRM_CONFIG, pace_seconds=1), transport=httpx.MockTransport(
-        lambda _: httpx.Response(200, json={"code": "NoSegment"})))
+        lambda _: httpx.Response(200, json={"code": "NoRoute"})))
     provider.route((ORIGIN, DESTINATION))
     with pytest.raises(ProviderError, match="paced"):
         provider.route((DESTINATION, ORIGIN))

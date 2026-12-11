@@ -26,13 +26,15 @@ def test_public_route_contract_and_mysql_write_denial():
                       if method in ("post", "put", "patch", "delete")}
         root = "/api/v1/government"
         assert operations == {("POST", "/api/v1/routes/compare"), ("POST", "/api/v1/routing/compare"),
+                              ("POST", "/api/v1/routing/journey"),
                               ("POST", "/api/v1/ml/predict"),
                               ("POST", root + "/accidents"), ("DELETE", root + "/accidents/{key}"),
                               ("PUT", root + "/accidents/{key}"), ("PATCH", root + "/accidents/{key}"),
                               ("POST", root + "/locations"), ("PATCH", root + "/locations/{key}"),
                               ("DELETE", root + "/locations/{key}")}
         assert not schema.get("components", {}).get("securitySchemes")
-        for method, path in operations - {("POST", "/api/v1/routes/compare"), ("POST", "/api/v1/routing/compare")}:
+        for method, path in operations - {("POST", "/api/v1/routes/compare"), ("POST", "/api/v1/routing/compare"),
+                                         ("POST", "/api/v1/routing/journey")}:
             url = path.replace("{key}", "1")
             for endpoint in (url, url + "/"):
                 assert client.request(method, endpoint, json={},
@@ -40,7 +42,8 @@ def test_public_route_contract_and_mysql_write_denial():
     statements = ["UPDATE accidents SET description=description WHERE 0", "DELETE FROM locations WHERE 0",
                   """INSERT INTO audit_logs (action,entity,details)
                      SELECT 'release_qa','test',JSON_OBJECT() WHERE 0""",
-                  "UPDATE ml_fitted_history SET high_count=0 WHERE 0"]
+                  "UPDATE ml_fitted_history SET high_count=0 WHERE 0",
+                  "UPDATE citizen_geographies SET name=name WHERE 0"]
     for sql in statements:
         with transaction(settings) as db, pytest.raises(pymysql.MySQLError) as denied:
             db.execute(sql)
@@ -73,8 +76,8 @@ def test_tablet_single_route_zero_history_and_populated_government(browser_pilot
         page.goto(root)
         page.get_by_role("link", name="Open Citizen Portal").click()
         choose(page, ("CO", "Fort Collins", "City Park", "Mountain & Howes"))
-        with page.expect_response(lambda r: r.url.endswith("/routes/compare") and r.ok) as compared:
-            page.get_by_role("button", name="Find routes").click()
+        with page.expect_response(lambda r: r.url.endswith("/routing/journey") and r.ok) as compared:
+            page.get_by_role("button", name="Find Routes").click()
         response = compared.value.json()
         assert response["status"] == "available" and len(response["routes"]) == 1
         route = response["routes"][0]

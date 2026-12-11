@@ -38,7 +38,7 @@ class RouteBodyLimit:
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
         path = scope["path"].rstrip("/")
-        if scope["method"] == "POST" and path in {"/api/v1/routes/compare", "/api/v1/routing/compare"}:
+        if scope["method"] == "POST" and path in {"/api/v1/routes/compare", "/api/v1/routing/compare", "/api/v1/routing/journey"}:
             limit = 2048
         elif scope["method"] == "POST" and path == "/api/v1/ml/predict":
             limit = 8192

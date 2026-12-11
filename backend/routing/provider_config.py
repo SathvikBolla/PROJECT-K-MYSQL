@@ -8,6 +8,9 @@ from urllib.parse import urlsplit
 PUBLIC_OSRM = "https://routing.openstreetmap.de/routed-car"
 PUBLIC_SEARCH = "https://nominatim.openstreetmap.org"
 OSM_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+USGS_MAP = "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
+USGS_TILES = USGS_MAP + "/tile/{z}/{y}/{x}"
+USGS_CREDIT = "USGS The National Map"
 PUBLIC_HOSTS = {"routing.openstreetmap.de", "router.project-osrm.org", "nominatim.openstreetmap.org"}
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 
@@ -26,6 +29,7 @@ def origin(value):
 @dataclass(frozen=True)
 class ProviderConfig:
     osrm_url: str = ""
+    osrm_fallback_url: str = ""
     search_url: str = ""
     tile_url: str = ""
     tile_credit: str = "© OpenStreetMap contributors"
@@ -40,9 +44,14 @@ class ProviderConfig:
     offline_fallback: bool = True
 
     def __post_init__(self):
-        urls = (self.osrm_url, self.search_url, self.tile_url)
+        urls = (self.osrm_url, self.osrm_fallback_url, self.search_url, self.tile_url)
         for url in filter(None, urls):
             origin(url)
+        if self.osrm_fallback_url and self.osrm_url:
+            primary, secondary = (urlsplit(url).hostname for url in urls[:2])
+            fossgis = {"routing.openstreetmap.de", "router.project-osrm.org"}
+            if primary == secondary or {primary, secondary} <= fossgis:
+                raise ValueError("Use an independent route provider for the secondary endpoint")
         if self.tile_url:
             if set(re.findall(r"\{([^{}]+)\}", self.tile_url)) != {"x", "y", "z"}:
                 raise ValueError("Tiles must use an xyz template")
@@ -57,7 +66,7 @@ class ProviderConfig:
                 or not isfinite(self.pace_seconds) or not 0 <= self.pace_seconds <= 60
                 or not 1 <= self.concurrency <= 4 or not 1 <= self.cache_entries <= 48):
             raise ValueError("Invalid provider pacing, timeout, cache, profile or identification")
-        if any(urlsplit(url).hostname in PUBLIC_HOSTS for url in urls[:2]) and (
+        if any(urlsplit(url).hostname in PUBLIC_HOSTS for url in urls[:3]) and (
                 self.pace_seconds < 1 or self.concurrency != 1):
             raise ValueError("Public OSM providers require at most one start per second and one in-flight request")
 
@@ -67,12 +76,14 @@ class ProviderConfig:
 
     @classmethod
     def from_env(cls):
+        tile_url = os.getenv("PK_TILE_URL", "")
         return cls(
             osrm_url=os.getenv("PK_OSRM_URL", "").rstrip("/"),
+            osrm_fallback_url=os.getenv("PK_OSRM_FALLBACK_URL", "").rstrip("/"),
             search_url=os.getenv("PK_PLACE_SEARCH_URL", "").rstrip("/"),
-            tile_url=os.getenv("PK_TILE_URL", ""),
-            tile_credit=os.getenv("PK_TILE_CREDIT", cls.tile_credit),
-            tile_credit_url=os.getenv("PK_TILE_CREDIT_URL", cls.tile_credit_url),
+            tile_url=tile_url,
+            tile_credit=os.getenv("PK_TILE_CREDIT", USGS_CREDIT if tile_url == USGS_TILES else cls.tile_credit),
+            tile_credit_url=os.getenv("PK_TILE_CREDIT_URL", USGS_MAP if tile_url == USGS_TILES else cls.tile_credit_url),
             profile=os.getenv("PK_OSRM_PROFILE", cls.profile),
             user_agent=os.getenv("PK_PROVIDER_USER_AGENT", cls.user_agent),
             connect_timeout=float(os.getenv("PK_PROVIDER_CONNECT_TIMEOUT", cls.connect_timeout)),

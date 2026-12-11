@@ -33,7 +33,7 @@ export async function attachBasemap(camera, target, attribution, onAvailability 
     attribution.hidden = available;
     credit.hidden = !available;
   };
-  layer.on("loading", () => { loaded = false; });
+  layer.on("loading", () => { loaded = false; setCredit(false); });
   layer.on("tileload", () => { loaded = true; setCredit(true); });
   layer.on("load", () => { if (!loaded) setCredit(false); });
   let size = "", frame;

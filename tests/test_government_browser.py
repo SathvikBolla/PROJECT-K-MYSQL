@@ -141,8 +141,8 @@ def test_browser_crud_refreshes_open_citizen(live_demo, tmp_path, fixtures, widt
     try:
         citizen.goto(root + "/citizen")
         choose(citizen, PILOTS[1])
-        with citizen.expect_response(lambda r: r.url.endswith("/routes/compare")) as initial:
-            citizen.get_by_role("button", name="Find routes").click()
+        with citizen.expect_response(lambda r: r.url.endswith("/routing/journey")) as initial:
+            citizen.get_by_role("button", name="Find Routes").click()
         route_data = initial.value.json()
         first = route_data["routes"][0]
         anchor = route_data["origin"]
@@ -169,7 +169,7 @@ def test_browser_crud_refreshes_open_citizen(live_demo, tmp_path, fixtures, widt
                          route.continue_(post_data=json.dumps({**route.request.post_data_json, "request_key": token}))
                          if route.request.method == "POST" else route.continue_())
         started = perf_counter()
-        with citizen.expect_response(lambda r: r.url.endswith("/routes/compare") and r.ok, timeout=18000) as refreshed:
+        with citizen.expect_response(lambda r: r.url.endswith("/routing/journey") and r.ok, timeout=18000) as refreshed:
             with government.expect_response(lambda r: r.url.endswith("/government/accidents") and r.request.method == "POST") as result:
                 modal.get_by_role("button", name="Save").click()
         assert result.value.status == 201, result.value.text()
@@ -187,7 +187,7 @@ def test_browser_crud_refreshes_open_citizen(live_demo, tmp_path, fixtures, widt
         key = item["id"]
         government.get_by_role("button", name=f"Edit record {key}", exact=True).click()
         modal.get_by_label("Recorded severity").select_option("S2")
-        with citizen.expect_response(lambda r: r.url.endswith("/routes/compare") and r.ok, timeout=18000):
+        with citizen.expect_response(lambda r: r.url.endswith("/routing/journey") and r.ok, timeout=18000):
             with government.expect_response(lambda r: r.request.method == "PATCH" and r.url.endswith(f"/{key}")) as edited:
                 modal.get_by_role("button", name="Save").click()
         assert edited.value.ok, edited.value.text()
@@ -197,7 +197,7 @@ def test_browser_crud_refreshes_open_citizen(live_demo, tmp_path, fixtures, widt
         government.get_by_role("button", name=f"Edit record {key}", exact=True).click()
         modal.get_by_label("Latitude").fill(str(destination_lat))
         modal.get_by_label("Longitude").fill(str(destination_lng))
-        with citizen.expect_response(lambda r: r.url.endswith("/routes/compare") and r.ok, timeout=18000) as moved:
+        with citizen.expect_response(lambda r: r.url.endswith("/routing/journey") and r.ok, timeout=18000) as moved:
             with government.expect_response(lambda r: r.request.method == "PATCH" and r.url.endswith(f"/{key}")) as edit_coords:
                 modal.get_by_role("button", name="Save").click()
         assert edit_coords.value.ok
@@ -229,7 +229,7 @@ def test_browser_crud_refreshes_open_citizen(live_demo, tmp_path, fixtures, widt
         assert created.value.status == 201, created.value.text()
         place = created.value.json()["item"]
         assert place["routing"] == "validated"
-        option = citizen.get_by_label("Pickup", exact=True).locator("option").filter(has_text=spot)
+        option = citizen.get_by_label("Pickup location", exact=True).locator("option").filter(has_text=spot)
         expect(option).to_have_count(1, timeout=16000)
         government.get_by_role("button", name=f"Edit record {place['id']}", exact=True).click()
         renamed = spot + " renamed"
@@ -238,7 +238,7 @@ def test_browser_crud_refreshes_open_citizen(live_demo, tmp_path, fixtures, widt
                                         and r.url.endswith(f"/locations/{place['id']}")) as edited_location:
             modal.get_by_role("button", name="Save").click()
         assert edited_location.value.ok and edited_location.value.json()["item"]["routing"] == "validated"
-        option = citizen.get_by_label("Pickup", exact=True).locator("option").filter(has_text=renamed)
+        option = citizen.get_by_label("Pickup location", exact=True).locator("option").filter(has_text=renamed)
         expect(option).to_have_count(1, timeout=16000)
         government.get_by_role("button", name=f"Deactivate record {place['id']}").click()
         with government.expect_response(lambda r: r.request.method == "DELETE"

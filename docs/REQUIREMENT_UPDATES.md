@@ -17,3 +17,7 @@ Phase 4 preserves the original trained model and adds the MySQL frozen lookup. I
 ## Routing and mapping restoration
 
 The latest user instruction supersedes the earlier prohibitions on OSRM, Leaflet, genuine map tiles and Leaflet-compatible heatmaps. HTML, CSS, vanilla JavaScript, Python/FastAPI and MySQL remain the core stack. OSRM and geocoding are only enabled against configured providers. The 49 state/DC codes and 9,265 named cities are selectable geographical contexts. Individual online coverage depends on both endpoint identity and the routing provider. The original reference repository and deployment remain read-only. [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md)
+
+## Nationwide Citizen routing
+
+The Citizen workflow uses the independent 50-state and DC catalogue, with explicit place search, map pins and optional historical reference points. It automatically selects a driving provider and offers an exact-name city lookup for catalogue omissions. Technical pilot and test messages are absent from ordinary city selection. The 9,265 historical identities, offline road graphs and Government policy remain separate dependencies with their own verification. [Nationwide coverage and tests](CITIZEN_NATIONWIDE_COVERAGE.md)

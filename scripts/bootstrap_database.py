@@ -4,6 +4,7 @@ import os
 
 from backend.config import Settings
 from backend.database.connection import connect
+from backend.routing.geography import GEOGRAPHY_TABLES
 
 
 def local_settings():
@@ -43,7 +44,7 @@ def configure_runtime_grants():
         tables = ("schema_migrations", "dataset_revisions", "audit_logs", "accidents", "states",
                   "cities", "severity_categories", "locations", "road_extracts", "road_nodes",
                   "road_edges", "road_restrictions", "road_node_barriers", "road_barrier_imports", "routing_location_checks", "ml_model_versions", "ml_fitted_history")
-        for table in tables:
+        for table in tables + GEOGRAPHY_TABLES:
             db.execute(f"GRANT SELECT ON project_k_mysql.{table} TO 'project_k_app'@'%'")
         db.execute("REVOKE IF EXISTS INSERT ON project_k_mysql.audit_logs FROM 'project_k_app'@'%'")
         db.execute("REVOKE IF EXISTS SELECT ON project_k_mysql.* FROM 'project_k_app'@'%'")

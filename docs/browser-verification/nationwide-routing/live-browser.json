@@ -1,0 +1,301 @@
+[
+  {
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "state": "OR",
+    "city": "Portland",
+    "searches": [
+      "Portland City Hall",
+      "Union Station"
+    ],
+    "geography": "place:4159000",
+    "saved_places": 0,
+    "places": [
+      {
+        "label": "Portland City Hall, 1220, Southwest 5th Avenue, University District, Downtown, Portland, Multnomah County, Oregon, 97204, United States",
+        "latitude": 45.5150147,
+        "longitude": -122.6791133,
+        "source_id": "way/141453089",
+        "source_name": "OpenStreetMap \u00b7 Nominatim"
+      },
+      {
+        "label": "Portland Union Station, 800, Northwest 6th Avenue, Chinatown, Old Town, Portland, Multnomah County, Oregon, 97209, United States",
+        "latitude": 45.5290407,
+        "longitude": -122.6768232,
+        "source_id": "way/156423744",
+        "source_name": "OpenStreetMap \u00b7 Nominatim"
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "cached": false,
+    "dataset_revision": 1,
+    "snaps_m": [
+      36.07,
+      30.9
+    ],
+    "routes": [
+      {
+        "distance_m": 2055.5,
+        "duration_s": 363.0,
+        "vertices": 118,
+        "history": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "zero"
+      }
+    ],
+    "navigation_started": true,
+    "alternative_selected": false,
+    "leaflet_version": "1.9.4",
+    "tiles_loaded": 11,
+    "map_attribution": "USGS The National Map",
+    "screenshot": "or-1440.jpg"
+  },
+  {
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "state": "ND",
+    "city": "Medora",
+    "searches": [
+      [
+        -103.52407,
+        46.91391
+      ],
+      [
+        -103.51898,
+        46.91462
+      ]
+    ],
+    "geography": "place:3851900",
+    "saved_places": 0,
+    "places": [
+      {
+        "label": "Map pin \u00b7 46.91390, -103.52404",
+        "source_name": "Map selection"
+      },
+      {
+        "label": "Map pin \u00b7 46.91473, -103.51822",
+        "source_name": "Map selection"
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "cached": false,
+    "dataset_revision": 1,
+    "snaps_m": [
+      17.28,
+      1.25
+    ],
+    "routes": [
+      {
+        "distance_m": 3668.3,
+        "duration_s": 795.9,
+        "vertices": 157,
+        "history": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "zero"
+      }
+    ],
+    "navigation_started": true,
+    "alternative_selected": false,
+    "leaflet_version": "1.9.4",
+    "tiles_loaded": 24,
+    "map_attribution": "USGS The National Map",
+    "screenshot": "nd-1440.jpg"
+  },
+  {
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "state": "VT",
+    "city": "Burlington",
+    "searches": [
+      "Burlington City Hall",
+      "Union Station"
+    ],
+    "geography": "place:5010675",
+    "saved_places": 0,
+    "places": [
+      {
+        "label": "Burlington City Hall, 149, Church Street, Downtown, Burlington, Chittenden County, Vermont, 05401, United States",
+        "latitude": 44.4761767,
+        "longitude": -73.2128553,
+        "source_id": "way/28160084",
+        "source_name": "OpenStreetMap \u00b7 Nominatim"
+      },
+      {
+        "label": "Burlington Union Station, 1, Main Street, Waterfront, Burlington, Chittenden County, Vermont, 05401, United States",
+        "latitude": 44.4757835,
+        "longitude": -73.2195079,
+        "source_id": "way/99979680",
+        "source_name": "OpenStreetMap \u00b7 Nominatim"
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "cached": false,
+    "dataset_revision": 1,
+    "snaps_m": [
+      27.25,
+      20.71
+    ],
+    "routes": [
+      {
+        "distance_m": 518.5,
+        "duration_s": 78.7,
+        "vertices": 32,
+        "history": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "zero"
+      }
+    ],
+    "navigation_started": true,
+    "alternative_selected": false,
+    "leaflet_version": "1.9.4",
+    "tiles_loaded": 6,
+    "map_attribution": "USGS The National Map",
+    "screenshot": "vt-390.jpg"
+  },
+  {
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "state": "TX",
+    "city": "Houston",
+    "searches": [
+      "Houston City Hall",
+      "Toyota Center"
+    ],
+    "geography": "place:4835000",
+    "saved_places": 0,
+    "places": [
+      {
+        "label": "Houston City Hall, 901, Bagby Street, Downtown, Houston, Harris County, Texas, 77002, United States",
+        "latitude": 29.760179,
+        "longitude": -95.3693747,
+        "source_id": "way/54358731",
+        "source_name": "OpenStreetMap \u00b7 Nominatim"
+      },
+      {
+        "label": "Toyota Center, 1510, Polk Street, Downtown, Houston, Harris County, Texas, 77010, United States",
+        "latitude": 29.7507473,
+        "longitude": -95.3622315,
+        "source_id": "way/25312761",
+        "source_name": "OpenStreetMap \u00b7 Nominatim"
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "cached": false,
+    "dataset_revision": 521,
+    "snaps_m": [
+      48.9,
+      84.83
+    ],
+    "routes": [
+      {
+        "distance_m": 1970.9,
+        "duration_s": 231.3,
+        "vertices": 85,
+        "history": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "zero"
+      },
+      {
+        "distance_m": 2068.3,
+        "duration_s": 231.7,
+        "vertices": 78,
+        "history": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "zero"
+      }
+    ],
+    "navigation_started": true,
+    "alternative_selected": true,
+    "leaflet_version": "1.9.4",
+    "tiles_loaded": 4,
+    "map_attribution": "USGS The National Map",
+    "screenshot": "tx-390.jpg",
+    "comparison_screenshot": "tx-390-comparison.jpg"
+  },
+  {
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "state": "IL",
+    "city": "Chicago",
+    "geography": "place:1714000",
+    "saved_places": 70,
+    "places": [
+      {
+        "label": "North/Clybourn \u00b7 41.91056, -87.64901",
+        "latitude": 41.9105593,
+        "longitude": -87.6490089,
+        "source_name": "OpenStreetMap",
+        "source_id": "node/7758428036"
+      },
+      {
+        "label": "Quincy \u00b7 41.87874, -87.63376",
+        "latitude": 41.8787419,
+        "longitude": -87.6337584,
+        "source_name": "OpenStreetMap",
+        "source_id": "node/258940052"
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "cached": false,
+    "dataset_revision": 1,
+    "snaps_m": [
+      0.36,
+      0.46
+    ],
+    "routes": [
+      {
+        "distance_m": 4542.5,
+        "duration_s": 412.9,
+        "vertices": 204,
+        "history": {
+          "S1": 2,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "matched"
+      }
+    ],
+    "navigation_started": true,
+    "observation_popup_opened": true,
+    "leaflet_version": "1.9.4",
+    "tiles_loaded": 12,
+    "map_attribution": "USGS The National Map",
+    "screenshot": "il-1440.jpg"
+  }
+]

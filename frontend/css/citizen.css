@@ -9,9 +9,24 @@
 #journey select, #journey input { box-sizing: border-box; display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 2.15rem; appearance: auto; margin-top: .22rem; border: 1px solid #9aafb2; background: white; color: var(--ink); border-radius: .45rem; padding: .4rem .45rem; font: inherit; font-size: .86rem; }
 #journey :disabled { opacity: .65; }
 #find { width: 100%; margin-top: .85rem; }
-#request-status:empty, #timezone:empty, #dataset-notice:empty { display: none; }
-.quiet, .coverage { color: var(--muted); font-size: .86rem; }
-.coverage { background: #edf4f1; padding: .55rem .65rem; border-radius: .45rem; }
+#request-status:empty, #dataset-notice:empty, .endpoint p:empty { display: none; }
+.quiet { color: var(--muted); font-size: .86rem; }
+#journey-hint { background: #edf4f1; padding: .55rem .65rem; border-radius: .45rem; }
+#endpoints { min-inline-size: 0; border: 0; margin: .55rem 0 0; padding: 0; }
+.endpoint { margin-bottom: .65rem; }
+.place-tools { display: flex; align-items: stretch; gap: .35rem; margin-top: .3rem; }
+#journey .place-tools input { flex: 1; margin-top: 0; }
+.place-tools button, .place-map {
+  min-height: 2.15rem; border: 1px solid #8daca5; border-radius: .4rem; background: white;
+  color: var(--teal); font: inherit; font-weight: 650; font-size: .78rem; padding: .3rem .45rem;
+}
+.place-tools button { flex: 0 1 auto; }
+.place-map { margin-top: .3rem; }
+.place-map[aria-pressed=true] { background: var(--teal); color: white; }
+.picking-location #map { cursor: crosshair; }
+#journey-options { margin-top: .65rem; font-size: .86rem; }
+#journey-options summary { cursor: pointer; color: var(--teal); }
+#journey .references input { display: inline-block; width: auto; min-height: 0; }
 .section-heading { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; flex-wrap: wrap; }
 .map-panel { display: flex; flex-direction: column; }
 .map-shell { position: relative; flex: 1; min-height: clamp(29rem, 58vh, 37rem); overflow: hidden; border-radius: .7rem; background: #e9efe9; border: 1px solid var(--line); margin-top: .65rem; }
@@ -69,9 +84,3 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .workspace { grid-template-columns:minmax(13rem, 15rem) minmax(0,1fr); }
   .workspace > .panel { padding:.8rem; }
 }
-
-.online-places { margin: .7rem 0 0; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: .45rem; min-width: 0; }
-.online-places button { margin-top: .3rem; font-size: .8rem; padding: .35rem .5rem; }
-.online-places ul { max-height: 16rem; overflow: auto; list-style: none; margin: .35rem 0 0; padding: 0; }
-.online-places li { padding: .45rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; font-size: .8rem; }
-.online-places li button + button { margin-inline-start: .25rem; }

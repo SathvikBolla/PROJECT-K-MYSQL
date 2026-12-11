@@ -22,7 +22,7 @@ flowchart LR
 
 ## Citizen data flow
 
-The browser selects two approved catalogue locations or places returned by deliberate city-scoped search. With online routing enabled, FastAPI resolves those identifiers and sends their coordinates to the configured OSRM service. The provider adapter validates full geometry, snaps and maneuvers before passing the route to the independent MySQL evidence service. The native Python fallback applies the pilot-specific departure time and routing restrictions using the existing PBF graphs. [Routing engine](ROUTING_ENGINE.md)
+The Citizen browser reads the 50-state and DC catalogue from dedicated MySQL geography tables. The original historical city keys stay in the Government and accident schema. The Citizen API validates saved locations, explicit geocoder results, optional historical reference points and map coordinates, then automatically submits the pair to the configured driving provider. Full route geometry, snaps and maneuvers are validated before querying the independent MySQL evidence service. The native Python fallback applies local timing and restrictions to eligible saved endpoints on its existing PBF graphs. [Routing engine](ROUTING_ENGINE.md)
 
 Candidate historical observations come from bounded, indexed coordinate windows along the unsimplified route geometry. A geometric projection then matches each observation within 50 metres of a route independently. The same record may legitimately match alternatives. Each route carries its own ID, severity summary, evidence pages and revision. The app identifies empty, unavailable and unsupported states. [Historical proximity](HISTORICAL_PROXIMITY.md)
 

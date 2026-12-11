@@ -1,6 +1,6 @@
 # Final acceptance matrix
 
-The matrix uses the latest routing and mapping restoration requirements alongside the original 20 master criteria. The original master remains **PARTIAL** for V12 visual fidelity. Separate coverage and hosting limits are below. [Traceability](REQUIREMENTS_TRACEABILITY.md) · [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md)
+The matrix uses the latest nationwide Citizen coverage and mapping requirements alongside the original 20 master criteria. The original master remains **PARTIAL** for V12 visual fidelity. Separate coverage and hosting limits are below. [Traceability](REQUIREMENTS_TRACEABILITY.md) · [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md)
 
 ## Master section 15
 
@@ -38,8 +38,9 @@ The matrix uses the latest routing and mapping restoration requirements alongsid
 | Independent repository | PASS | Implementation and release evidence belong to the private `PROJECT-K-MYSQL` repository. The original repository and deployment were treated as read-only references. [Reference audit](REFERENCE_AUDIT.md) |
 | Independent hosted deployment | BLOCKED | No authorized independent hosted environment with suitable MySQL was available. Hosted service, persistent hosted MySQL, production HTTPS and actual private ingress remain unverified. [Deployment guide](DEPLOYMENT_GUIDE.md) |
 | Accident and location synchronization | PASS | Real browser and MySQL checks cover CRUD, route and dashboard refresh, and location rename and deactivation. [Synchronization](DATASET_SYNCHRONIZATION.md) |
-| Individually checked routing geography | PASS | Live OSRM returned roads in ten cities. Three cities retain independently verified offline graphs and 112 active proven pickup/drop choices. [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md) |
-| Complete per-city online verification | PARTIAL | 9,265 named cities are selectable. Genuine endpoint availability and OSRM coverage vary. Ten cities were individually verified. The permanent offline catalogue remains provisional. [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md) |
+| Nationwide online eligibility | PASS | Actual MySQL returned 51 state/DC codes and 183,321 source-backed places. Controlled provider tests cover every source-backed ID and the browser offers search or map selection when saved places are absent. [Nationwide report](CITIZEN_NATIONWIDE_COVERAGE.md) |
+| Individually checked routing geography | PASS | Five recorded live Chromium journeys on the current checkpoint. Three native offline graphs and 112 proven offline choices remain available. [Nationwide report](CITIZEN_NATIONWIDE_COVERAGE.md) |
+| Individually verified online road coverage | SAMPLED | Five current live journeys establish actual routes only for their tested endpoint pairs. Provider coverage, connectivity and availability vary. [Nationwide report](CITIZEN_NATIONWIDE_COVERAGE.md) |
 | Complete Government historical inventory | PASS | 200,000 observations, 49 state/DC codes, 9,265 named state–city pairs and seven unassigned-city observations. [Release verification](PHASE_5_VERIFICATION.json) |
 | Archived original prediction NPZ | BLOCKED | The original file is unavailable. The independent numerical replay satisfies the approved parity gate under criterion 16. [Parity report](ML_PARITY_REPORT.md) |
 | Citizen and ML response validation (§10) | PASS | All eight success schemas are explicit, and OpenAPI describes the existing error envelope. Runtime tests reject malformed nested route coordinates and invalid model status values. [Response model tests](../tests/test_response_models.py) · [API contracts](API_CONTRACTS.md) |

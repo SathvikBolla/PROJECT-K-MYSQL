@@ -74,6 +74,8 @@ def create_app(settings=None):
                 policy += f"; img-src 'self' {settings.providers.tile_origin} data:"
                 response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
             response.headers["Content-Security-Policy"] = policy
+        if request.url.path in {"/", "/citizen", "/government"} or request.url.path.startswith(("/js/", "/css/")):
+            response.headers["Cache-Control"] = "no-cache"
         if government_api or model_api or request.url.path.startswith((API + "/routes/", API + "/catalog/", API + "/routing/")):
             response.headers["Cache-Control"] = "no-store"
         if settings.production:
@@ -106,7 +108,7 @@ def create_app(settings=None):
     @app.get(API + "/ready", response_model=ServiceStatus, tags=["service"])
     def ready():
         with transaction(settings) as db:
-            db.execute("SELECT 1 FROM schema_migrations WHERE filename='007_government_mutations.sql'")
+            db.execute("SELECT 1 FROM schema_migrations WHERE filename='008_citizen_geography.sql'")
             if not db.fetchone():
                 raise HTTPException(503, "Database migrations are incomplete")
         return ServiceStatus(status="ready")

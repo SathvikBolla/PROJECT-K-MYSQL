@@ -27,7 +27,7 @@ All routes below use the `/api/v1` prefix. JSON errors use `{code, message, requ
 
 FastAPI validates these success responses before serialization. OpenAPI describes the existing JSON error envelope for the documented Citizen, model and Government CRUD error codes. Status, nullable fields and pagination retain their existing wire forms. A route's historical summary uses `matched` or `zero` with numeric counts, or `partial` or `unavailable` with null totals, counts, percentages and observations per kilometre.
 
-Compare accepts an ISO local time or an ISO offset timestamp. JSON uses longitude before latitude. A native route with no matching observations is distinguishable from absent evidence. A known city outside the pilot has no selectable routing locations. HTTP 422 denotes invalid inputs or unsupported endpoints, 409 means the dataset revision changed, 404 can signal an evicted comparison, 429 signals route saturation, and 413 guards request size.
+Compare accepts an ISO local time or an ISO offset timestamp. JSON uses longitude before latitude. A native route with no matching observations is distinguishable from absent evidence. The native API requires a pair of locations with stored routing proofs for the same offline graph. HTTP 422 denotes invalid inputs or unsupported endpoints, 409 means the dataset revision changed, 404 can signal an evicted comparison, 429 signals route saturation, and 413 guards request size.
 
 ## Government Portal
 
@@ -66,7 +66,12 @@ See [targeted verification](TARGETED_CORRECTION_VERIFICATION.md) for the generat
 | Method and path | Request | Result |
 | --- | --- | --- |
 | GET `/routing/config` | None | Available online/search configuration, offline fallback indication and public tile template and attribution. Server-side route/search URLs and credentials are excluded. |
-| GET `/routing/places` | `city_id` and an explicit `q` of 2–100 characters | City/state-matched provider places with name, coordinates, address label, provenance and a transient ID. Returns `location_unavailable` if there is no valid result. |
-| POST `/routing/compare` | `city_id`, `origin_id` and `destination_id`. Optional local `departure` is for native fallback. | Same route geometry, timing, maneuvers and evidence shape as native comparisons, with provider, cache status, snap, source and departure capability. |
+| GET `/routing/geography/states` | None | The 50 states and DC. |
+| GET `/routing/geography/cities` | `state` | State-scoped choices, stable namespaced IDs, provenance, coordinates for map centering and historical aliases. |
+| GET `/routing/geography/find-city` | `state`, explicit `q` | Same-state, exact-name city/place results from the configured geocoder when a city is missing from the local list. The returned IDs are temporary. |
+| GET `/routing/geography/locations` | `geography_id`, optional `historical=true` | Map center, active saved places or clearly labelled historical points and an optional local map ID. |
+| GET `/routing/places` | `geography_id` and explicit `q` of 2–100 characters. Legacy callers can send `city_id`. | Geocoder matches with address, origin, coordinates and a transient ID. Returns `location_unavailable` for an empty set. |
+| POST `/routing/journey` | `geography_id`, `origin`, `destination`, optional native `departure` | Automatically chosen driving provider, geometry, maneuvers and route-specific evidence. Each endpoint is `{"kind":"place","id":...}` or `{"kind":"map","latitude":...,"longitude":...}`. |
+| POST `/routing/compare` | Legacy `city_id`, `origin_id`, `destination_id`, optional `departure` | Compatibility response with the same provider attribution, road snaps and route evidence. |
 
-Native compare and road-display endpoints remain available. Online IDs are validated within the selected city. The API accepts active proven MySQL IDs or previously returned transient search IDs. Online `no_route` has an empty route list. HTTP 429 covers pacing, capacity and upstream rate limiting, 502 covers invalid provider data, 503 covers outage or disabled configuration, and 504 covers timeout. The existing JSON error envelope and revision-scoped observation endpoint are shared. [Routing engine](ROUTING_ENGINE.md)
+The native compare and road-display endpoints remain available. Location IDs are resolved within the selected city. Online routes accept active saved IDs, transient search or reference IDs, or numerical map coordinates. Native fallback requires independently validated saved locations. A provider response of `no_route` has an empty route list. HTTP 422 covers invalid coordinates or an excessive road snap, 429 covers pacing and capacity, and 503 signifies an unavailable routing service after applicable fallback. Explicit search can also return 502 or 504 for invalid upstream data or timeout. The same JSON error envelope and revision-scoped observation endpoint are shared. [Routing engine](ROUTING_ENGINE.md)

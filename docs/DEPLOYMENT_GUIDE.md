@@ -16,11 +16,11 @@ The independent application is served by two verified build targets. Both start 
 
 ## Install the ordinary local profiles
 
-From the repository root, after provisioning the data:
+From the repository root, after provisioning the history and roads:
 
 ```sh
-PK_ENV=development PK_WRITE_MODE=disabled PK_ML_ENABLED=0 \
-  python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8018
+python -m scripts.import_us_geography
+python -m scripts.serve_local public
 ```
 
 Use a fresh shell with Python 3.13 and its ML dependencies for the writable demo:
@@ -28,12 +28,8 @@ Use a fresh shell with Python 3.13 and its ML dependencies for the writable demo
 ```sh
 python -m scripts.setup_government_demo
 python -m scripts.import_fitted_history /path/to/approved/artifacts --demo
-set -a
-source .env.phase3-demo
-set +a
-PK_ML_ENABLED=1 PK_ML_ARTIFACTS=/path/to/approved/artifacts \
-  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8019
+python -m scripts.import_us_geography --demo
+python -m scripts.serve_local demo --artifacts /path/to/approved/artifacts
 ```
 
 Both demo portals use the same origin and the separate `project_k_mysql_demo` schema. Keep the generated mode-0600 environment file private. The bounded demo copies approved records and pilot envelopes once and preserves an existing demo database on reruns.
@@ -98,16 +94,19 @@ The local test uses certificate-verified HTTPS and MySQL TLS. Hosted deployment 
 
 ## Online provider configuration
 
-For this opt-in, low-volume local demonstration, review the provider policies and export the configured endpoints before starting either listener. Replace them with your approved services for sustained usage. Use Python 3.12+ for either portal and Python 3.13 for the frozen model. Use the existing environment with its pinned runtime dependencies.
+For the local demonstration use `python -m scripts.serve_local public` on port 8018 and `python -m scripts.serve_local demo` on port 8019. Import the catalogue first with `python -m scripts.import_us_geography --demo` when both schemas exist. The launcher keeps the public profile read-only and loads the isolated demo's protected policy and credentials on loopback. Add `--artifacts /path/to/approved/artifacts` to enable the verified model on the protected profile with Python 3.13. Add `--offline` for a deliberate outbound-service-free demo.
+
+The local launcher defaults to FOSSGIS OSRM driving, Nominatim explicit search and USGS The National Map tiles. Operators can override the defaults in the base ignored `.env` or through environment variables. For direct Uvicorn and containers, configure the services explicitly. Use equivalent table-level SELECT grants on the three `citizen_geography_*` tables in hosted MySQL.
 
 ```sh
 export PK_OSRM_URL=https://routing.openstreetmap.de/routed-car
 export PK_OSRM_PROFILE=driving
 export PK_PLACE_SEARCH_URL=https://nominatim.openstreetmap.org
-export PK_TILE_URL='https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+export PK_TILE_URL='https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}'
 ```
 
-- FOSSGIS allows up to one request per second and prohibits heavy use. Public Nominatim is for deliberate low-volume place searches with an identifying application and cached results. There is no autocomplete or catalogue-wide geocoding. The browser requests only standard tiles in view and sends its Origin referrer. [FOSSGIS](https://routing.openstreetmap.de/about.html) · [Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/) · [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/)
-- The two local listeners share the local public-service budget. Separate hosts or Docker containers require an approved shared upstream gateway that can enforce their combined provider allowance. Public services provide best-effort availability. Defaults leave all three URLs empty for offline or deterministic regression.
-- Configure timeouts with `PK_PROVIDER_CONNECT_TIMEOUT` and `PK_PROVIDER_READ_TIMEOUT`, pacing and capacity with `PK_PROVIDER_PACE` and `PK_PROVIDER_CONCURRENCY`, and route cache size with `PK_PROVIDER_CACHE_ENTRIES`. `PK_OFFLINE_FALLBACK=0` disables automatic pilot fallback. `PK_TILE_CREDIT` and `PK_TILE_CREDIT_URL` identify a replacement tile provider. Use an auditable application identification string in `PK_PROVIDER_USER_AGENT`.
-- Outbound requests send two endpoints or the explicit search text with city and state. Tile requests expose the viewed tile area to that provider. Provider URLs are operator configuration, redirects are disabled, and app data and secrets stay outside provider requests.
+- FOSSGIS allows one start per second at most and prohibits heavy use. Public Nominatim accepts deliberate low-volume searches with identification and caching. City filtering is local, and the places search runs on explicit submission. [FOSSGIS policy](https://routing.openstreetmap.de/about.html) · [Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/)
+- The two local listeners share a per-service request budget. For sustained or multi-host use, configure services that authorize the expected combined traffic. Keep one worker for the in-memory place selections and route evidence, or use a deployment design that keeps those requests on the same worker.
+- `PK_OSRM_FALLBACK_URL` accepts one independently operated OSRM-compatible driving service. An alias of the primary public service cannot serve as its backup. Change `PK_OFFLINE_FALLBACK` to `0` if the native fallback is unwanted. Provider timeouts, pacing, capacity and caching remain configurable and bounded.
+- Browser tiles use the configured source and attribution. Use `PK_TILE_CREDIT` and `PK_TILE_CREDIT_URL` with replacement providers. The USGS service supplies public-domain base tiles. OpenStreetMap Standard tiles are an alternative when authorized by its policy. Keep the map input and provider configuration independent of Government write access. [USGS National Map services](https://apps.nationalmap.gov/services/) · [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/)
+- Routing sends two endpoint coordinates. Search sends explicitly entered text with city and state as applicable. Tile requests expose the viewed map area to the configured map provider. Use public locations when demonstrating the service.

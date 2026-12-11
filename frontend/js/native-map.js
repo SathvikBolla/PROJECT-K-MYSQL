@@ -13,8 +13,8 @@ function segmentDistance(point, a, b) {
 }
 
 export class NativeMap {
-  constructor(base, canvas, {onRoute, onMarker, onViewport, minScale = 1400000}) {
-    Object.assign(this, {base, canvas, onRoute, onMarker, onViewport, minScale});
+  constructor(base, canvas, {onRoute, onMarker, onViewport, onMapPick, minScale = 1400000}) {
+    Object.assign(this, {base, canvas, onRoute, onMarker, onViewport, onMapPick, minScale});
     this.center = [0, 0];
     this.scale = 7500000;
     this.roads = [];
@@ -93,9 +93,14 @@ export class NativeMap {
 
   fit(points) {
     if (!points.length || !this.width) return;
-    const projected = points.map(world);
-    const xs = projected.map(point => point[0]), ys = projected.map(point => point[1]);
-    const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
+    let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+    for (const coordinates of points) {
+      const [x, y] = world(coordinates);
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y);
+    }
     this.center = [(left + right) / 2, (top + bottom) / 2];
     this.scale = Math.max(this.minScale, Math.min(16000000, (this.width - 56) / (right - left || .00001),
       (this.height - 105) / (bottom - top || .00001)));
@@ -226,6 +231,7 @@ export class NativeMap {
   }
 
   pick(point) {
+    if (this.onMapPick?.(this.unproject(point))) return;
     const matching = this.markers.map(item => ({item, distance: segmentDistance(point,
       this.project([item.longitude, item.latitude]), this.project([item.longitude, item.latitude]))}))
       .filter(hit => hit.distance < 10).sort((a, b) => a.distance - b.distance);

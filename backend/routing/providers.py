@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from backend.routing.geo import distance
+from backend.routing.geography import place_key
 from backend.routing.provider_config import PUBLIC_HOSTS, PUBLIC_OSRM, PUBLIC_SEARCH
 
 ROUTE_TTL = 1800
@@ -33,6 +34,10 @@ class ProviderError(Exception):
     def __init__(self, message, status=503):
         super().__init__(message)
         self.status = status
+
+
+class SnapLimit(ValueError):
+    """A selected coordinate is beyond the permitted driving-road snap."""
 
 
 class RecentValues:
@@ -231,13 +236,15 @@ def route_steps(legs, points, metres, route_seconds):
 
 
 def normalize_routes(payload, endpoints, provider_key):
-    if payload["code"] in {"NoRoute", "NoSegment"}:
+    if payload["code"] == "NoSegment":
+        raise SnapLimit
+    if payload["code"] == "NoRoute":
         return [], endpoints
     if payload["code"] != "Ok" or not 1 <= len(payload["routes"]) <= 12 or len(payload["waypoints"]) != 2:
         raise ValueError("Unexpected route response")
     snapped = [point(waypoint["location"]) for waypoint in payload["waypoints"]]
     if any(distance(a, b) > MAX_SNAP_M + 1 for a, b in zip(endpoints, snapped, strict=True)):
-        raise ValueError("Road snap exceeds the maximum distance")
+        raise SnapLimit("Road snap exceeds the maximum distance")
     routes, seen = [], set()
     for route in payload["routes"]:
         line = route["geometry"]
@@ -284,6 +291,8 @@ class OSRM:
                                 allow_bad_request=True)
         try:
             result = normalize_routes(payload, endpoints, (self.config.osrm_url, self.config.profile))
+        except SnapLimit as exc:
+            raise ProviderError("Please choose a location closer to an accessible road.", 422) from exc
         except (KeyError, TypeError, ValueError, OverflowError) as exc:
             raise ProviderError("OSRM returned an invalid or unsupported road route.", 502) from exc
         self.cache.put(endpoints, result)
@@ -296,13 +305,18 @@ def as_label(value):
     return " ".join(value.casefold().split())
 
 
+def matches_state(address, state, state_name):
+    return address.get("country_code") == "us" and (
+        address.get("ISO3166-2-lvl4") == "US-" + state or
+        as_label(address.get("state")) == as_label(state_name))
+
+
 def matches_admin(address, city):
-    names = {as_label(address.get(key)) for key in ("city", "town", "village", "municipality", "hamlet")}
-    if city["state"] == "NY" and "new york city" in names:
-        names.add("new york")
-    state = (address.get("ISO3166-2-lvl4") == "US-" + city["state"] or
-             as_label(address.get("state")) == as_label(city["state_name"]))
-    return address.get("country_code") == "us" and state and as_label(city["name"]) in names
+    names = {place_key(as_label(address.get(key))) for key in ("city", "town", "village", "municipality", "hamlet")}
+    expected = {place_key(name) for name in (city["name"], *city.get("aliases", []))}
+    expected.discard("")
+    names.discard("")
+    return matches_state(address, city["state"], city["state_name"]) and bool(expected & names)
 
 
 class PlaceSearch:
@@ -311,7 +325,51 @@ class PlaceSearch:
         self.http = ProviderHTTP(config, transport=transport)
         self.cache = RecentValues(config.cache_entries * 4, SEARCH_TTL)
         self.places = RecentValues(config.cache_entries * 32, SEARCH_TTL)
+        self.city_queries = RecentValues(config.cache_entries, SEARCH_TTL)
+        self.cities = RecentValues(config.cache_entries * 8, SEARCH_TTL)
         self.name = "OpenStreetMap · Nominatim" if config.search_url == PUBLIC_SEARCH else "Nominatim-compatible search"
+
+    def find_city(self, state, state_name, query):
+        key = state, as_label(query)
+        cached = self.city_queries.get(key)
+        if cached is not None:
+            for city in cached:
+                self.cities.put(city["id"], city)
+            return cached
+        payload = self.request(f"{query}, {state_name}, United States")
+        results = []
+        for item in payload:
+            if not isinstance(item, dict) or not isinstance(item.get("address"), dict):
+                continue
+            address = item["address"]
+            kind, ref = item.get("osm_type"), item.get("osm_id")
+            name, label = item.get("name"), item.get("display_name")
+            if (item.get("addresstype") not in {"city", "town", "village", "municipality", "hamlet", "locality"}
+                    or not matches_state(address, state, state_name) or kind not in {"node", "way", "relation"}
+                    or type(ref) is not int or ref <= 0 or not isinstance(name, str)
+                    or not 0 < len(name) <= 150 or not isinstance(label, str) or not 0 < len(label) <= 480
+                    or place_key(name) != place_key(query)):
+                continue
+            try:
+                lon, lat = point((float(item["lon"]), float(item["lat"])))
+            except (KeyError, TypeError, ValueError, OverflowError):
+                continue
+            token = "osm:" + sha256(repr((state, self.config.search_url, kind, ref)).encode()).hexdigest()[:32]
+            city = {"id": token, "name": name, "label": label, "state": state, "state_name": state_name,
+                    "aliases": [], "context": address.get("county") or state_name, "historical_ids": [],
+                    "latitude": lat, "longitude": lon, "source": f"{self.name} · {kind}/{ref}"}
+            self.cities.put(token, city)
+            results.append(city)
+        self.city_queries.put(key, results)
+        return results
+
+    def request(self, query):
+        payload = self.http.get(self.config.search_url + "/search",
+                                {"q": query, "format": "jsonv2", "limit": 10, "countrycodes": "us",
+                                 "addressdetails": 1, "accept-language": "en"})
+        if not isinstance(payload, list) or len(payload) > 10:
+            raise ProviderError("The place search provider returned invalid data.", 502)
+        return payload
 
     def search(self, city, query):
         key = city["id"], as_label(query)
@@ -321,18 +379,12 @@ class PlaceSearch:
                 self.places.put((city["id"], place["id"]), place)
             return cached, True
         query = f'{query}, {city["name"]}, {city["state_name"]}, United States'
-        payload = self.http.get(self.config.search_url + "/search",
-                                {"q": query, "format": "jsonv2", "limit": 10, "countrycodes": "us",
-                                 "addressdetails": 1, "accept-language": "en"})
-        if not isinstance(payload, list) or len(payload) > 10:
-            raise ProviderError("The place search provider returned invalid data.", 502)
+        payload = self.request(query)
         result = {}
         for item in payload:
             if not isinstance(item, dict) or not isinstance(item.get("address"), dict):
                 continue
             address = item["address"]
-            if not matches_admin(address, city):
-                continue
             kind, ref, display = item.get("osm_type"), item.get("osm_id"), item.get("display_name")
             if (kind not in {"node", "way", "relation"} or type(ref) is not int or ref <= 0
                     or not isinstance(display, str) or not 0 < len(display) <= 480):
@@ -341,6 +393,13 @@ class PlaceSearch:
                 longitude, latitude = point((float(item["lon"]), float(item["lat"])))
             except (KeyError, ValueError, TypeError, OverflowError):
                 continue
+            enough_context = city.get("latitude") is not None
+            offset = distance((city["longitude"], city["latitude"]), (longitude, latitude)) if enough_context else 0
+            exact = matches_admin(address, city)
+            if not ((exact and (not city.get("ambiguous") or offset <= 18000)) or (
+                    enough_context and offset <= 12000 and matches_state(address, city["state"], city["state_name"]))):
+                continue
+            # Retain actual provider locality context in the display label.
             name = item.get("name")
             if not isinstance(name, str) or not name.strip() or len(name) > 255:
                 name = display.split(",", 1)[0].strip()[:255]

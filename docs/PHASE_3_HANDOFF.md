@@ -10,10 +10,8 @@ Use a fresh shell in this repository, with local MySQL running and the approved 
 source .venv/bin/activate
 python -m scripts.migrate
 python -m scripts.setup_government_demo
-set -a
-source .env.phase3-demo
-set +a
-python -m uvicorn backend.main:app --no-proxy-headers --host 127.0.0.1 --port 8019
+python -m scripts.import_us_geography --demo
+python -m scripts.serve_local demo
 ```
 
 Open [Government](http://127.0.0.1:8019/government) and [Citizen](http://127.0.0.1:8019/citizen) at the same origin. Demo credentials are in the ignored mode-0600 file. The operational instance at [port 8018](http://127.0.0.1:8018/) starts with writes disabled and works without writer credentials. Migration 007 is additive and preserves legacy audit references.

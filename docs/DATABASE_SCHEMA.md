@@ -4,6 +4,9 @@ MySQL 8.4 exclusively stores runtime data. Local Compose exposes `127.0.0.1:3330
 
 ```mermaid
 erDiagram
+    CITIZEN_GEOGRAPHY_STATES ||--o{ CITIZEN_GEOGRAPHIES : contains
+    CITIZEN_GEOGRAPHIES ||--o{ CITIZEN_GEOGRAPHY_LINKS : cited_by
+    CITIES ||--o| CITIZEN_GEOGRAPHY_LINKS : reconciled_through
     STATES ||--o{ CITIES : contains
     STATES ||--o{ ACCIDENTS : scopes
     CITIES o|--o{ ACCIDENTS : scopes
@@ -27,6 +30,8 @@ erDiagram
 | Table | Key and purpose |
 | --- | --- |
 | `states`, `cities` | Postal state code and exact source city spelling. Cities are unique within a state. |
+| `citizen_geography_states`, `citizen_geographies` | Independent 50-state and DC navigation catalogue with namespaced source identifiers, coordinates and provenance. |
+| `citizen_geography_links` | At most one source-backed place for an original historical city ID. Composite foreign keys enforce the same state in both tables. Operational and demo readers have SELECT access. [Source inventory](CITIZEN_NATIONWIDE_COVERAGE.md) |
 | `accidents` | Source namespace and source ID make repeat imports identifiable. The composite city and state FK blocks mismatches. Records support nullable city, original severity, range-checked start and end coordinates, event dates and source timezone, description, roads and weather, provenance JSON, update version and soft deletion. The raw CSV payload preserves all 46 input columns. |
 | `severity_categories` | S1 Low, S2 Moderate, S3 High and Unknown. Raw values 2, 3 and 4 map to S1, S2 and S3. |
 | `locations` | Named active location with immutable source ID, city, coordinates and optional matching road node and snap distance. |

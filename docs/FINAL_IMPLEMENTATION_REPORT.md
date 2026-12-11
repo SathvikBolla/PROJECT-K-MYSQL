@@ -4,7 +4,7 @@ Project K provides two login-free portals, protected Government management, OSRM
 
 ## System delivered
 
-- **Citizen.** OSRM returns genuine routes beyond the three offline pilots. Separate MySQL evidence independently matches active historical observations within 50 metres. Leaflet displays detailed background tiles, and route geometry drives navigation, advisories and severity charts.
+- **Citizen.** The Citizen catalogue includes 183,321 source-backed localities across all 50 states and DC, alongside preserved legacy names. Search and map picks support independent online routing, and OSRM returns genuine routes beyond the three offline pilots. Separate MySQL evidence independently matches active historical observations within 50 metres. Leaflet displays detailed background tiles, and route geometry drives navigation, advisories and severity charts.
 - **Government.** Spatial Dashboard, Severity Analysis and Dataset Management cover the complete historical inventory. Independently projected Canvas heatmaps overlay Leaflet street tiles or the Natural Earth fallback. The five excluded modules remain absent.
 - **Dataset updates.** Version-checked writes and soft deletion commit with the dataset revision and append-only audit. Revision checks and browser notices expire stale evidence and refresh both portals.
 - **Inference.** The fitted Random Forest and K-Means provide optional suggestions in the existing form. Active data and the frozen fitted-history lookup have separate permissions and lifecycles. Predicted severity remains separate from manually recorded severity.
@@ -20,7 +20,7 @@ All 127 model payload hashes and 699,918 fitted-history rows per provisioned mod
 
 ## Visual comparison
 
-The restoration brings back detailed V12-style OpenStreetMap tiles while retaining the current login-free navigation, current route controls and Canvas data overlays. Government places its chart beside the map on desktop and stacks the two on mobile. [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md)
+The current local launchers use detailed USGS tiles below the route and Government data overlays. OpenStreetMap Standard remains a configurable background. Government places its chart beside the map on desktop and stacks the two on mobile. [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md)
 
 The page shell, chart and map control treatment and heatmap style remain distinct from V12. OpenStreetMap details depend on the installed tile provider and available connection. [Reference audit](REFERENCE_AUDIT.md) · [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md)
 
@@ -30,11 +30,11 @@ The complete supplied master file was available in Downloads during this review.
 
 - **Closed verification gaps.** All eight Citizen and model success responses use strict nested Pydantic models and publish their schemas in OpenAPI. Government accident and location CRUD passed actual Swagger Try it out with MySQL audit and revision reconciliation. The read-only profile rejected all seven writes. Independent navigation assertions cover interpolation, arrival, stale evidence and the inclusive 180 m lookahead. [API contracts](API_CONTRACTS.md) · [Targeted verification](TARGETED_CORRECTION_VERIFICATION.md)
 - **Visual fidelity and audio.** V12 visual fidelity remains partial. Chromium verified how the application calls and cancels speech, together with disabled and unsupported fallbacks. Audible playback requires a manual check. [Visual comparison](#visual-comparison) · [Manual audio procedure](TARGETED_CORRECTION_VERIFICATION.md#manual-audio-verification)
-- **Hosting and geography.** Previous local Docker installation, HTTPS, MySQL TLS and restart checks remain recorded. Independent hosting and actual production private ingress are still unverified. The local catalogue includes 9,265 named cities and ten have recent individual live routing verification. The three native pilot coverage boundaries remain. [Deployment guide](DEPLOYMENT_GUIDE.md) · [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md)
+- **Hosting and geography.** Previous local Docker installation, HTTPS, MySQL TLS and restart checks remain recorded. Independent hosting and actual production private ingress are still unverified. Catalogue-wide eligibility and five individually tested live paths are recorded separately. The offline fallback retains the existing three native envelopes. [Deployment guide](DEPLOYMENT_GUIDE.md) · [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md)
 - **Original prediction archive.** The exact reference NPZ remains unavailable. The approved independent replay satisfied the numerical parity gate for the frozen release. [Model parity report](ML_PARITY_REPORT.md)
 
 ## Measured verification
 
-The updated suite, live routing evidence, map screenshots, integrity checks and new 30,000-case parity run are recorded in the restoration report. The earlier Phase 5 deployment test remains the evidence for fresh Docker, local certificate verification and restart testing. [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md) · [Original Phase 5 verification](PHASE_5_VERIFICATION.json)
+The nationwide report records the updated suite, live routes, screenshots and MySQL integrity checks. It separates catalogue-wide eligibility from roads checked in Chromium. The earlier Phase 5 deployment test remains the evidence for fresh Docker, local certificate verification and restart testing. [Nationwide report](CITIZEN_NATIONWIDE_COVERAGE.md) · [Original Phase 5 verification](PHASE_5_VERIFICATION.json)
 
 In the original Phase 5 mixed loopback runs, the median route response was 452 ms and the median prediction response was 270 ms. Single warm prediction requests had a 53 ms median. MySQL plans used the geographic and city-scope accident indexes and the primary fitted-history index. The measured Mac app RSS was 507 MiB after the combined workload. A separate Linux container experiment reached 528 MiB process RSS and 468 MiB reported container memory after exercising the model and all three pilots. Those workload samples do not imply three graphs were simultaneously cached. The in-process routing cache holds at most two graph entries per worker. [Phase 5 verification](PHASE_5_VERIFICATION.json) · [Graph cache](../backend/routing/store.py)

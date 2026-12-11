@@ -1,15 +1,22 @@
 # Citizen Portal
 
-Open `/citizen` directly or from the landing page. MySQL supplies the complete historical catalogue of 49 state/DC codes and 9,265 named cities. The location and routing provider decide whether a journey can be routed. City selection alone does not verify provider coverage.
+Open [Citizen Portal](http://127.0.0.1:8018/citizen) from the landing page or directly. Choose a state, choose a city, set the pickup and destination, and select **Find Routes**. The same workflow runs in the [protected local demo](http://127.0.0.1:8019/citizen).
 
-## Plan a journey
+## Choose a city and two locations
 
-Choose the state and city. Select stored places where present, or enter the name of a street, station, university or landmark and explicitly select **Search places online** when configured. Confirm the returned name, address, coordinate and provenance, then assign a pickup or destination. The map centers on the assigned geography. Search results are temporary and are never published to the Government catalogue.
+The MySQL catalogue includes all 50 states and Washington, DC. The city filter finds names and recorded aliases. Where a name is shared within a state, the choice includes distinguishing locality or jurisdiction information. **Find city by name** can check an exact name with the configured geocoder if the downloaded catalogue omits it.
 
-**Find routes** uses OSRM first when configured. Set **Offline pilot routing** to use the preserved native graph and local departure rules in the three supported pilot areas. Online routing uses its configured road profile without live traffic or departure timing. A provider outage, an unavailable place and a returned no-route result have distinct messages. Exact endpoint eligibility and configuration govern automatic fallback. [Routing engine](ROUTING_ENGINE.md)
+Each location field accepts:
 
-## Compare and simulate
+- Active saved places from the selected city's linked historical identity, where available.
+- A deliberate search for a named place, street or address. Review the returned address and choose the match. Search results are temporary.
+- A point chosen directly on the map. Select **Choose pickup on map** or **Choose destination on map**, then click or tap a location. With a keyboard, pan and zoom the focused map, then use **Use map center**. The city map opens at a representative center and leaves both fields empty.
+- Optional **Historical reference points** under **More location options**. These are distinct coordinates from source accident observations, presented as evaluation points. Use a search result or a map pin for a specific address.
 
-Leaflet provides the detailed background where an approved tile provider is enabled. A geographically aligned Canvas overlay preserves alternative lines, map/card selection, pickup and destination, historical observation markers, accessible popups and simulation. Map failure keeps those overlays and any available local context visible.
+## Find, compare and simulate routes
 
-Each route has its own MySQL-backed severity distribution and paginated observations within 50 metres. Zero is a historical match count. Partial evidence is labelled. Navigation uses the full line and normalized instructions, interpolates time and distance, and displays eligible advisories at the 180 m along-route boundary. Stale evidence stops and refreshes playback. [Historical proximity](HISTORICAL_PROXIMITY.md) · [Restoration evidence](ROUTING_MAPPING_RESTORATION_REPORT.md)
+The configured OSRM service checks road connectivity and endpoint access for any eligible selection. An independent configured OSRM endpoint can take over if the primary fails. The retained native service can take over for a pair of eligible saved locations in one of its three existing road graphs. The portal selects the provider automatically. When a request fails, the form distinguishes an unavailable service, a missing driving-road snap and a provider response with no route. [Routing engine](ROUTING_ENGINE.md)
+
+Leaflet draws the map below the route overlay. Use the route cards to switch between genuine alternatives when available. Each route has an independent MySQL severity distribution and its own observations within 50 metres. A zero match count and unavailable evidence have separate states. Driving estimates use the provider's profile and speeds. Navigation simulation follows the full route and plays eligible historical advisories within its 180-metre lookahead. [Historical proximity](HISTORICAL_PROXIMITY.md)
+
+The local launcher sets routing, search and map defaults for both ports. Public service availability, road connectivity, map coverage, and source completeness vary. [Nationwide verification](CITIZEN_NATIONWIDE_COVERAGE.md)
