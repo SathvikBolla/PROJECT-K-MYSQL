@@ -80,7 +80,7 @@ docker exec project-k-protected python -c \
   'from urllib.request import urlopen; print(urlopen("http://127.0.0.1:8000/api/v1/ml/model").status)'
 ```
 
-For model status use `/api/v1/ml/model`. Keep one model worker per instance. With the model and all three pilot graph caches loaded, the Mac demo reached a sampled 507 MiB RSS and the Linux ARM64 protected worker reached 528 MiB RSS. Docker reported 468 MiB of container memory for that Linux sample. Start resource planning with at least 1 GiB for a single protected app worker and additional headroom for concurrent traffic. Size MySQL separately for the imported data and its buffer pool. Validate the chosen provider with the combined workload before accepting a plan. [Measured workload](PHASE_5_VERIFICATION.json)
+For model status use `/api/v1/ml/model`. Keep one model worker per instance. After exercising the model and all three pilot graphs, the Mac demo reached a sampled 507 MiB RSS and the Linux ARM64 protected worker reached 528 MiB RSS. Docker reported 468 MiB of container memory for that Linux sample. Start resource planning with at least 1 GiB for a single protected app worker and additional headroom for concurrent traffic. Size MySQL separately for the imported data and its buffer pool. Validate the chosen provider with the combined workload before accepting a plan. [Measured workload](PHASE_5_VERIFICATION.json)
 
 ## Reproduce the isolated deployment acceptance
 
@@ -95,3 +95,19 @@ python -m scripts.verify_deployment \
 ```
 
 The local test uses certificate-verified HTTPS and MySQL TLS. Hosted deployment requires separate authorized infrastructure, resources and a testable network boundary. [Acceptance status](FINAL_ACCEPTANCE_MATRIX.md)
+
+## Online provider configuration
+
+For this opt-in, low-volume local demonstration, review the provider policies and export the configured endpoints before starting either listener. Replace them with your approved services for sustained usage. Use Python 3.12+ for either portal and Python 3.13 for the frozen model. Use the existing environment with its pinned runtime dependencies.
+
+```sh
+export PK_OSRM_URL=https://routing.openstreetmap.de/routed-car
+export PK_OSRM_PROFILE=driving
+export PK_PLACE_SEARCH_URL=https://nominatim.openstreetmap.org
+export PK_TILE_URL='https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+```
+
+- FOSSGIS allows up to one request per second and prohibits heavy use. Public Nominatim is for deliberate low-volume place searches with an identifying application and cached results. There is no autocomplete or catalogue-wide geocoding. The browser requests only standard tiles in view and sends its Origin referrer. [FOSSGIS](https://routing.openstreetmap.de/about.html) · [Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/) · [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/)
+- The two local listeners share the local public-service budget. Separate hosts or Docker containers require an approved shared upstream gateway that can enforce their combined provider allowance. Public services provide best-effort availability. Defaults leave all three URLs empty for offline or deterministic regression.
+- Configure timeouts with `PK_PROVIDER_CONNECT_TIMEOUT` and `PK_PROVIDER_READ_TIMEOUT`, pacing and capacity with `PK_PROVIDER_PACE` and `PK_PROVIDER_CONCURRENCY`, and route cache size with `PK_PROVIDER_CACHE_ENTRIES`. `PK_OFFLINE_FALLBACK=0` disables automatic pilot fallback. `PK_TILE_CREDIT` and `PK_TILE_CREDIT_URL` identify a replacement tile provider. Use an auditable application identification string in `PK_PROVIDER_USER_AGENT`.
+- Outbound requests send two endpoints or the explicit search text with city and state. Tile requests expose the viewed tile area to that provider. Provider URLs are operator configuration, redirects are disabled, and app data and secrets stay outside provider requests.

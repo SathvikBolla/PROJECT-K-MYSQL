@@ -1,0 +1,24 @@
+{
+  "8018": {
+    "write_environment": {
+      "enabled": false,
+      "mode": "disabled"
+    },
+    "prediction_ready": false,
+    "states": 49,
+    "cities": 9265,
+    "routing": "OSRM \u00b7 FOSSGIS",
+    "sampled_rss_mib": 71.9
+  },
+  "8019": {
+    "write_environment": {
+      "enabled": true,
+      "mode": "local-demo"
+    },
+    "prediction_ready": true,
+    "states": 49,
+    "cities": 9265,
+    "routing": "OSRM \u00b7 FOSSGIS",
+    "sampled_rss_mib": 426.1
+  }
+}

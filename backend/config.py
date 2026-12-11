@@ -4,6 +4,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from backend.routing.provider_config import ProviderConfig
 from backend.security.write_policy import WritePolicy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +25,7 @@ class Settings:
     writer_password: str = field(default="", repr=False)
     ml_enabled: bool = False
     ml_artifacts: str = ""
+    providers: ProviderConfig = field(default_factory=ProviderConfig)
 
     @classmethod
     def from_env(cls):
@@ -53,4 +55,5 @@ class Settings:
             os.getenv("PK_WRITER_PASSWORD", ""),
             os.getenv("PK_ML_ENABLED", "0") == "1",
             os.getenv("PK_ML_ARTIFACTS", ""),
+            ProviderConfig.from_env(),
         )

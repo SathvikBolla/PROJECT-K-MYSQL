@@ -22,9 +22,9 @@ flowchart LR
 
 ## Citizen data flow
 
-The browser selects an active location with a verified road snap and directed reachability. Python loads a bounded graph from the pinned PBF import in MySQL. Route search applies direction, access, barriers, turn restrictions and the departure time, then returns genuinely distinct alternatives when present. The browser uses each route's geometry, distance, elapsed time and maneuvers for interactive playback. [Routing engine](ROUTING_ENGINE.md)
+The browser selects two approved catalogue locations or places returned by deliberate city-scoped search. With online routing enabled, FastAPI resolves those identifiers and sends their coordinates to the configured OSRM service. The provider adapter validates full geometry, snaps and maneuvers before passing the route to the independent MySQL evidence service. The native Python fallback applies the pilot-specific departure time and routing restrictions using the existing PBF graphs. [Routing engine](ROUTING_ENGINE.md)
 
-Candidate historical observations come from indexed coordinate bounds. A geometric projection then matches each observation within 50 metres of a route independently. The same record may legitimately match alternatives. Each route carries its own ID, severity summary, evidence pages and revision. The app identifies empty, unavailable and unsupported states. [Historical proximity](HISTORICAL_PROXIMITY.md)
+Candidate historical observations come from bounded, indexed coordinate windows along the unsimplified route geometry. A geometric projection then matches each observation within 50 metres of a route independently. The same record may legitimately match alternatives. Each route carries its own ID, severity summary, evidence pages and revision. The app identifies empty, unavailable and unsupported states. [Historical proximity](HISTORICAL_PROXIMITY.md)
 
 ## Government data flow
 
@@ -37,3 +37,7 @@ A protected accident or location change commits validation, versioning, record c
 The optional prediction lane loads the verified original Random Forest + K-Means once in the protected worker. Its fitted-history reads use a separate immutable MySQL table and check strict microsecond eligibility. Predictions remain separate from recorded severity and dataset revisions. Public deployments start in read-only mode with the model disabled. [ML integration](ML_INTEGRATION.md) · [Deployment guide](DEPLOYMENT_GUIDE.md)
 
 FastAPI exposes liveness, database readiness and versioned OpenAPI. The security boundary checks the direct TCP peer and exact Origin using proxy-free Uvicorn. Requests have bounded bodies, query windows, release caches and concurrency. The public account has table-scoped SELECT grants. The protected writer can append audit events and modify permitted columns. [Database ER and constraints](DATABASE_SCHEMA.md) · [API contracts](API_CONTRACTS.md)
+
+## Map rendering
+
+Citizen and Government use pinned Leaflet 1.9.4 for the configured raster layer. The interactive Canvas overlays share Leaflet's Web Mercator camera and continue to render routes, markers and heatmaps when tiles are offline. Government data and map modes use MySQL spatial cells independently of the routing service. Native OSM roads and the existing Natural Earth asset provide local context for the offline profiles. [Heatmap engine](HEATMAP_ENGINE.md)

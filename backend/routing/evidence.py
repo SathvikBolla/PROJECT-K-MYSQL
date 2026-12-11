@@ -1,6 +1,7 @@
 """Revision-scoped 50 metre matching with indexed SQL and local segment bins."""
 from collections import defaultdict
 from math import floor
+from time import monotonic
 
 from backend.database.connection import read_snapshot, transaction
 from backend.routing.geo import bounds, distance, project
@@ -39,34 +40,67 @@ def current_revision(db):
     return db.fetchone()["revision"]
 
 
+CANDIDATE_SQL = """SELECT /*+ MAX_EXECUTION_TIME(2500) */ a.id, a.latitude, a.longitude,
+                          a.severity_code AS severity, a.original_severity, a.occurred_at,
+                          a.source_timezone, LEFT(a.description, 500) AS description, a.street,
+                          a.state_code AS state, c.name AS city, a.source_name, a.origin
+                   FROM accidents a FORCE INDEX (ix_accidents_geo)
+                   LEFT JOIN cities c ON c.id=a.city_id
+                   WHERE a.deleted_at IS NULL
+                     AND a.latitude BETWEEN %s AND %s AND a.longitude BETWEEN %s AND %s
+                   LIMIT %s"""
+MAX_ANALYSIS_POINTS = 20_000
+MAX_WINDOWS = 320
+WINDOW_DEGREES = .08
+
+
+def analysis_windows(points):
+    """Group consecutive segments. The next window starts at the previous endpoint."""
+    if len(points) > MAX_ANALYSIS_POINTS:
+        return
+    start, end = 0, len(points) - 1
+    while start < end:
+        stop = min(start + 128, end)
+        while True:
+            box = bounds(points[start:stop + 1], CORRIDOR + .1)
+            south, west, north, east = box
+            if north - south <= WINDOW_DEGREES and east - west <= WINDOW_DEGREES:
+                break
+            if stop == start + 1:
+                return
+            stop = start + (stop - start) // 2
+        yield box, stop == end
+        start = stop
+
+
+def route_evidence(db, points):
+    candidates = {}
+    expires = monotonic() + 5
+    for index, (box, complete) in enumerate(analysis_windows(points)):
+        if index >= MAX_WINDOWS or monotonic() >= expires:
+            break
+        south, west, north, east = box
+        db.execute(CANDIDATE_SQL, (south, north, west, east, MAX_CANDIDATES + 1))
+        rows = db.fetchall()
+        candidates.update((row["id"], row) for row in rows)
+        if len(rows) > MAX_CANDIDATES or len(candidates) > MAX_CANDIDATES:
+            break
+        if complete:
+            matched = match(points, candidates.values())
+            for item in matched:
+                if item["occurred_at"]:
+                    item["occurred_at"] = item["occurred_at"].isoformat()
+            return "matched" if matched else "zero", matched
+    return "partial", []
+
+
 def evaluate(settings, routes):
     with transaction(settings) as db:
         read_snapshot(db)
         revision = current_revision(db)
         if revision is None:
             return revision, [("unavailable", []) for _ in routes]
-        result = []
-        for points in routes:
-            south, west, north, east = bounds(points, CORRIDOR + .1)
-            db.execute("""SELECT /*+ MAX_EXECUTION_TIME(2500) */ a.id, a.latitude, a.longitude,
-                                 a.severity_code AS severity, a.original_severity, a.occurred_at,
-                                 a.source_timezone, LEFT(a.description, 500) AS description, a.street,
-                                 a.state_code AS state, c.name AS city, a.source_name, a.origin
-                          FROM accidents a FORCE INDEX (ix_accidents_geo)
-                          LEFT JOIN cities c ON c.id=a.city_id
-                          WHERE a.deleted_at IS NULL
-                            AND a.latitude BETWEEN %s AND %s AND a.longitude BETWEEN %s AND %s
-                          LIMIT %s""", (south, north, west, east, MAX_CANDIDATES + 1))
-            rows = db.fetchall()
-            if len(rows) > MAX_CANDIDATES:
-                result.append(("partial", []))
-            else:
-                matched = match(points, rows)
-                for item in matched:
-                    if item["occurred_at"]:
-                        item["occurred_at"] = item["occurred_at"].isoformat()
-                result.append(("matched" if matched else "zero", matched))
-        return revision, result
+        return revision, [route_evidence(db, points) for points in routes]
 
 
 def summary(status, items, metres):

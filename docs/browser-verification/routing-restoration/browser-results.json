@@ -1,0 +1,86 @@
+{
+  "cities": {
+    "San Francisco": {
+      "cached_live_geometry": true,
+      "controlled_tiles": true,
+      "route_to_cards_ms": 202.2,
+      "live_tiles": true
+    },
+    "Houston": {
+      "cached_live_geometry": true,
+      "controlled_tiles": true,
+      "route_to_cards_ms": 150.3
+    },
+    "New York": {
+      "cached_live_geometry": true,
+      "controlled_tiles": true,
+      "route_to_cards_ms": 151.7
+    },
+    "Phoenix": {
+      "cached_live_geometry": true,
+      "controlled_tiles": true,
+      "route_to_cards_ms": 76.5
+    },
+    "Boston": {
+      "cached_live_geometry": true,
+      "controlled_tiles": true,
+      "route_to_cards_ms": 153.7
+    },
+    "Seattle": {
+      "cached_live_geometry": true,
+      "controlled_tiles": true,
+      "route_to_cards_ms": 219.4
+    },
+    "Los Angeles": {
+      "cached_live_geometry": true,
+      "controlled_tiles": true,
+      "route_to_cards_ms": 141.1
+    },
+    "Chicago": {
+      "cached_live_geometry": true,
+      "controlled_tiles": true,
+      "route_to_cards_ms": 141.1,
+      "live_tiles": true
+    },
+    "Fort Collins": {
+      "cached_live_geometry": true,
+      "controlled_tiles": true,
+      "route_to_cards_ms": 106.0
+    },
+    "Miami": {
+      "cached_live_geometry": true,
+      "controlled_tiles": true,
+      "route_to_cards_ms": 74.1
+    }
+  },
+  "viewport_captures": [
+    {
+      "width": 1440,
+      "height": 900,
+      "live_citizen_tiles": true,
+      "live_government_tiles": true,
+      "route_to_cards_ms": 119.6,
+      "government_navigation_to_combined_ms": 1083.4,
+      "remaining_tile_load_ms": 859.4
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "live_citizen_tiles": true,
+      "live_government_tiles": true,
+      "route_to_cards_ms": 110.7,
+      "government_navigation_to_combined_ms": 587.0,
+      "remaining_tile_load_ms": 6.2
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "live_citizen_tiles": true,
+      "live_government_tiles": true,
+      "route_to_cards_ms": 116.2,
+      "government_navigation_to_combined_ms": 601.5,
+      "remaining_tile_load_ms": 12.0
+    }
+  ],
+  "tile_errors": []
+}

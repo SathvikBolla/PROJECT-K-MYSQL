@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Citizen Portal | Project K</title>
+  <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css">
   <link rel="stylesheet" href="/css/site.css">
+  <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
   <link rel="stylesheet" href="/css/citizen.css">
   <script type="module" src="/js/citizen.js"></script>
 </head>
@@ -33,13 +35,28 @@
         <p class="coverage" id="coverage" aria-live="polite">Choose a state to see historical coverage and native routing availability.</p>
         <label for="place-search">Search places</label>
         <input id="place-search" type="search" disabled>
+        <fieldset class="online-places" id="online-places" hidden>
+          <legend>Find an online place</legend>
+          <label for="online-place-query">Street, station, university or landmark</label>
+          <input id="online-place-query" type="search" maxlength="100">
+          <button type="button" id="search-online" class="action secondary">Search places online</button>
+          <p class="quiet">Search sends the place and city to an external provider. Route requests send pickup and destination coordinates. Use public places and streets.</p>
+          <p id="online-place-status" role="status"></p>
+          <ul id="online-place-results"></ul>
+        </fieldset>
+        <div id="routing-mode-field" hidden>
+          <label for="routing-mode">Routing mode</label>
+          <select id="routing-mode"><option value="online">Online first</option><option value="offline">Offline pilot routing</option></select>
+        </div>
         <label for="pickup">Pickup</label>
         <select id="pickup" required disabled><option value="">Choose a pickup</option></select>
         <label for="destination">Destination</label>
         <select id="destination" required disabled><option value="">Choose a destination</option></select>
-        <label for="departure">Departure in local time</label>
-        <input id="departure" type="datetime-local" required disabled>
-        <p id="timezone" class="quiet"></p>
+        <div id="departure-field">
+          <label for="departure">Departure in local time</label>
+          <input id="departure" type="datetime-local" required disabled>
+          <p id="timezone" class="quiet"></p>
+        </div>
         <button id="find" class="action primary" type="submit" disabled>Find routes</button>
         <p id="request-status" class="quiet" role="status"></p>
         <p id="dataset-notice" class="quiet" role="status"></p>
@@ -50,6 +67,7 @@
           <span id="map-status" class="quiet" role="status">Choose a pilot city.</span>
         </div>
         <div class="map-shell" id="map-shell">
+          <div id="tile-basemap" class="tile-basemap" aria-hidden="true"></div>
           <canvas id="basemap" aria-hidden="true"></canvas>
           <canvas id="map" tabindex="0" aria-label="Journey map. Arrow keys pan, plus and minus zoom."></canvas>
           <div class="map-controls" aria-label="Map controls">
@@ -72,6 +90,9 @@
     <section id="results" hidden>
       <div class="section-heading results-heading"><h2>Route comparison</h2><span id="dataset-revision" class="quiet"></span></div>
       <p class="quiet" id="route-note"></p>
+      <p class="quiet" id="route-attribution" hidden>Routing by <a href="https://routing.openstreetmap.de/about.html">FOSSGIS OSRM</a>
+        · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        · <a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a></p>
       <div class="route-cards" id="route-cards"></div>
       <div class="analysis-grid">
         <section class="panel" aria-labelledby="evidence-title">

@@ -60,3 +60,13 @@ Invalid versions, stale revisions and reuse of a create UUID with different data
 Prediction is limited to one active request per worker, 32 requests per ten seconds per enabled worker, and 8 KiB per body. HTTP 403 indicates the network or exact Origin boundary denied access, 422 indicates invalid or insufficient inputs, 429 indicates an active prediction, and 503 indicates unverified or unavailable model resources. Responses use `no-store`. Model status may initialize the optional resource on an eligible request. Prediction does not mutate the dataset, audit records or revision. [Input schema](ML_INPUT_SCHEMA.md)
 
 See [targeted verification](TARGETED_CORRECTION_VERIFICATION.md) for the generated-schema checks, deliberate malformed-response tests and protected Swagger evidence.
+
+## Online Citizen routing and map configuration
+
+| Method and path | Request | Result |
+| --- | --- | --- |
+| GET `/routing/config` | None | Available online/search configuration, offline fallback indication and public tile template and attribution. Server-side route/search URLs and credentials are excluded. |
+| GET `/routing/places` | `city_id` and an explicit `q` of 2–100 characters | City/state-matched provider places with name, coordinates, address label, provenance and a transient ID. Returns `location_unavailable` if there is no valid result. |
+| POST `/routing/compare` | `city_id`, `origin_id` and `destination_id`. Optional local `departure` is for native fallback. | Same route geometry, timing, maneuvers and evidence shape as native comparisons, with provider, cache status, snap, source and departure capability. |
+
+Native compare and road-display endpoints remain available. Online IDs are validated within the selected city. The API accepts active proven MySQL IDs or previously returned transient search IDs. Online `no_route` has an empty route list. HTTP 429 covers pacing, capacity and upstream rate limiting, 502 covers invalid provider data, 503 covers outage or disabled configuration, and 504 covers timeout. The existing JSON error envelope and revision-scoped observation endpoint are shared. [Routing engine](ROUTING_ENGINE.md)

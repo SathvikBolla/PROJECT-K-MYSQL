@@ -1,4 +1,14 @@
-# Native Citizen routing
+# Citizen routing
+
+## Online routing
+
+When configured, OSRM is the default provider. Its car profile computes directions and enforces the road network it serves. Project K requests two alternatives, full GeoJSON, genuine steps and two snapped waypoints with a 200 m snap limit. The validated response may contain one, two or three distinct geometries. An absent route is reported distinctly from an unavailable or paced provider. OSRM uses its own estimated speeds. Departure time and live traffic do not affect the configured service.
+
+Route IDs bind the provider endpoint and profile, input coordinates and complete road geometry. A separate bounded route cache holds unchanged geometry for 30 minutes so a dataset revision can refresh evidence without repeating the provider call while that entry remains cached. Route validation bounds response bytes, coordinates, metrics, instructions and snaps. The evidence service checks full geometry in overlapping indexed windows in a MySQL read snapshot. It matches 50 m corridors and keeps stable observation IDs and cumulative distances across windows. If the evidence work limit is reached the route remains usable and its evidence is partial.
+
+An outage may fall back to native routing when configured, with two still-active native catalogue IDs and a valid pilot departure. The API and route notes identify the actual provider. Pilot routing can also be chosen explicitly. Outside eligible pilots the app reports the provider failure. [Provider settings](DEPLOYMENT_GUIDE.md#online-provider-configuration) · [Restoration report](ROUTING_MAPPING_RESTORATION_REPORT.md)
+
+## Native pilot routing
 
 ## Coverage and stored data
 

@@ -1,0 +1,784 @@
+[
+  {
+    "state": "CA",
+    "city": "San Francisco",
+    "city_id": 989,
+    "status": 200,
+    "endpoints": [
+      {
+        "id": "211060d93188fb406ca4063dfc371ace",
+        "name": "Ferry Building",
+        "label": "Ferry Building, Harry Bridges Plaza, Financial District, San Francisco, California, 94111, United States",
+        "longitude": -122.394276,
+        "latitude": 37.7954898,
+        "city": "San Francisco",
+        "state": "CA",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "node/1083359950",
+        "search_ms": 1107.2
+      },
+      {
+        "id": "5571bddeec7404e0da2b4eae690feb3c",
+        "name": "San Francisco City Hall",
+        "label": "San Francisco City Hall, 1, Dr. Carlton B. Goodlett Place, Civic Center, San Francisco, California, 94102, United States",
+        "longitude": -122.4192601,
+        "latitude": 37.7792929,
+        "city": "San Francisco",
+        "state": "CA",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "relation/7261820",
+        "search_ms": 1302.0
+      }
+    ],
+    "total_ms": 2197.1,
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "provider_ms": 2145.0,
+    "evidence_ms": 30.6,
+    "route_status": "available",
+    "routes": [
+      {
+        "id": "51c77314f2d90ab6fc044cf6f8f4999c",
+        "distance_m": 4254.8,
+        "duration_s": 543.3,
+        "historical": {
+          "status": "matched",
+          "total": 1,
+          "counts": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 1,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 0.0,
+            "S2": 0.0,
+            "S3": 100.0,
+            "Unknown": 0.0
+          },
+          "per_km": 0.24
+        }
+      },
+      {
+        "id": "8f782716f7223bd122fa71338c762cc1",
+        "distance_m": 4392.1,
+        "duration_s": 575.3,
+        "historical": {
+          "status": "matched",
+          "total": 2,
+          "counts": {
+            "S1": 2,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 100.0,
+            "S2": 0.0,
+            "S3": 0.0,
+            "Unknown": 0.0
+          },
+          "per_km": 0.46
+        }
+      }
+    ],
+    "snaps": [
+      10.36,
+      65.86
+    ]
+  },
+  {
+    "state": "TX",
+    "city": "Houston",
+    "city_id": 7878,
+    "status": 200,
+    "endpoints": [
+      {
+        "id": "907736aa183da6f9d641c64b52a73ba4",
+        "name": "Houston City Hall",
+        "label": "Houston City Hall, 901, Bagby Street, Downtown, Houston, Harris County, Texas, 77002, United States",
+        "longitude": -95.3693747,
+        "latitude": 29.760179,
+        "city": "Houston",
+        "state": "TX",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "way/54358731",
+        "search_ms": 582.9
+      },
+      {
+        "id": "5a7bb867751c38ca5ead56b8c4e2e82f",
+        "name": "Toyota Center",
+        "label": "Toyota Center, 1510, Polk Street, Downtown, Houston, Harris County, Texas, 77010, United States",
+        "longitude": -95.3622315,
+        "latitude": 29.7507473,
+        "city": "Houston",
+        "state": "TX",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "way/25312761",
+        "search_ms": 1034.1
+      }
+    ],
+    "total_ms": 850.8,
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "provider_ms": 806.7,
+    "evidence_ms": 22.7,
+    "route_status": "available",
+    "routes": [
+      {
+        "id": "4c3e7913681e335c51ae672db340a169",
+        "distance_m": 1970.9,
+        "duration_s": 231.3,
+        "historical": {
+          "status": "zero",
+          "total": 0,
+          "counts": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "per_km": 0.0
+        }
+      },
+      {
+        "id": "81b7d08d8e3e208fe3eb3a065d6b8940",
+        "distance_m": 2068.3,
+        "duration_s": 231.7,
+        "historical": {
+          "status": "zero",
+          "total": 0,
+          "counts": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "per_km": 0.0
+        }
+      }
+    ],
+    "snaps": [
+      48.9,
+      84.83
+    ]
+  },
+  {
+    "state": "NY",
+    "city": "New York",
+    "city_id": 6064,
+    "status": 200,
+    "endpoints": [
+      {
+        "id": "b3ec11053c1c4ee9f4b91eee644ac537",
+        "name": "Grand Central Terminal",
+        "label": "Grand Central Terminal, 89, East 42nd Street, Midtown, Manhattan Community Board 5, Manhattan, New York County, New York, 10168, United States",
+        "longitude": -73.977253,
+        "latitude": 40.7526944,
+        "city": "New York",
+        "state": "NY",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "way/265947358",
+        "search_ms": 579.0
+      },
+      {
+        "id": "9a3b2fdadf5d795767313b966a9b3544",
+        "name": "34th Street\u2013Penn Station",
+        "label": "34th Street\u2013Penn Station, 7th Avenue, Garment District, Manhattan Community Board 5, Manhattan, New York County, New York, 10123, United States",
+        "longitude": -73.9901498,
+        "latitude": 40.7515107,
+        "city": "New York",
+        "state": "NY",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "node/5111472122",
+        "search_ms": 659.4
+      }
+    ],
+    "total_ms": 869.8,
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "provider_ms": 829.2,
+    "evidence_ms": 18.4,
+    "route_status": "available",
+    "routes": [
+      {
+        "id": "bc3ee71f54bb612c952921c7835d40cf",
+        "distance_m": 2319.7,
+        "duration_s": 289.1,
+        "historical": {
+          "status": "zero",
+          "total": 0,
+          "counts": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "per_km": 0.0
+        }
+      },
+      {
+        "id": "5b402dc66c335732e161f305a3a4abd9",
+        "distance_m": 2319.5,
+        "duration_s": 314.4,
+        "historical": {
+          "status": "matched",
+          "total": 1,
+          "counts": {
+            "S1": 1,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 100.0,
+            "S2": 0.0,
+            "S3": 0.0,
+            "Unknown": 0.0
+          },
+          "per_km": 0.43
+        }
+      }
+    ],
+    "snaps": [
+      49.66,
+      6.88
+    ]
+  },
+  {
+    "state": "AZ",
+    "city": "Phoenix",
+    "city_id": 374,
+    "status": 200,
+    "endpoints": [
+      {
+        "id": "b354b93c129fb6bdd637efdffa5c2b17",
+        "name": "Phoenix City Hall",
+        "label": "Phoenix City Hall, 200, West Washington Street, Warehouse District, Downtown, Central City, Phoenix, Maricopa County, Arizona, 85003, United States",
+        "longitude": -112.0771083,
+        "latitude": 33.4487851,
+        "city": "Phoenix",
+        "state": "AZ",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "way/109819775",
+        "search_ms": 1329.1
+      },
+      {
+        "id": "03df25ec28da5c471b564c169c7cc6c6",
+        "name": "Phoenix Convention Center",
+        "label": "Phoenix Convention Center, Downtown, Central City, Phoenix, Maricopa County, Arizona, United States",
+        "longitude": -112.0693831,
+        "latitude": 33.4493358,
+        "city": "Phoenix",
+        "state": "AZ",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "relation/21952324",
+        "search_ms": 690.4
+      }
+    ],
+    "total_ms": 598.5,
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "provider_ms": 557.3,
+    "evidence_ms": 19.8,
+    "route_status": "available",
+    "routes": [
+      {
+        "id": "05137f5d1e88e1920dfe383db83aa0e1",
+        "distance_m": 1083.9,
+        "duration_s": 177.7,
+        "historical": {
+          "status": "matched",
+          "total": 1,
+          "counts": {
+            "S1": 1,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 100.0,
+            "S2": 0.0,
+            "S3": 0.0,
+            "Unknown": 0.0
+          },
+          "per_km": 0.92
+        }
+      }
+    ],
+    "snaps": [
+      48.08,
+      47.61
+    ]
+  },
+  {
+    "state": "MA",
+    "city": "Boston",
+    "city_id": 3347,
+    "status": 200,
+    "endpoints": [
+      {
+        "id": "5af3a621e420f3ab8548d2594de4d9c3",
+        "name": "Boston City Hall",
+        "label": "Boston City Hall, 1, Congress Street, Government Center/Faneuil Hall, Downtown, Boston, Suffolk County, Massachusetts, 02201, United States",
+        "longitude": -71.0579762,
+        "latitude": 42.3603713,
+        "city": "Boston",
+        "state": "MA",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "way/788015166",
+        "search_ms": 529.8
+      },
+      {
+        "id": "483e9d6bc75275f0958596ce5eb949da",
+        "name": "South Station",
+        "label": "South Station, 700, Atlantic Avenue, Church Green, Downtown, Boston, Suffolk County, Massachusetts, 02205, United States",
+        "longitude": -71.0554618,
+        "latitude": 42.3507662,
+        "city": "Boston",
+        "state": "MA",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "way/29742438",
+        "search_ms": 916.2
+      }
+    ],
+    "total_ms": 1060.3,
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "provider_ms": 1011.6,
+    "evidence_ms": 25.2,
+    "route_status": "available",
+    "routes": [
+      {
+        "id": "326e725911e1700de83715209e189893",
+        "distance_m": 2126.7,
+        "duration_s": 329.0,
+        "historical": {
+          "status": "matched",
+          "total": 4,
+          "counts": {
+            "S1": 3,
+            "S2": 0,
+            "S3": 1,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 75.0,
+            "S2": 0.0,
+            "S3": 25.0,
+            "Unknown": 0.0
+          },
+          "per_km": 1.88
+        }
+      },
+      {
+        "id": "0b63610935f5ef0d731e0ad156ee9f49",
+        "distance_m": 2233.3,
+        "duration_s": 338.4,
+        "historical": {
+          "status": "matched",
+          "total": 4,
+          "counts": {
+            "S1": 3,
+            "S2": 0,
+            "S3": 1,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 75.0,
+            "S2": 0.0,
+            "S3": 25.0,
+            "Unknown": 0.0
+          },
+          "per_km": 1.79
+        }
+      }
+    ],
+    "snaps": [
+      51.76,
+      9.49
+    ]
+  },
+  {
+    "state": "WA",
+    "city": "Seattle",
+    "city_id": 8804,
+    "status": 200,
+    "endpoints": [
+      {
+        "id": "ab58aa5667191f29c7d1f838ed01aa13",
+        "name": "Westlake",
+        "label": "Westlake, Pine Street, Central Business District, Belltown, Seattle, King County, Washington, 98101, United States",
+        "longitude": -122.3361935,
+        "latitude": 47.6117729,
+        "city": "Seattle",
+        "state": "WA",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "node/8511481742",
+        "search_ms": 1125.5
+      },
+      {
+        "id": "2a90b13327114de3ba3335f9801babf9",
+        "name": "Seattle City Hall",
+        "label": "Seattle City Hall, 600, 4th Avenue, First Hill, Seattle, King County, Washington, 98104, United States",
+        "longitude": -122.3300986,
+        "latitude": 47.6038904,
+        "city": "Seattle",
+        "state": "WA",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "way/111557287",
+        "search_ms": 620.1
+      }
+    ],
+    "total_ms": 885.0,
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "provider_ms": 797.9,
+    "evidence_ms": 64.0,
+    "route_status": "available",
+    "routes": [
+      {
+        "id": "10ae75f81d4842582413a6a34e5d0b4b",
+        "distance_m": 1302.9,
+        "duration_s": 183.6,
+        "historical": {
+          "status": "matched",
+          "total": 7,
+          "counts": {
+            "S1": 5,
+            "S2": 0,
+            "S3": 2,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 71.43,
+            "S2": 0.0,
+            "S3": 28.57,
+            "Unknown": 0.0
+          },
+          "per_km": 5.37
+        }
+      },
+      {
+        "id": "e3618f107ddcb952bf1aba48eb67ff17",
+        "distance_m": 1516.8,
+        "duration_s": 210.3,
+        "historical": {
+          "status": "matched",
+          "total": 8,
+          "counts": {
+            "S1": 5,
+            "S2": 1,
+            "S3": 2,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 62.5,
+            "S2": 12.5,
+            "S3": 25.0,
+            "Unknown": 0.0
+          },
+          "per_km": 5.27
+        }
+      }
+    ],
+    "snaps": [
+      2.4,
+      37.93
+    ]
+  },
+  {
+    "state": "CA",
+    "city": "Los Angeles",
+    "city_id": 780,
+    "status": 200,
+    "endpoints": [
+      {
+        "id": 80,
+        "name": "Pershing Square",
+        "label": "Pershing Square \u00b7 South Hill Street, 34.04963, -118.25101 \u00b7 #80",
+        "latitude": 34.0496322,
+        "longitude": -118.2510126,
+        "road_latitude": 34.0496501,
+        "road_longitude": -118.2509862,
+        "snap_distance_m": 3.1428553904021865,
+        "source_id": "node/268371846",
+        "source_name": "Verified MySQL catalogue"
+      },
+      {
+        "id": 81,
+        "name": "7th Street/Metro Center",
+        "label": "7th Street/Metro Center \u00b7 South Flower Street, 34.04866, -118.25874 \u00b7 #81",
+        "latitude": 34.0486587,
+        "longitude": -118.258743,
+        "road_latitude": 34.0486826,
+        "road_longitude": -118.2587955,
+        "snap_distance_m": 5.518926860424266,
+        "source_id": "node/268372325",
+        "source_name": "Verified MySQL catalogue"
+      }
+    ],
+    "total_ms": 812.4,
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "provider_ms": 766.2,
+    "evidence_ms": 21.0,
+    "route_status": "available",
+    "routes": [
+      {
+        "id": "7d132271d9378f7af9d29311e2d8bda1",
+        "distance_m": 1022.0,
+        "duration_s": 83.2,
+        "historical": {
+          "status": "zero",
+          "total": 0,
+          "counts": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "per_km": 0.0
+        }
+      },
+      {
+        "id": "c760e0a58d58040c28d3c02374f23d6d",
+        "distance_m": 1038.6,
+        "duration_s": 91.6,
+        "historical": {
+          "status": "matched",
+          "total": 1,
+          "counts": {
+            "S1": 1,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 100.0,
+            "S2": 0.0,
+            "S3": 0.0,
+            "Unknown": 0.0
+          },
+          "per_km": 0.96
+        }
+      }
+    ],
+    "snaps": [
+      0.77,
+      0.78
+    ]
+  },
+  {
+    "state": "IL",
+    "city": "Chicago",
+    "city_id": 2565,
+    "status": 200,
+    "endpoints": [
+      {
+        "id": 62,
+        "name": "North/Clybourn",
+        "label": "North/Clybourn \u00b7 North Clybourn Avenue, 41.91056, -87.64901 \u00b7 #62",
+        "latitude": 41.9105593,
+        "longitude": -87.6490089,
+        "road_latitude": 41.9105638,
+        "road_longitude": -87.6490218,
+        "snap_distance_m": 1.178933168678347,
+        "source_id": "node/7758428036",
+        "source_name": "Verified MySQL catalogue"
+      },
+      {
+        "id": 18,
+        "name": "Quincy",
+        "label": "Quincy \u00b7 South Wells Street, 41.87874, -87.63376 \u00b7 #18",
+        "latitude": 41.8787419,
+        "longitude": -87.6337584,
+        "road_latitude": 41.8787295,
+        "road_longitude": -87.6337643,
+        "snap_distance_m": 1.4627862701595171,
+        "source_id": "node/258940052",
+        "source_name": "Verified MySQL catalogue"
+      }
+    ],
+    "total_ms": 859.7,
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "provider_ms": 786.0,
+    "evidence_ms": 20.0,
+    "route_status": "available",
+    "routes": [
+      {
+        "id": "cb69278d9103defa825bce354f70f2fd",
+        "distance_m": 4542.5,
+        "duration_s": 412.9,
+        "historical": {
+          "status": "matched",
+          "total": 2,
+          "counts": {
+            "S1": 2,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 100.0,
+            "S2": 0.0,
+            "S3": 0.0,
+            "Unknown": 0.0
+          },
+          "per_km": 0.44
+        }
+      }
+    ],
+    "snaps": [
+      0.36,
+      0.46
+    ]
+  },
+  {
+    "state": "CO",
+    "city": "Fort Collins",
+    "city_id": 1239,
+    "status": 200,
+    "endpoints": [
+      {
+        "id": 1,
+        "name": "City Park",
+        "label": "City Park \u00b7 Sheldon Drive, 40.58522, -105.10357 \u00b7 #1",
+        "latitude": 40.5852206,
+        "longitude": -105.103568,
+        "road_latitude": 40.5852263,
+        "road_longitude": -105.1034073,
+        "snap_distance_m": 13.585248202507483,
+        "source_id": "node/3625965799",
+        "source_name": "Verified MySQL catalogue"
+      },
+      {
+        "id": 2,
+        "name": "Mountain & Howes",
+        "label": "Mountain & Howes \u00b7 West Mountain Avenue, 40.58705, -105.08130 \u00b7 #2",
+        "latitude": 40.5870548,
+        "longitude": -105.0813,
+        "road_latitude": 40.5871101,
+        "road_longitude": -105.0813786,
+        "snap_distance_m": 9.04790246930208,
+        "source_id": "node/3625965800",
+        "source_name": "Verified MySQL catalogue"
+      }
+    ],
+    "total_ms": 608.2,
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "provider_ms": 562.9,
+    "evidence_ms": 19.2,
+    "route_status": "available",
+    "routes": [
+      {
+        "id": "ea301131ddbaf3c8ad2eb0275ce2f9ca",
+        "distance_m": 2193.4,
+        "duration_s": 260.5,
+        "historical": {
+          "status": "zero",
+          "total": 0,
+          "counts": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 0,
+            "S2": 0,
+            "S3": 0,
+            "Unknown": 0
+          },
+          "per_km": 0.0
+        }
+      }
+    ],
+    "snaps": [
+      12.67,
+      6.14
+    ]
+  },
+  {
+    "state": "FL",
+    "city": "Miami",
+    "city_id": 1753,
+    "status": 200,
+    "endpoints": [
+      {
+        "id": "6410cb1acadecffd0a05d165449b8724",
+        "name": "Adrienne Arsht Center",
+        "label": "Adrienne Arsht Center, Northeast 15th Street, Miami, Miami-Dade County, Florida, 33132, United States",
+        "longitude": -80.1880115,
+        "latitude": 25.7894688,
+        "city": "Miami",
+        "state": "FL",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "node/463206897",
+        "search_ms": 763.9
+      },
+      {
+        "id": "86d4ddee76af7318d01e9bdda66dee3b",
+        "name": "Bayfront Park",
+        "label": "Bayfront Park, 301, Torch of Friendship, Miami, Miami-Dade County, Florida, 33132, United States",
+        "longitude": -80.1861658,
+        "latitude": 25.7753796,
+        "city": "Miami",
+        "state": "FL",
+        "source_name": "OpenStreetMap \u00b7 Nominatim",
+        "source_id": "relation/17832054",
+        "search_ms": 958.6
+      }
+    ],
+    "total_ms": 1395.0,
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "provider_ms": 1351.4,
+    "evidence_ms": 20.7,
+    "route_status": "available",
+    "routes": [
+      {
+        "id": "9e508c6b50387b9642ce49fdcad9712c",
+        "distance_m": 2249.4,
+        "duration_s": 293.6,
+        "historical": {
+          "status": "matched",
+          "total": 5,
+          "counts": {
+            "S1": 3,
+            "S2": 1,
+            "S3": 1,
+            "Unknown": 0
+          },
+          "percentages": {
+            "S1": 60.0,
+            "S2": 20.0,
+            "S3": 20.0,
+            "Unknown": 0.0
+          },
+          "per_km": 2.22
+        }
+      }
+    ],
+    "snaps": [
+      11.48,
+      92.45
+    ]
+  }
+]

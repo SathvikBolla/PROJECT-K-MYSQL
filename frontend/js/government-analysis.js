@@ -1,4 +1,5 @@
 import {api, catalogue, params} from "./dataset.js";
+import {attachBasemap} from "./leaflet-basemap.js";
 import {GovernmentMap} from "./government-map.js";
 import {CLASSES, donut, html, swatch} from "./severity.js";
 
@@ -12,6 +13,10 @@ let summary, scope, signature, selectedScope, request, mapRequest, timer, extent
 let basemapOnce;
 
 export function setupAnalysis() {
+  attachBasemap(map, $("gov-tile-basemap"), document.querySelector(".gov-attribution"), available => {
+    $("map-source").textContent = available ? "Street tiles · Historical cells use the verified MySQL coordinates" :
+      "Street tiles unavailable · Natural Earth context where loaded";
+  });
   catalogue(state, city, {statePlaceholder: "Choose a state", cityPlaceholder: "All cities and unassigned",
     unassigned: true, onError: error => { $("scope-status").textContent = error.message; }});
   form.addEventListener("submit", event => {
@@ -102,7 +107,9 @@ async function startBasemap() {
     return response.json();
   }).then(data => {
     map.setContext(data);
-    $("map-source").textContent = "Natural Earth context · generalized highways, boundaries and water";
+    if (!$("gov-map").classList.contains("tiles-drawn")) {
+      $("map-source").textContent = "Natural Earth context · generalized highways, boundaries and water";
+    }
   }).catch(() => {
     $("map-source").textContent = "Basemap unavailable. Historical cells remain geographically projected.";
   });

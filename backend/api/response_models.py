@@ -78,7 +78,7 @@ class GeoLineString(ApiResponse):
 
 class Maneuver(ApiResponse):
     at_m: Meters
-    kind: Literal["depart", "arrive", "enter roundabout", "exit roundabout", "U-turn", "right", "left", "continue"]
+    kind: Annotated[str, Field(min_length=1, max_length=50)]
     road: str | None
 
 

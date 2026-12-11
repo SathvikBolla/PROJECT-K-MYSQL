@@ -1,0 +1,115 @@
+{
+  "schema": "project_k_mysql_demo",
+  "new_external_provider_requests": 0,
+  "scenario": [
+    {
+      "stage": "baseline",
+      "revision": 1,
+      "route_id": "cb69278d9103defa825bce354f70f2fd",
+      "total": 2,
+      "counts": {
+        "S1": 2,
+        "S2": 0,
+        "S3": 0,
+        "Unknown": 0
+      },
+      "city_total": 3037,
+      "city_counts": {
+        "S1": 985,
+        "S2": 1760,
+        "S3": 292,
+        "Unknown": 0
+      }
+    },
+    {
+      "stage": "created S3",
+      "revision": 445,
+      "route_id": "cb69278d9103defa825bce354f70f2fd",
+      "total": 3,
+      "counts": {
+        "S1": 2,
+        "S2": 0,
+        "S3": 1,
+        "Unknown": 0
+      },
+      "city_total": 3038,
+      "city_counts": {
+        "S1": 985,
+        "S2": 1760,
+        "S3": 293,
+        "Unknown": 0
+      }
+    },
+    {
+      "stage": "changed to S2",
+      "revision": 446,
+      "route_id": "cb69278d9103defa825bce354f70f2fd",
+      "total": 3,
+      "counts": {
+        "S1": 2,
+        "S2": 1,
+        "S3": 0,
+        "Unknown": 0
+      },
+      "city_total": 3038,
+      "city_counts": {
+        "S1": 985,
+        "S2": 1761,
+        "S3": 292,
+        "Unknown": 0
+      }
+    },
+    {
+      "stage": "moved away from the corridor",
+      "revision": 447,
+      "route_id": "cb69278d9103defa825bce354f70f2fd",
+      "total": 2,
+      "counts": {
+        "S1": 2,
+        "S2": 0,
+        "S3": 0,
+        "Unknown": 0
+      },
+      "city_total": 3038,
+      "city_counts": {
+        "S1": 985,
+        "S2": 1761,
+        "S3": 292,
+        "Unknown": 0
+      }
+    },
+    {
+      "stage": "soft deleted",
+      "revision": 448,
+      "route_id": "cb69278d9103defa825bce354f70f2fd",
+      "total": 2,
+      "counts": {
+        "S1": 2,
+        "S2": 0,
+        "S3": 0,
+        "Unknown": 0
+      },
+      "city_total": 3037,
+      "city_counts": {
+        "S1": 985,
+        "S2": 1760,
+        "S3": 292,
+        "Unknown": 0
+      }
+    }
+  ],
+  "fixture_coordinates": {
+    "matched": [
+      -87.632723,
+      41.893218
+    ],
+    "outside": [
+      -87.613723,
+      41.881218
+    ]
+  },
+  "native_ms": 1490.2,
+  "protected_combined_peak_rss_mib": 525.2,
+  "demo_fitted_history_rows": 699918,
+  "historical_digest": "85be21c200e885791e97158537c1a7bfbcec7121e0afbe612c6024ecd5e25d58"
+}

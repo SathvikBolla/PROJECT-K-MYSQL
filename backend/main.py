@@ -12,6 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from backend.api.citizen import CitizenService, RouteBodyLimit, router as citizen_router
 from backend.api.government import router
 from backend.api.ml import router as ml_router
+from backend.api.online_routing import OnlineRouting, router as online_router
 from backend.config import ROOT, Settings
 from backend.database.connection import transaction
 from backend.government.analytics import SpatialCache
@@ -34,12 +35,15 @@ def create_app(settings=None):
                   redoc_url=None, openapi_url=API + "/openapi.json")
     app.state.settings = settings
     app.state.citizen = CitizenService(settings)
+    app.state.online = OnlineRouting(settings.providers)
     app.state.government = SpatialCache()
     app.state.inference = InferenceService(settings)
     app.add_middleware(RouteBodyLimit)
     app.include_router(router, prefix=API)
     app.include_router(citizen_router, prefix=API)
     app.include_router(ml_router, prefix=API)
+    app.include_router(online_router, prefix=API)
+    app.mount("/vendor", StaticFiles(directory=FRONTEND / "vendor"), name="vendor")
     app.mount("/css", StaticFiles(directory=FRONTEND / "css"), name="styles")
     app.mount("/js", StaticFiles(directory=FRONTEND / "js"), name="scripts")
 
@@ -65,10 +69,12 @@ def create_app(settings=None):
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["X-Frame-Options"] = "DENY"
         if request.url.path != "/docs":
-            response.headers["Content-Security-Policy"] = (
-                "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
-            )
-        if government_api or model_api or request.url.path.startswith((API + "/routes/", API + "/catalog/")):
+            policy = "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+            if settings.providers.tile_url and request.url.path in {"/citizen", "/government"}:
+                policy += f"; img-src 'self' {settings.providers.tile_origin} data:"
+                response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+            response.headers["Content-Security-Policy"] = policy
+        if government_api or model_api or request.url.path.startswith((API + "/routes/", API + "/catalog/", API + "/routing/")):
             response.headers["Cache-Control"] = "no-store"
         if settings.production:
             response.headers["Strict-Transport-Security"] = "max-age=31536000"

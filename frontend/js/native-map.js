@@ -119,6 +119,8 @@ export class NativeMap {
 
   changed() {
     if (!this.width) return;
+    const [longitude, latitude] = geographical(this.center);
+    this.onCamera?.(longitude, latitude, this.scale, this.width, this.height);
     this.drawBase();
     this.draw();
     const [west, north] = this.unproject([0, 0]);

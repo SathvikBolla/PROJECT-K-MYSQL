@@ -44,3 +44,9 @@ h2 { color: var(--ink); font-size: 1.45rem; letter-spacing: -.025em; }
   .cards { grid-template-columns: 1fr; }
   nav { gap: .85rem; }
 }
+
+.tile-basemap { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.map-shell canvas, .gov-map canvas { z-index: 1; }
+.map-shell.tiles-drawn #basemap, .gov-map.tiles-drawn #gov-basemap { visibility: hidden; }
+.map-shell :is(.map-controls, .popup, .attribution),
+.gov-map :is(.gov-map-controls, .cell-popup, .gov-attribution) { z-index: 2; }

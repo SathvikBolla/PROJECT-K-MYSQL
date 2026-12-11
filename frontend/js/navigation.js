@@ -94,8 +94,9 @@ export class Navigation {
       (seconds[index] - seconds[index - 1] || .001)));
     const travelled = distances[index - 1] + (distances[index] - distances[index - 1]) * fraction;
     this.onMove(coordinates[index - 1].map((value, i) => value + (coordinates[index][i] - value) * fraction));
-    byId("progress").value = 100 * travelled / this.route.distance_m;
-    const status = `${labels[this.state]} · ${metres(this.route.distance_m - travelled)} remaining · ${duration(seconds.at(-1) - this.elapsed)} estimated`;
+    const totalMetres = distances.at(-1);
+    byId("progress").value = 100 * travelled / totalMetres;
+    const status = `${labels[this.state]} · ${metres(totalMetres - travelled)} remaining · ${duration(seconds.at(-1) - this.elapsed)} estimated`;
     if (byId("simulation-status").textContent !== status) byId("simulation-status").textContent = status;
     const next = this.route.maneuvers.find(step => step.at_m > travelled + 1) ?? this.route.maneuvers.at(-1);
     byId("instruction").textContent = instructionText(next);

@@ -25,13 +25,14 @@ def test_public_route_contract_and_mysql_write_denial():
         operations = {(method.upper(), path) for path, methods in schema["paths"].items() for method in methods
                       if method in ("post", "put", "patch", "delete")}
         root = "/api/v1/government"
-        assert operations == {("POST", "/api/v1/routes/compare"), ("POST", "/api/v1/ml/predict"),
+        assert operations == {("POST", "/api/v1/routes/compare"), ("POST", "/api/v1/routing/compare"),
+                              ("POST", "/api/v1/ml/predict"),
                               ("POST", root + "/accidents"), ("DELETE", root + "/accidents/{key}"),
                               ("PUT", root + "/accidents/{key}"), ("PATCH", root + "/accidents/{key}"),
                               ("POST", root + "/locations"), ("PATCH", root + "/locations/{key}"),
                               ("DELETE", root + "/locations/{key}")}
         assert not schema.get("components", {}).get("securitySchemes")
-        for method, path in operations - {("POST", "/api/v1/routes/compare")}:
+        for method, path in operations - {("POST", "/api/v1/routes/compare"), ("POST", "/api/v1/routing/compare")}:
             url = path.replace("{key}", "1")
             for endpoint in (url, url + "/"):
                 assert client.request(method, endpoint, json={},
