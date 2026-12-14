@@ -1,0 +1,88 @@
+[
+  {
+    "public_url": "https://uniformly-bakeshop-handbag.ngrok-free.dev",
+    "viewport": [
+      1440,
+      900
+    ],
+    "city": "Portland",
+    "interstitial_seen": true,
+    "leaflet_version": "1.9.4",
+    "citizen_screenshot": "citizen-desktop.jpg",
+    "pickup": "Historical reference point (45.580470, -122.543580)",
+    "destination": "SW Pine St",
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "alternative_selected": true,
+    "routes": [
+      {
+        "distance_m": 23537.3,
+        "severity": {
+          "S1": 429,
+          "S2": 34,
+          "S3": 14,
+          "Unknown": 0
+        },
+        "geometry_vertices": 727
+      },
+      {
+        "distance_m": 26988.7,
+        "severity": {
+          "S1": 419,
+          "S2": 30,
+          "S3": 23,
+          "Unknown": 0
+        },
+        "geometry_vertices": 541
+      }
+    ],
+    "marker_popup": true,
+    "navigation": true,
+    "government_observations": 3100,
+    "government_modes": [
+      "Density",
+      "Severity",
+      "Combined"
+    ],
+    "government_read_only": true,
+    "government_screenshot": "government-desktop.jpg",
+    "relative_api_and_skip_header": true
+  },
+  {
+    "public_url": "https://uniformly-bakeshop-handbag.ngrok-free.dev",
+    "viewport": [
+      390,
+      844
+    ],
+    "city": "Washington",
+    "interstitial_seen": true,
+    "leaflet_version": "1.9.4",
+    "citizen_screenshot": "citizen-mobile.jpg",
+    "pickup": "W Executive Ave NW",
+    "destination": "Ellipse Rd NW",
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "alternative_selected": false,
+    "routes": [
+      {
+        "distance_m": 1622.3,
+        "severity": {
+          "S1": 2,
+          "S2": 0,
+          "S3": 1,
+          "Unknown": 0
+        },
+        "geometry_vertices": 64
+      }
+    ],
+    "marker_popup": true,
+    "navigation": true,
+    "government_observations": 3100,
+    "government_modes": [
+      "Density",
+      "Severity",
+      "Combined"
+    ],
+    "government_read_only": true,
+    "government_screenshot": "government-mobile.jpg",
+    "relative_api_and_skip_header": true
+  }
+]

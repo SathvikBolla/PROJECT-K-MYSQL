@@ -1,0 +1,43 @@
+{
+  "schema_integrity": [
+    {
+      "schema": "project_k_mysql",
+      "historical_rows": 200000,
+      "historical_severities": {
+        "S1": 132253,
+        "S2": 37480,
+        "S3": 30267
+      },
+      "selectable_localities": 183488,
+      "distinct_location_coordinates": 3226995,
+      "localities_with_two_choices": 183048,
+      "road_extracts": 3,
+      "road_nodes": 1195739,
+      "road_edges": 2380156,
+      "ml_fitted_history": 699918
+    },
+    {
+      "schema": "project_k_mysql_demo",
+      "historical_rows": 200000,
+      "historical_severities": {
+        "S1": 132253,
+        "S2": 37480,
+        "S3": 30267
+      },
+      "selectable_localities": 183488,
+      "distinct_location_coordinates": 3226995,
+      "localities_with_two_choices": 183048,
+      "road_extracts": 3,
+      "road_nodes": 116497,
+      "road_edges": 218993,
+      "ml_fitted_history": 699918
+    }
+  ],
+  "tests_passed": 131,
+  "existing_tests_retained": 129,
+  "tunnel_tests": 2,
+  "model_hashes_verified": 127,
+  "model_parity_cases": 30000,
+  "maximum_model_probability_difference": 0.0,
+  "previous_fresh_docker_evidence_reused": true
+}

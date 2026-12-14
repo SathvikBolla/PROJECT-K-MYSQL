@@ -1,7 +1,14 @@
+const onNgrokFree = /\.ngrok-free\.(app|dev)$/i.test(window.location.hostname);
+
 export async function api(path, options = {}) {
   let response;
   try {
-    response = await fetch(`/api/v1${path}`, {credentials: "omit", ...options});
+    const request = {credentials: "omit", ...options};
+    if (onNgrokFree) {
+      request.headers = new Headers(request.headers);
+      request.headers.set("ngrok-skip-browser-warning", "1");
+    }
+    response = await fetch(`/api/v1${path}`, request);
   } catch (error) {
     if (error.name === "AbortError") throw error;
     throw new Error("The service is unreachable. Try again shortly.");
@@ -38,7 +45,7 @@ export function watchRevision(onChange, onFailure = () => {}) {
       pending = false;
     }
   }
-  const timer = setInterval(() => { if (!document.hidden) check(); }, 5000);
+  const timer = setInterval(() => { if (!document.hidden) check(); }, onNgrokFree ? 60000 : 5000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
   channel?.addEventListener("message", () => check());
   window.addEventListener("pageshow", event => { if (event.persisted) check(); });

@@ -1,0 +1,43 @@
+{
+  "url": "https://uniformly-bakeshop-handbag.ngrok-free.dev",
+  "edge_tls_verified": true,
+  "health": 200,
+  "pages": {
+    "/": 200,
+    "/citizen": 200,
+    "/government": 200
+  },
+  "hidden_paths": {
+    "/docs": 404,
+    "/redoc": 404,
+    "/api/v1/openapi.json": 404,
+    "/.env": 404,
+    "/.env.phase3-demo": 404,
+    "/.git/HEAD": 404,
+    "/data/": 404,
+    "/backend/config.py": 404,
+    "/data/phase4/independent-reference.npz": 404,
+    "/.git/config": 404
+  },
+  "denied_writes": {
+    "/api/v1/government/accidents": "dataset_writes_disabled",
+    "/api/v1/government/locations": "dataset_writes_disabled",
+    "/api/v1/ml/predict": "prediction_forbidden",
+    "PUT /accidents/1": "dataset_writes_disabled",
+    "PATCH /accidents/1": "dataset_writes_disabled",
+    "DELETE /accidents/1": "dataset_writes_disabled",
+    "PATCH /locations/1": "dataset_writes_disabled",
+    "DELETE /locations/1": "dataset_writes_disabled"
+  },
+  "public_dataset_readable": true,
+  "public_ml_disabled": true,
+  "protected_local_capability": {
+    "enabled": true,
+    "mode": "local-demo"
+  },
+  "protected_local_ml": {
+    "prediction_ready": true,
+    "verification_status": "verified_equivalent"
+  },
+  "ngrok_target": "loopback:8018"
+}

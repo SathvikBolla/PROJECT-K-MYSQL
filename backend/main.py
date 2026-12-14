@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from pymysql import MySQLError
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.middleware.gzip import GZipMiddleware
 
 from backend.api.citizen import CitizenService, RouteBodyLimit, router as citizen_router
 from backend.api.government import router
@@ -28,17 +29,22 @@ class ServiceStatus(BaseModel):
     status: str
 
 
-def create_app(settings=None):
+def create_app(settings=None, *, public_tunnel=False):
     settings = settings or Settings.from_env()
+    if public_tunnel and (settings.write_policy.mode != "disabled" or settings.ml_enabled
+                          or settings.writer_username or settings.writer_password):
+        raise ValueError("The public tunnel requires a read-only profile with inference disabled")
     app = FastAPI(title="Project K", version="1.0.0",
-                  docs_url=None if settings.production else "/docs",
-                  redoc_url=None, openapi_url=API + "/openapi.json")
+                  docs_url=None if settings.production or public_tunnel else "/docs",
+                  redoc_url=None, openapi_url=None if public_tunnel else API + "/openapi.json")
     app.state.settings = settings
     app.state.citizen = CitizenService(settings)
     app.state.online = OnlineRouting(settings.providers)
     app.state.government = SpatialCache()
     app.state.inference = InferenceService(settings)
     app.add_middleware(RouteBodyLimit)
+    if public_tunnel:
+        app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
     app.include_router(router, prefix=API)
     app.include_router(citizen_router, prefix=API)
     app.include_router(ml_router, prefix=API)
@@ -78,7 +84,7 @@ def create_app(settings=None):
             response.headers["Cache-Control"] = "no-cache"
         if government_api or model_api or request.url.path.startswith((API + "/routes/", API + "/catalog/", API + "/routing/")):
             response.headers["Cache-Control"] = "no-store"
-        if settings.production:
+        if settings.production or public_tunnel:
             response.headers["Strict-Transport-Security"] = "max-age=31536000"
         return response
 

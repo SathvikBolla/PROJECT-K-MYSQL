@@ -120,3 +120,5 @@ Production needs independent MySQL credentials, the database CA, and HTTPS. Buil
 ## Final release
 
 Use [the deployment guide](docs/DEPLOYMENT_GUIDE.md) for the public and protected Docker build targets, fresh installation and TLS evidence. [Final acceptance](docs/FINAL_ACCEPTANCE_MATRIX.md) records the test scope and open geographic and hosted requirements. [Demonstration steps](docs/DEMONSTRATION_GUIDE.md) use genuine routes and an isolated writable dataset.
+
+Use the [ngrok Free deployment guide](docs/NGROK_DEPLOYMENT_GUIDE.md) to share the read-only application from the Mac while keeping the writable demonstration local.
