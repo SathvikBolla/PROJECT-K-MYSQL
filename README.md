@@ -68,10 +68,13 @@ The geography importer reads pinned Census and USGS archives. It creates separat
 
 ```sh
 python -m scripts.import_us_geography
+python -m pip install -r requirements-geography.txt
+python -m scripts.fetch_citizen_road_sources --local-streets
+python -m scripts.import_citizen_roads
 python -m scripts.serve_local public
 ```
 
-Open [Project K](http://127.0.0.1:8018/), the [Citizen Portal](http://127.0.0.1:8018/citizen), the [Government Portal](http://127.0.0.1:8018/government) or [Swagger](http://127.0.0.1:8018/docs). In the Citizen Portal, select a state and city, choose saved places or use search or map pins, then select **Find Routes**. The launcher supplies the local provider defaults. [Provider configuration](docs/DEPLOYMENT_GUIDE.md#online-provider-configuration)
+Open [Project K](http://127.0.0.1:8018/), the [Citizen Portal](http://127.0.0.1:8018/citizen), the [Government Portal](http://127.0.0.1:8018/government) or [Swagger](http://127.0.0.1:8018/docs). In the Citizen Portal, select a state and city, choose two automatically populated locations, then select **Find Routes**. Search and map pins provide additional choices. The launcher supplies the local provider defaults. [Provider configuration](docs/DEPLOYMENT_GUIDE.md#online-provider-configuration)
 
 ## Start the isolated Government CRUD demo
 
@@ -80,6 +83,7 @@ Once the operational data and roads are installed, run from a fresh shell with t
 ```sh
 python -m scripts.setup_government_demo
 python -m scripts.import_us_geography --demo
+python -m scripts.import_citizen_roads --demo
 python -m scripts.serve_local demo
 ```
 

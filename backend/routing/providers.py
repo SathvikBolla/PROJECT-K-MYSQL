@@ -284,7 +284,7 @@ class OSRM:
         cached = self.cache.get(endpoints)
         if cached is not None:
             return cached, True
-        coordinates = ";".join(f"{lon:.7f},{lat:.7f}" for lon, lat in endpoints)
+        coordinates = ";".join(f"{lon},{lat}" for lon, lat in endpoints)
         url = f"{self.config.osrm_url}/route/v1/{self.config.profile}/{coordinates}"
         payload = self.http.get(url, {"alternatives": 2, "geometries": "geojson", "overview": "full",
                                      "steps": "true", "generate_hints": "false", "radiuses": "200;200"},

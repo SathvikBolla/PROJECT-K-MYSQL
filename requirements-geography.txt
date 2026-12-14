@@ -1,0 +1,5 @@
+# Used only by the offline Census road catalogue importer.
+numpy==2.3.5
+scipy==1.16.3
+pyshp==2.3.1
+shapely==2.1.2

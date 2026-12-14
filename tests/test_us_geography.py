@@ -12,7 +12,7 @@ from backend.api import online_routing as online
 from backend.config import Settings
 from backend.database.connection import transaction
 from backend.main import create_app
-from backend.routing.geography import HISTORY_SOURCE, US_STATES, cities, context
+from backend.routing.geography import HISTORY_SOURCE, ROAD_SOURCE, US_STATES, cities, context
 from backend.routing.provider_config import ProviderConfig
 from backend.routing.providers import MAX_SNAP_M
 from test_online_routing import location, payload
@@ -98,7 +98,9 @@ def app_client():
 def test_rural_map_pair_and_zero_evidence_use_no_saved_locations(app_client):
     providers, client = app_client
     result = client.get(f"{API}/geography/locations", params={"geography_id": MEDORA})
-    assert result.status_code == 200 and result.json()["items"] == [] and result.json()["offline_map_city_id"] is None
+    assert result.status_code == 200 and result.json()["offline_map_city_id"] is None
+    assert result.json()["total"] >= 10
+    assert {item["source_name"] for item in result.json()["items"]} == {ROAD_SOURCE}
     assert client.get(f"{API}/geography/locations", params={"geography_id": MEDORA, "historical": True}).json()["items"] == []
     providers.osrm.http.transport = httpx.MockTransport(lambda _: httpx.Response(200, json=payload(*MEDORA_ROADS)))
     response = client.post(f"{API}/journey", json=body(*MEDORA_ROADS))
@@ -132,7 +134,8 @@ def test_place_search_city_lookup_reference_labels_and_endpoint_validation(app_c
     assert result.status_code == 200, result.text
     row, = result.json()
     assert row["name"] == "Sampleville" and row["id"].startswith("osm:")
-    assert client.get(f"{API}/geography/locations", params={"geography_id": row["id"]}).json()["items"] == []
+    dynamic = client.get(f"{API}/geography/locations", params={"geography_id": row["id"]}).json()
+    assert dynamic["items"] and all(item["source_name"] == ROAD_SOURCE for item in dynamic["items"])
     chicago = client.get(f"{API}/geography/locations", params={"geography_id": "place:1714000", "historical": True}).json()
     assert chicago["items"] and all(item["name"].startswith("Historical reference point")
                                     and item["source_name"] == HISTORY_SOURCE for item in chicago["items"])
@@ -158,3 +161,41 @@ def test_large_snap_and_outage_remain_distinct_from_no_route(app_client):
     providers.osrm.http.transport = httpx.MockTransport(lambda _: httpx.Response(400, json={"code": "NoRoute"}))
     response = client.post(f"{API}/journey", json=body(*MEDORA_ROADS))
     assert response.status_code == 200 and response.json()["status"] == "no_route"
+
+
+def test_automatic_locations_are_durable_exact_scoped_and_paginated(app_client):
+    providers, client = app_client
+    endpoint = f"{API}/geography/locations"
+    city = "place:4159000"
+    data = client.get(endpoint, params={"geography_id": city}).json()
+    assert data["total"] >= 12 and data["offline_map_city_id"] is None
+    historical = [item for item in data["items"] if item["source_name"] == HISTORY_SOURCE]
+    assert historical and all(item["name"].startswith("Historical reference point") for item in historical)
+    assert len({(item["latitude"], item["longitude"]) for item in data["items"]}) == len(data["items"])
+    first, second = [client.get(endpoint, params={"geography_id": city, "limit": 4, "offset": offset}).json()
+                     for offset in (0, 4)]
+    assert first["next_offset"] == 4 and second["items"] == data["items"][4:8]
+
+    first_point = historical[0]
+    next_point = next(item for item in data["items"] if item["source_name"] == ROAD_SOURCE)
+    start = first_point["longitude"], first_point["latitude"]
+    end = next_point["longitude"], next_point["latitude"]
+    with transaction(Settings.from_env()) as db:
+        db.execute("""SELECT COUNT(*) AS n FROM accidents a JOIN citizen_geography_links c ON c.city_id=a.city_id
+                      WHERE c.geography_id=%s AND a.origin='historical' AND a.longitude=%s AND a.latitude=%s""",
+                   (city, *start))
+        assert db.fetchone()["n"] >= 1
+    called = []
+    def respond(request):
+        called.append(request.url.path)
+        return httpx.Response(200, json=payload(start, end))
+    providers.osrm.http.transport = httpx.MockTransport(respond)
+    journey = {"geography_id": city, "origin": {"kind": "place", "id": first_point["id"]},
+               "destination": {"kind": "place", "id": next_point["id"]}}
+    response = client.post(f"{API}/journey", json=journey)
+    assert response.is_success, response.text
+    assert called == [f"/route/v1/driving/{start[0]},{start[1]};{end[0]},{end[1]}"]
+    assert response.json()["origin"]["latitude"] == start[1]
+    assert response.json()["origin"]["longitude"] == start[0]
+    wrong_city = client.post(f"{API}/journey", json=dict(journey, geography_id=MEDORA))
+    assert wrong_city.status_code == 422

@@ -15,9 +15,9 @@ const endpoint = key => ({
   feedback: byId(`${key}-status`), button: byId(`${key}-map`), matches: [],
 });
 const pickup = endpoint("pickup"), destination = endpoint("destination"), endpoints = [pickup, destination];
-let cities = [], places = [], references = [], cityCenter, offlineMapId, pickTarget;
+let cities = [], places = [], nextLocationOffset, cityCenter, offlineMapId, pickTarget;
 let comparison, selected, markers = [], nextCursor = null;
-let routing, cityRequest, cityLookup, placeRequest, markerRequest, mapRequest, referenceRequest, viewportTimer;
+let routing, cityRequest, cityLookup, placeRequest, markerRequest, mapRequest, locationPageRequest, viewportTimer;
 let observedRevision, refreshGeneration = 0;
 
 const mapStatus = byId("map-status"), mapShell = byId("map-shell");
@@ -72,7 +72,7 @@ function clearRoutes() {
 }
 
 function choices(target) {
-  return [...places, ...references, ...target.matches, ...(target.point ? [target.point] : [])];
+  return [...places, ...target.matches, ...(target.point ? [target.point] : [])];
 }
 
 function choice(target) {
@@ -184,11 +184,13 @@ function resetPlaces() {
   clearRoutes();
   armMap(null);
   placeRequest?.abort();
-  referenceRequest?.abort();
+  locationPageRequest?.abort();
   mapRequest?.abort();
   byId("endpoints").disabled = true;
-  byId("historical-points").checked = false;
-  byId("reference-status").textContent = referenceHint;
+  nextLocationOffset = null;
+  byId("more-locations").hidden = true;
+  byId("more-locations").disabled = false;
+  byId("choice-notice").hidden = true;
   for (const target of endpoints) {
     target.request?.abort();
     target.search.disabled = false;
@@ -197,7 +199,6 @@ function resetPlaces() {
     target.point = null;
   }
   places = [];
-  references = [];
   cityCenter = offlineMapId = null;
   map.setRoads([]);
   map.draw();
@@ -228,8 +229,8 @@ state.addEventListener("change", async () => {
   }
 });
 
-function locationOptions(id, signal, historical = false) {
-  const params = new URLSearchParams({geography_id: id, historical: String(historical)});
+function locationOptions(id, signal, offset = 0) {
+  const params = new URLSearchParams({geography_id: id, offset});
   return api(`/routing/geography/locations?${params}`, {signal});
 }
 
@@ -244,11 +245,12 @@ city.addEventListener("change", async () => {
   try {
     const data = await locationOptions(city.value, request.signal);
     if (request.signal.aborted) return;
-    places = data.items;
+    applyLocationOptions(data);
     offlineMapId = data.offline_map_city_id;
     cityCenter = [data.longitude, data.latitude];
     byId("endpoints").disabled = false;
-    hint.textContent = "Choose or search for your pickup and destination.";
+    hint.textContent = data.total >= 2 ? "Choose or search for your pickup and destination." :
+      "Fewer than two mapped locations are available here. Search or choose a point on the map.";
     updateOptions();
     fitCity();
   } catch (error) {
@@ -256,33 +258,38 @@ city.addEventListener("change", async () => {
   }
 });
 
-const referenceHint = "Historical reference points come from accident observations and may differ from street addresses.";
-byId("historical-points").onchange = async event => {
-  referenceRequest?.abort();
-  const feedback = byId("reference-status");
-  if (!event.target.checked) {
-    references = [];
-    updateOptions();
-    preview();
-    feedback.textContent = referenceHint;
-    return;
-  }
-  const request = referenceRequest = new AbortController();
-  feedback.textContent = "Loading historical reference points…";
+function applyLocationOptions(data, append = false) {
+  places = append ? [...places, ...data.items] : data.items;
+  nextLocationOffset = data.next_offset;
+  byId("more-locations").hidden = nextLocationOffset == null;
+  const feedback = byId("choice-notice");
+  feedback.hidden = true;
+  updateOptions();
+}
+
+byId("more-locations").onclick = async event => {
+  if (nextLocationOffset == null) return;
+  const button = event.currentTarget;
+  const request = locationPageRequest = new AbortController();
+  button.disabled = true;
   try {
-    const data = await locationOptions(city.value, request.signal, true);
-    if (request.signal.aborted) return;
-    references = data.items;
-    updateOptions();
-    feedback.textContent = data.items.length ? referenceHint : "No historical reference points are available for this city.";
+    const data = await locationOptions(city.value, request.signal, nextLocationOffset);
+    if (!request.signal.aborted) applyLocationOptions(data, true);
   } catch (error) {
-    if (!request.signal.aborted) feedback.textContent = error.message;
+    if (!request.signal.aborted) {
+      const feedback = byId("choice-notice");
+      feedback.textContent = error.message;
+      feedback.hidden = false;
+    }
+  } finally {
+    if (locationPageRequest === request) button.disabled = false;
   }
 };
 
 function fitCity() {
-  if (places.length > 1 && offlineMapId && !streetTiles()) {
-    map.fit(places.map(row => [row.longitude, row.latitude]));
+  const saved = places.filter(item => typeof item.id === "number");
+  if (saved.length > 1 && offlineMapId && !streetTiles()) {
+    map.fit(saved.map(row => [row.longitude, row.latitude]));
   } else if (cityCenter) {
     const [lon, lat] = cityCenter;
     map.fit([[lon - .021, lat - .016], [lon + .021, lat + .016]]);
@@ -573,6 +580,9 @@ async function refreshRevision(revision) {
   if (firstRead && !outdated) return;
   if (!city.value || byId("endpoints").disabled) return;
   const turn = ++refreshGeneration, scope = city.value, from = pickup.select.value, to = destination.select.value;
+  const previousCount = places.length;
+  locationPageRequest?.abort();
+  byId("more-locations").disabled = false;
   if (outdated) {
     clearRoutes();
     updateButton();
@@ -580,9 +590,14 @@ async function refreshRevision(revision) {
   }
   try {
     const data = await locationOptions(scope);
+    while (data.next_offset !== null && data.items.length < previousCount &&
+           turn === refreshGeneration && city.value === scope) {
+      const page = await locationOptions(scope, undefined, data.next_offset);
+      data.items.push(...page.items);
+      data.next_offset = page.next_offset;
+    }
     if (turn !== refreshGeneration || city.value !== scope || pickup.select.value !== from || destination.select.value !== to) return;
-    places = data.items;
-    updateOptions();
+    applyLocationOptions(data);
     if ((from && !pickup.select.value) || (to && !destination.select.value)) {
       clearRoutes();
       updateButton();

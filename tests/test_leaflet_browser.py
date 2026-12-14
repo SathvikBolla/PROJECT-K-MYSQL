@@ -124,7 +124,7 @@ def test_online_search_and_route_with_leaflet_and_government_failure_fallback(le
 
 
 @pytest.mark.parametrize("width,height", [(1440, 900), (390, 844)])
-def test_map_only_rural_workflow_with_no_saved_or_historical_locations(leaflet_app, width, height):
+def test_optional_map_workflow_with_no_saved_or_historical_locations(leaflet_app, width, height):
     browser, url = leaflet_app
     page = browser.new_page(viewport={"width": width, "height": height}, has_touch=width < 500)
     page.route("https://tiles.example.test/**", lambda route: route.fulfill(status=200, content_type="image/png", body=PNG))
@@ -133,7 +133,7 @@ def test_map_only_rural_workflow_with_no_saved_or_historical_locations(leaflet_a
         page.get_by_label("State", exact=True).select_option("ND")
         select(page, "City", "Medora")
         expect(page.locator("#journey-hint")).to_have_text("Choose or search for your pickup and destination.")
-        expect(page.locator("#pickup option")).to_have_count(1)
+        assert page.locator("#pickup option").count() >= 11
         page.get_by_label("Search pickup location").fill("No indexed place")
         page.get_by_role("button", name="Search pickup", exact=True).click()
         expect(page.locator("#pickup-status")).to_contain_text("No places found")
@@ -155,5 +155,69 @@ def test_map_only_rural_workflow_with_no_saved_or_historical_locations(leaflet_a
         expect(page.get_by_role("img", name="Severity distribution, 0 observations")).to_be_visible()
         page.get_by_role("button", name="Start", exact=True).click()
         expect(page.locator("#simulation-status")).to_contain_text("Playing")
+    finally:
+        page.close()
+
+
+@pytest.mark.parametrize("width,height", [(1440, 900), (390, 844)])
+def test_rural_and_historical_city_route_by_dropdown_only(leaflet_app, width, height):
+    browser, url = leaflet_app
+    page = browser.new_page(viewport={"width": width, "height": height})
+    page.route("https://tiles.example.test/**", lambda route: route.fulfill(status=200, content_type="image/png", body=PNG))
+    outbound_search = []
+    page.on("request", lambda request: outbound_search.append(request.url) if "/routing/places?" in request.url else None)
+    try:
+        page.goto(url + "/citizen")
+        for state, city, requires_history in (("ND", "Medora", False), ("OR", "Portland", True)):
+            page.get_by_label("State", exact=True).select_option(state)
+            with page.expect_response(lambda r: "/routing/geography/locations?" in r.url) as request:
+                select(page, "City", city)
+            expect(page.locator("#journey-hint")).to_have_text("Choose or search for your pickup and destination.")
+            options = request.value.json()["items"]
+            assert len(options) >= 10
+            assert all(-85 < i["latitude"] < 85 and -180 < i["longitude"] < 180 for i in options)
+            assert any(i["id"].startswith("hist:") for i in options) == requires_history
+            assert page.locator("#pickup option").count() == len(options) + 1
+            assert page.locator("#destination option").count() == len(options) + 1
+            assert page.locator("#pickup").input_value() == page.locator("#destination").input_value() == ""
+            pickup, destination = options[0], options[5]
+            page.get_by_label("Pickup location", exact=True).select_option(pickup["id"])
+            page.get_by_label("Destination location", exact=True).select_option(destination["id"])
+            with page.expect_response(lambda r: r.url.endswith("/routing/journey")) as planned:
+                page.get_by_role("button", name="Find Routes", exact=True).click()
+            assert planned.value.ok, planned.value.text()
+            result = planned.value.json()
+            assert result["provider"] == "osrm" and result["routes"]
+            for response, choice in ((result["origin"], pickup), (result["destination"], destination)):
+                assert (response["id"], response["latitude"], response["longitude"]) == (
+                    choice["id"], choice["latitude"], choice["longitude"])
+            expect(page.locator("#tile-basemap .leaflet-tile-loaded").first).to_be_attached()
+            expect(page.get_by_role("img", name="Severity distribution", exact=False)).to_be_visible()
+        assert outbound_search == []
+    finally:
+        page.close()
+
+
+def test_switching_city_aborts_stale_location_request(leaflet_app):
+    browser, url = leaflet_app
+    page = browser.new_page()
+    pending = []
+    try:
+        page.route("**/geography/locations?*3851900*", lambda request: pending.append(request))
+        page.goto(url + "/citizen")
+        page.get_by_label("State", exact=True).select_option("ND")
+        with page.expect_request(lambda r: "3851900" in r.url and "/locations" in r.url):
+            select(page, "City", "Medora")
+        expect(page.locator("#pickup")).to_be_disabled()
+        page.get_by_label("State", exact=True).select_option("OR")
+        select(page, "City", "Portland")
+        expect(page.locator("#journey-hint")).to_have_text("Choose or search for your pickup and destination.")
+        assert len(pending) == 1
+        before = page.locator("#pickup option").all_text_contents()
+        pending[0].fulfill(status=200, json={"total": 2, "next_offset": None, "latitude": 46.9, "longitude": -103.5,
+                                            "items": [{"id": 40, "label": "Stale North Dakota location"}]})
+        expect(page.locator("#pickup option")).to_have_text(before)
+        expect(page.locator("#destination option")).to_have_text(
+            ["Choose a destination", *before[1:]])
     finally:
         page.close()

@@ -1,0 +1,659 @@
+[
+  {
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "state": "VT",
+    "city": "Burlington",
+    "geography_id": "place:5010675",
+    "automatic_count": 19,
+    "visible_count": 19,
+    "sources_in_visible_choices": {
+      "saved": 0,
+      "historical": 1,
+      "mapped_road": 18
+    },
+    "attempts": [
+      {
+        "ids": [
+          "hist:804bd79c43a021c1bd402719fcb2ca98",
+          "road:0a0fd654dfcd2f22653653f7db792871"
+        ],
+        "http_status": 200,
+        "status": "available",
+        "error": null
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "leaflet": "1.9.4",
+    "choices": [
+      {
+        "id": "hist:804bd79c43a021c1bd402719fcb2ca98",
+        "name": "Historical reference point (44.448320, -73.209220)",
+        "label": "Historical reference point (44.448320, -73.209220)",
+        "longitude": -73.20922,
+        "latitude": 44.44832,
+        "city": "Burlington",
+        "state": "VT",
+        "source_name": "Project K historical accident dataset",
+        "source_id": "804bd79c43a021c1bd402719fcb2ca98",
+        "snap_distance_m": 1.12
+      },
+      {
+        "id": "road:0a0fd654dfcd2f22653653f7db792871",
+        "name": "S Winooski Ave",
+        "label": "S Winooski Ave \u00b7 Mapped road point (44.477161, -73.211047)",
+        "longitude": -73.211047,
+        "latitude": 44.477161,
+        "city": "Burlington",
+        "state": "VT",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_50007_roads.zip:110491149505",
+        "snap_distance_m": 0.79
+      }
+    ],
+    "routes": [
+      {
+        "distance_m": 3410.0,
+        "vertices": 134,
+        "counts": {
+          "S1": 1,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "matched"
+      }
+    ],
+    "navigation_started": true,
+    "screenshot": "vt-390.jpg",
+    "dropdown_screenshot": "vt-390-dropdowns.jpg"
+  },
+  {
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "state": "HI",
+    "city": "Hilo",
+    "geography_id": "place:1514650",
+    "automatic_count": 18,
+    "visible_count": 18,
+    "sources_in_visible_choices": {
+      "saved": 0,
+      "historical": 0,
+      "mapped_road": 18
+    },
+    "attempts": [
+      {
+        "ids": [
+          "road:6b699c46ee4bf361f4d397e709dba824",
+          "road:48a482efa53e4e5c7c4df4a63b95641a"
+        ],
+        "http_status": 200,
+        "status": "available",
+        "error": null
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "leaflet": "1.9.4",
+    "choices": [
+      {
+        "id": "road:6b699c46ee4bf361f4d397e709dba824",
+        "name": "Kamehameha Ave",
+        "label": "Kamehameha Ave \u00b7 Mapped road point (19.723709, -155.084712)",
+        "longitude": -155.084712,
+        "latitude": 19.723709,
+        "city": "Hilo",
+        "state": "HI",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_15001_roads.zip:110159771946",
+        "snap_distance_m": 3.46
+      },
+      {
+        "id": "road:48a482efa53e4e5c7c4df4a63b95641a",
+        "name": "Ululani St",
+        "label": "Ululani St \u00b7 Mapped road point (19.720090, -155.087290)",
+        "longitude": -155.08729,
+        "latitude": 19.72009,
+        "city": "Hilo",
+        "state": "HI",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_15001_roads.zip:110159767758",
+        "snap_distance_m": 0.0
+      }
+    ],
+    "routes": [
+      {
+        "distance_m": 673.1,
+        "vertices": 32,
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "zero"
+      }
+    ],
+    "navigation_started": true,
+    "screenshot": "hi-390.jpg"
+  },
+  {
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "state": "DC",
+    "city": "Washington",
+    "geography_id": "place:1150000",
+    "automatic_count": 68,
+    "visible_count": 68,
+    "sources_in_visible_choices": {
+      "saved": 0,
+      "historical": 50,
+      "mapped_road": 18
+    },
+    "attempts": [
+      {
+        "ids": [
+          "road:b385c416c4edff81e8664e4005196ec5",
+          "road:fe16223b2a78858a0f8186ed94056db4"
+        ],
+        "http_status": 200,
+        "status": "available",
+        "error": null
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "leaflet": "1.9.4",
+    "choices": [
+      {
+        "id": "road:b385c416c4edff81e8664e4005196ec5",
+        "name": "W Executive Ave NW",
+        "label": "W Executive Ave NW \u00b7 Mapped road point (38.896390, -77.037989)",
+        "longitude": -77.037989,
+        "latitude": 38.89639,
+        "city": "Washington",
+        "state": "DC",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_11001_roads.zip:110431698605",
+        "snap_distance_m": 127.84
+      },
+      {
+        "id": "road:fe16223b2a78858a0f8186ed94056db4",
+        "name": "Ellipse Rd NW",
+        "label": "Ellipse Rd NW \u00b7 Mapped road point (38.894031, -77.034633)",
+        "longitude": -77.034633,
+        "latitude": 38.894031,
+        "city": "Washington",
+        "state": "DC",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_11001_roads.zip:1106087652667",
+        "snap_distance_m": 85.85
+      }
+    ],
+    "routes": [
+      {
+        "distance_m": 1622.3,
+        "vertices": 64,
+        "counts": {
+          "S1": 2,
+          "S2": 0,
+          "S3": 1,
+          "Unknown": 0
+        },
+        "evidence": "matched"
+      }
+    ],
+    "navigation_started": true,
+    "screenshot": "dc-390.jpg"
+  },
+  {
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "state": "OR",
+    "city": "Portland",
+    "geography_id": "place:4159000",
+    "automatic_count": 68,
+    "visible_count": 68,
+    "sources_in_visible_choices": {
+      "saved": 0,
+      "historical": 50,
+      "mapped_road": 18
+    },
+    "attempts": [
+      {
+        "ids": [
+          "hist:3c92a2b4162311066f8cbb188965168a",
+          "road:f8a4287b67376c0cb4b91cb345851ca3"
+        ],
+        "http_status": 200,
+        "status": "available",
+        "error": null
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "leaflet": "1.9.4",
+    "choices": [
+      {
+        "id": "hist:3c92a2b4162311066f8cbb188965168a",
+        "name": "Historical reference point (45.580470, -122.543580)",
+        "label": "Historical reference point (45.580470, -122.543580)",
+        "longitude": -122.54358,
+        "latitude": 45.58047,
+        "city": "Portland",
+        "state": "OR",
+        "source_name": "Project K historical accident dataset",
+        "source_id": "3c92a2b4162311066f8cbb188965168a",
+        "snap_distance_m": 4.76
+      },
+      {
+        "id": "road:f8a4287b67376c0cb4b91cb345851ca3",
+        "name": "SW Pine St",
+        "label": "SW Pine St \u00b7 Mapped road point (45.522395, -122.676807)",
+        "longitude": -122.676807,
+        "latitude": 45.522395,
+        "city": "Portland",
+        "state": "OR",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_41051_roads.zip:110501856235",
+        "snap_distance_m": 0.57
+      }
+    ],
+    "routes": [
+      {
+        "distance_m": 23537.3,
+        "vertices": 727,
+        "counts": {
+          "S1": 429,
+          "S2": 34,
+          "S3": 14,
+          "Unknown": 0
+        },
+        "evidence": "matched"
+      },
+      {
+        "distance_m": 26988.7,
+        "vertices": 541,
+        "counts": {
+          "S1": 419,
+          "S2": 30,
+          "S3": 23,
+          "Unknown": 0
+        },
+        "evidence": "matched"
+      }
+    ],
+    "navigation_started": true,
+    "screenshot": "or-1440.jpg"
+  },
+  {
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "state": "ND",
+    "city": "Medora",
+    "geography_id": "place:3851900",
+    "automatic_count": 18,
+    "visible_count": 18,
+    "sources_in_visible_choices": {
+      "saved": 0,
+      "historical": 0,
+      "mapped_road": 18
+    },
+    "attempts": [
+      {
+        "ids": [
+          "road:dce798554d6de26ca07d9088083092c0",
+          "road:c1204b73b29bcece91514a18449dee51"
+        ],
+        "http_status": 200,
+        "status": "available",
+        "error": null
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "leaflet": "1.9.4",
+    "choices": [
+      {
+        "id": "road:dce798554d6de26ca07d9088083092c0",
+        "name": "Third St",
+        "label": "Third St \u00b7 Mapped road point (46.911545, -103.524863)",
+        "longitude": -103.524863,
+        "latitude": 46.911545,
+        "city": "Medora",
+        "state": "ND",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_38007_roads.zip:1105321883138",
+        "snap_distance_m": 1.13
+      },
+      {
+        "id": "road:c1204b73b29bcece91514a18449dee51",
+        "name": "4th St",
+        "label": "4th St \u00b7 Mapped road point (46.915741, -103.523053)",
+        "longitude": -103.523053,
+        "latitude": 46.915741,
+        "city": "Medora",
+        "state": "ND",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_38007_roads.zip:11056431674",
+        "snap_distance_m": 1.06
+      }
+    ],
+    "routes": [
+      {
+        "distance_m": 1084.8,
+        "vertices": 47,
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "zero"
+      }
+    ],
+    "navigation_started": true,
+    "screenshot": "nd-1440.jpg"
+  },
+  {
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "state": "MI",
+    "city": "Ann Arbor",
+    "geography_id": "place:2603000",
+    "automatic_count": 68,
+    "visible_count": 68,
+    "sources_in_visible_choices": {
+      "saved": 0,
+      "historical": 50,
+      "mapped_road": 18
+    },
+    "attempts": [
+      {
+        "ids": [
+          "road:5d70497647a54b392d57de29bab02cb3",
+          "road:61c4ff6a56a89b819086fd7f7f53dd66"
+        ],
+        "http_status": 200,
+        "status": "available",
+        "error": null
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "leaflet": "1.9.4",
+    "choices": [
+      {
+        "id": "road:5d70497647a54b392d57de29bab02cb3",
+        "name": "Cambridge Rd",
+        "label": "Cambridge Rd \u00b7 Mapped road point (42.271505, -83.724531)",
+        "longitude": -83.724531,
+        "latitude": 42.271505,
+        "city": "Ann Arbor",
+        "state": "MI",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_26161_roads.zip:110449476804",
+        "snap_distance_m": 1.21
+      },
+      {
+        "id": "road:61c4ff6a56a89b819086fd7f7f53dd66",
+        "name": "Baldwin Ave",
+        "label": "Baldwin Ave \u00b7 Mapped road point (42.268718, -83.727141)",
+        "longitude": -83.727141,
+        "latitude": 42.268718,
+        "city": "Ann Arbor",
+        "state": "MI",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_26161_roads.zip:110449468558",
+        "snap_distance_m": 0.0
+      }
+    ],
+    "routes": [
+      {
+        "distance_m": 466.2,
+        "vertices": 13,
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "zero"
+      }
+    ],
+    "navigation_started": true,
+    "screenshot": "mi-1440.jpg"
+  },
+  {
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "state": "IN",
+    "city": "Pottawattamie Park",
+    "random_stratum": "No historical observations",
+    "random_seed": 20251211,
+    "geography_id": "place:1861470",
+    "automatic_count": 18,
+    "visible_count": 18,
+    "sources_in_visible_choices": {
+      "saved": 0,
+      "historical": 0,
+      "mapped_road": 18
+    },
+    "attempts": [
+      {
+        "ids": [
+          "road:d5cfde1fc1db28f6fde6ef13c64bf389",
+          "road:27c20a8c3d2cd3ff5e04c0e08bfbb89e"
+        ],
+        "http_status": 200,
+        "status": "available",
+        "error": null
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "leaflet": "1.9.4",
+    "choices": [
+      {
+        "id": "road:d5cfde1fc1db28f6fde6ef13c64bf389",
+        "name": "N Marquette Trl",
+        "label": "N Marquette Trl \u00b7 Mapped road point (41.719390, -86.868969)",
+        "longitude": -86.868969,
+        "latitude": 41.71939,
+        "city": "Pottawattamie Park",
+        "state": "IN",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_18091_roads.zip:110511671412",
+        "snap_distance_m": 0.27
+      },
+      {
+        "id": "road:27c20a8c3d2cd3ff5e04c0e08bfbb89e",
+        "name": "N Roeske Trl",
+        "label": "N Roeske Trl \u00b7 Mapped road point (41.720874, -86.865356)",
+        "longitude": -86.865356,
+        "latitude": 41.720874,
+        "city": "Pottawattamie Park",
+        "state": "IN",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_18091_roads.zip:1106092757877",
+        "snap_distance_m": 1.37
+      }
+    ],
+    "routes": [
+      {
+        "distance_m": 521.1,
+        "vertices": 26,
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "zero"
+      }
+    ],
+    "navigation_started": true,
+    "screenshot": "in-1440.jpg"
+  },
+  {
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "state": "TN",
+    "city": "Harriman",
+    "random_stratum": "1\u201340 historical observations",
+    "random_seed": 20251211,
+    "geography_id": "place:4732520",
+    "automatic_count": 22,
+    "visible_count": 22,
+    "sources_in_visible_choices": {
+      "saved": 0,
+      "historical": 4,
+      "mapped_road": 18
+    },
+    "attempts": [
+      {
+        "ids": [
+          "road:cb1a73d86a2b5eb76db187fbcc8c5483",
+          "road:86fd0a473b729922e864f3b4cb40682d"
+        ],
+        "http_status": 200,
+        "status": "available",
+        "error": null
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "leaflet": "1.9.4",
+    "choices": [
+      {
+        "id": "road:cb1a73d86a2b5eb76db187fbcc8c5483",
+        "name": "Clinton St",
+        "label": "Clinton St \u00b7 Mapped road point (35.932638, -84.550499)",
+        "longitude": -84.550499,
+        "latitude": 35.932638,
+        "city": "Harriman",
+        "state": "TN",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_47145_roads.zip:110214954506",
+        "snap_distance_m": 0.0
+      },
+      {
+        "id": "road:86fd0a473b729922e864f3b4cb40682d",
+        "name": "W Carter Ave",
+        "label": "W Carter Ave \u00b7 Mapped road point (35.933645, -84.554007)",
+        "longitude": -84.554007,
+        "latitude": 35.933645,
+        "city": "Harriman",
+        "state": "TN",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_47145_roads.zip:110214953925",
+        "snap_distance_m": 0.35
+      }
+    ],
+    "routes": [
+      {
+        "distance_m": 457.6,
+        "vertices": 9,
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        },
+        "evidence": "zero"
+      }
+    ],
+    "navigation_started": true,
+    "screenshot": "tn-390.jpg"
+  },
+  {
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "state": "WA",
+    "city": "Seattle",
+    "random_stratum": "200+ historical observations",
+    "random_seed": 20251211,
+    "geography_id": "place:5363000",
+    "automatic_count": 68,
+    "visible_count": 68,
+    "sources_in_visible_choices": {
+      "saved": 0,
+      "historical": 50,
+      "mapped_road": 18
+    },
+    "attempts": [
+      {
+        "ids": [
+          "road:a00a913e66fd9acdc427d11581ac70e5",
+          "road:0718f9efb27737e91e7c01bac2e80fec"
+        ],
+        "http_status": 200,
+        "status": "available",
+        "error": null
+      }
+    ],
+    "provider": "OSRM \u00b7 FOSSGIS",
+    "leaflet": "1.9.4",
+    "choices": [
+      {
+        "id": "road:a00a913e66fd9acdc427d11581ac70e5",
+        "name": "4th Ave",
+        "label": "4th Ave \u00b7 Mapped road point (47.607513, -122.334215)",
+        "longitude": -122.334215,
+        "latitude": 47.607513,
+        "city": "Seattle",
+        "state": "WA",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_53033_roads.zip:110854139056",
+        "snap_distance_m": 0.4
+      },
+      {
+        "id": "road:0718f9efb27737e91e7c01bac2e80fec",
+        "name": "6th Ave",
+        "label": "6th Ave \u00b7 Mapped road point (47.605587, -122.329388)",
+        "longitude": -122.329388,
+        "latitude": 47.605587,
+        "city": "Seattle",
+        "state": "WA",
+        "source_name": "US Census Bureau 2025 TIGER/Line roads",
+        "source_id": "tl_2025_53033_roads.zip:110854140594",
+        "snap_distance_m": 0.4
+      }
+    ],
+    "routes": [
+      {
+        "distance_m": 768.2,
+        "vertices": 47,
+        "counts": {
+          "S1": 4,
+          "S2": 0,
+          "S3": 1,
+          "Unknown": 0
+        },
+        "evidence": "matched"
+      }
+    ],
+    "navigation_started": true,
+    "screenshot": "wa-1440.jpg"
+  }
+]

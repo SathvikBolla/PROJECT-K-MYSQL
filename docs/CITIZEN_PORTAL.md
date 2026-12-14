@@ -6,12 +6,9 @@ Open [Citizen Portal](http://127.0.0.1:8018/citizen) from the landing page or di
 
 The MySQL catalogue includes all 50 states and Washington, DC. The city filter finds names and recorded aliases. Where a name is shared within a state, the choice includes distinguishing locality or jurisdiction information. **Find city by name** can check an exact name with the configured geocoder if the downloaded catalogue omits it.
 
-Each location field accepts:
+Both fields load the same automatic choices after city selection. Use **Pickup location** and **Destination location** to select two distinct points. Sources include saved places, labelled historical reference points from exact observation coordinates and named or unnamed mapped road points from Census road lines. **Load more locations** opens further choices where available.
 
-- Active saved places from the selected city's linked historical identity, where available.
-- A deliberate search for a named place, street or address. Review the returned address and choose the match. Search results are temporary.
-- A point chosen directly on the map. Select **Choose pickup on map** or **Choose destination on map**, then click or tap a location. With a keyboard, pan and zoom the focused map, then use **Use map center**. The city map opens at a representative center and leaves both fields empty.
-- Optional **Historical reference points** under **More location options**. These are distinct coordinates from source accident observations, presented as evaluation points. Use a search result or a map pin for a specific address.
+Optional street and address searches return temporary matches. Use **Choose pickup on map** or **Choose destination on map** to select a point by clicking or tapping. Keyboard users can pan or zoom the focused map and use **Use map center**. The representative city center positions the map and leaves both selections empty. [Automatic location sources and validation](AUTOMATIC_LOCATION_DROPDOWNS.md)
 
 ## Find, compare and simulate routes
 

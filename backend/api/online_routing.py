@@ -15,14 +15,15 @@ from backend.database.connection import read_snapshot, transaction
 from backend.routing.catalogue import coverage, eligible, pilot_city
 from backend.routing.evidence import CORRIDOR, current_revision, evaluate, summary
 from backend.routing.geo import bounds, distance
-from backend.routing.geography import (GEOGRAPHY_PATTERN, cities as geographical_cities, context as geographical_context,
-                                       historical_points, saved_locations, source_choice, states as geographical_states)
-from backend.routing.providers import OSRM, PlaceSearch, ProviderError, RecentValues
+from backend.routing.geography import (GEOGRAPHY_PATTERN, automatic_locations, cities as geographical_cities,
+                                       context as geographical_context,
+                                       historical_points, road_choices, saved_locations, source_choice, states as geographical_states)
+from backend.routing.providers import OSRM, PlaceSearch, ProviderError
 from backend.routing.store import PILOTS
 
 router = APIRouter(prefix="/routing", tags=["online routing"])
 CityId = Annotated[int, Field(gt=0, le=MAX_ID)]
-PlaceId = Annotated[int, Field(gt=0, le=MAX_ID)] | Annotated[str, Field(pattern=r"^[a-f0-9]{32}$")]
+PlaceId = Annotated[int, Field(gt=0, le=MAX_ID)] | Annotated[str, Field(pattern=r"^(?:(?:hist|road):)?[a-f0-9]{32}$")]
 
 
 class RoutingConfig(ApiResponse):
@@ -108,6 +109,8 @@ class GeographyOptions(ApiResponse):
     longitude: float
     items: list[Place]
     offline_map_city_id: int | None
+    total: int
+    next_offset: int | None
 
 
 class StoredChoice(ApiResponse):
@@ -138,7 +141,6 @@ class OnlineRouting:
         self.search = PlaceSearch(config) if config.search_url else None
         self.secondary = (OSRM(replace(config, osrm_url=config.osrm_fallback_url, osrm_fallback_url=""))
                           if config.osrm_fallback_url else None)
-        self.references = RecentValues(2400, 3600)
 
     def route(self, endpoints):
         for provider in (self.osrm, self.secondary):
@@ -359,21 +361,18 @@ def find_city(request: Request, state: str = Query(pattern=r"^[A-Z]{2}$"), q: st
 
 
 @router.get("/geography/locations", response_model=GeographyOptions, responses=error_responses(404, 422, 503))
-def locations(request: Request, geography_id: GeographyId, historical: bool = False):
+def locations(request: Request, geography_id: GeographyId, historical: bool = False,
+              limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0, le=400)):
     with transaction(request.app.state.settings) as db:
         city = context_for(db, request.app.state.online, geography_id)
-        if historical:
-            items = historical_points(db, city)
-            for item in items:
-                request.app.state.online.references.put((city["id"], item["id"]), item)
-        else:
-            items = saved_locations(db, city)
-            for item in items:
-                item.pop("historical_city")
+        items = historical_points(db, city) if historical else automatic_locations(db, city)
+        for item in items:
+            item.pop("historical_city", None)
         offline_id = next((key for key in city["historical_ids"]
                            if (pilot := pilot_city(db, key)) and coverage(pilot) == "partial"), None)
-    return {"latitude": city["latitude"], "longitude": city["longitude"], "items": items,
-            "offline_map_city_id": offline_id}
+    return {"latitude": city["latitude"], "longitude": city["longitude"], "items": items[offset:offset+limit],
+            "offline_map_city_id": offline_id, "total": len(items),
+            "next_offset": offset + limit if offset + limit < len(items) else None}
 
 
 def journey_endpoint(db, providers, city, selection):
@@ -384,12 +383,15 @@ def journey_endpoint(db, providers, city, selection):
         key = sha256(repr((city["id"], lat, lon)).encode()).hexdigest()[:32]
         return source_choice(city, key, "Map selection", f"Map selection ({lat:.5f}, {lon:.5f})", lat, lon,
                              "Map selection", key)
-    if isinstance(selection.id, int):
-        rows = saved_locations(db, city, selection.id)
-        place = rows[0] if rows else None
+    key = selection.id
+    if isinstance(key, int):
+        place = next(iter(saved_locations(db, city, key)), None)
+    elif key.startswith("hist:"):
+        place = next(iter(historical_points(db, city, key)), None)
+    elif key.startswith("road:"):
+        place = next(iter(road_choices(db, city, key[5:])), None)
     else:
-        key = city["id"], selection.id
-        place = providers.references.get(key) or (providers.search.places.get(key) if providers.search else None)
+        place = providers.search.places.get((city["id"], key)) if providers.search else None
     if place is None:
         raise HTTPException(422, "A selected location is no longer available. Please choose it again.")
     return place

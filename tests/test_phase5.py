@@ -43,7 +43,8 @@ def test_public_route_contract_and_mysql_write_denial():
                   """INSERT INTO audit_logs (action,entity,details)
                      SELECT 'release_qa','test',JSON_OBJECT() WHERE 0""",
                   "UPDATE ml_fitted_history SET high_count=0 WHERE 0",
-                  "UPDATE citizen_geographies SET name=name WHERE 0"]
+                  "UPDATE citizen_geographies SET name=name WHERE 0",
+                  "DELETE FROM citizen_road_choices WHERE 0"]
     for sql in statements:
         with transaction(settings) as db, pytest.raises(pymysql.MySQLError) as denied:
             db.execute(sql)

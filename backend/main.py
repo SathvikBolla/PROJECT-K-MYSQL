@@ -108,7 +108,7 @@ def create_app(settings=None):
     @app.get(API + "/ready", response_model=ServiceStatus, tags=["service"])
     def ready():
         with transaction(settings) as db:
-            db.execute("SELECT 1 FROM schema_migrations WHERE filename='008_citizen_geography.sql'")
+            db.execute("SELECT 1 FROM schema_migrations WHERE filename='009_citizen_road_choices.sql'")
             if not db.fetchone():
                 raise HTTPException(503, "Database migrations are incomplete")
         return ServiceStatus(status="ready")

@@ -1,5 +1,7 @@
 # Nationwide Citizen routing
 
+This report records the nationwide city and routing checkpoint. The later release automatically fills both location dropdowns from saved, historical and mapped road data. [Automatic location verification](AUTOMATIC_LOCATION_DROPDOWNS.md)
+
 The Citizen Portal now accepts a valid pickup and destination in any selectable US locality. Driving coverage is determined by the configured routing service. The ordinary form presents locality names, searches and map selection. Native road-network status, prior test status and accident counts play no part in online eligibility.
 
 ## Catalogue installed in MySQL

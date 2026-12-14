@@ -1,0 +1,426 @@
+{
+  "schema": "project_k_mysql",
+  "totals": {
+    "cities": 183488,
+    "cities_with_options": 183038,
+    "cities_with_at_least_two": 183023,
+    "cities_with_at_least_ten": 182895,
+    "cities_with_fewer_than_two": 465,
+    "city_point_choices": 3363755,
+    "distinct_coordinates": 3226762
+  },
+  "materialized_road_points": 3152172,
+  "state_counts": {
+    "AK": {
+      "cities": 828,
+      "cities_with_options": 599,
+      "cities_with_at_least_two": 599,
+      "cities_with_at_least_ten": 582,
+      "cities_with_fewer_than_two": 229,
+      "city_point_choices": 10521
+    },
+    "AL": {
+      "cities": 6054,
+      "cities_with_options": 6051,
+      "cities_with_at_least_two": 6051,
+      "cities_with_at_least_ten": 6049,
+      "cities_with_fewer_than_two": 3,
+      "city_point_choices": 109582
+    },
+    "AR": {
+      "cities": 3697,
+      "cities_with_options": 3697,
+      "cities_with_at_least_two": 3696,
+      "cities_with_at_least_ten": 3696,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 66932
+    },
+    "AZ": {
+      "cities": 1849,
+      "cities_with_options": 1830,
+      "cities_with_at_least_two": 1827,
+      "cities_with_at_least_ten": 1820,
+      "cities_with_fewer_than_two": 22,
+      "city_point_choices": 34015
+    },
+    "CA": {
+      "cities": 6168,
+      "cities_with_options": 6149,
+      "cities_with_at_least_two": 6148,
+      "cities_with_at_least_ten": 6139,
+      "cities_with_fewer_than_two": 20,
+      "city_point_choices": 122358
+    },
+    "CO": {
+      "cities": 1829,
+      "cities_with_options": 1824,
+      "cities_with_at_least_two": 1824,
+      "cities_with_at_least_ten": 1818,
+      "cities_with_fewer_than_two": 5,
+      "city_point_choices": 34465
+    },
+    "CT": {
+      "cities": 1090,
+      "cities_with_options": 1090,
+      "cities_with_at_least_two": 1090,
+      "cities_with_at_least_ten": 1090,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 20951
+    },
+    "DC": {
+      "cities": 150,
+      "cities_with_options": 150,
+      "cities_with_at_least_two": 150,
+      "cities_with_at_least_ten": 150,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 2750
+    },
+    "DE": {
+      "cities": 1658,
+      "cities_with_options": 1657,
+      "cities_with_at_least_two": 1657,
+      "cities_with_at_least_ten": 1657,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 30156
+    },
+    "FL": {
+      "cities": 7075,
+      "cities_with_options": 7047,
+      "cities_with_at_least_two": 7047,
+      "cities_with_at_least_ten": 7039,
+      "cities_with_fewer_than_two": 28,
+      "city_point_choices": 130566
+    },
+    "GA": {
+      "cities": 6892,
+      "cities_with_options": 6887,
+      "cities_with_at_least_two": 6887,
+      "cities_with_at_least_ten": 6887,
+      "cities_with_fewer_than_two": 5,
+      "city_point_choices": 126819
+    },
+    "HI": {
+      "cities": 529,
+      "cities_with_options": 519,
+      "cities_with_at_least_two": 519,
+      "cities_with_at_least_ten": 516,
+      "cities_with_fewer_than_two": 10,
+      "city_point_choices": 9282
+    },
+    "IA": {
+      "cities": 2144,
+      "cities_with_options": 2144,
+      "cities_with_at_least_two": 2144,
+      "cities_with_at_least_ten": 2144,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 38858
+    },
+    "ID": {
+      "cities": 1244,
+      "cities_with_options": 1232,
+      "cities_with_at_least_two": 1231,
+      "cities_with_at_least_ten": 1228,
+      "cities_with_fewer_than_two": 13,
+      "city_point_choices": 22381
+    },
+    "IL": {
+      "cities": 5592,
+      "cities_with_options": 5592,
+      "cities_with_at_least_two": 5592,
+      "cities_with_at_least_ten": 5592,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 103828
+    },
+    "IN": {
+      "cities": 4490,
+      "cities_with_options": 4489,
+      "cities_with_at_least_two": 4489,
+      "cities_with_at_least_ten": 4489,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 81766
+    },
+    "KS": {
+      "cities": 2602,
+      "cities_with_options": 2602,
+      "cities_with_at_least_two": 2602,
+      "cities_with_at_least_ten": 2602,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 47131
+    },
+    "KY": {
+      "cities": 4657,
+      "cities_with_options": 4656,
+      "cities_with_at_least_two": 4656,
+      "cities_with_at_least_ten": 4655,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 84095
+    },
+    "LA": {
+      "cities": 3785,
+      "cities_with_options": 3768,
+      "cities_with_at_least_two": 3768,
+      "cities_with_at_least_ten": 3765,
+      "cities_with_fewer_than_two": 17,
+      "city_point_choices": 68289
+    },
+    "MA": {
+      "cities": 2279,
+      "cities_with_options": 2277,
+      "cities_with_at_least_two": 2277,
+      "cities_with_at_least_ten": 2276,
+      "cities_with_fewer_than_two": 2,
+      "city_point_choices": 41676
+    },
+    "MD": {
+      "cities": 8510,
+      "cities_with_options": 8509,
+      "cities_with_at_least_two": 8509,
+      "cities_with_at_least_ten": 8508,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 155990
+    },
+    "ME": {
+      "cities": 2166,
+      "cities_with_options": 2162,
+      "cities_with_at_least_two": 2161,
+      "cities_with_at_least_ten": 2161,
+      "cities_with_fewer_than_two": 5,
+      "city_point_choices": 39387
+    },
+    "MI": {
+      "cities": 3797,
+      "cities_with_options": 3794,
+      "cities_with_at_least_two": 3794,
+      "cities_with_at_least_ten": 3790,
+      "cities_with_fewer_than_two": 3,
+      "city_point_choices": 70971
+    },
+    "MN": {
+      "cities": 3499,
+      "cities_with_options": 3495,
+      "cities_with_at_least_two": 3495,
+      "cities_with_at_least_ten": 3493,
+      "cities_with_fewer_than_two": 4,
+      "city_point_choices": 63697
+    },
+    "MO": {
+      "cities": 4442,
+      "cities_with_options": 4442,
+      "cities_with_at_least_two": 4442,
+      "cities_with_at_least_ten": 4442,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 80545
+    },
+    "MS": {
+      "cities": 3182,
+      "cities_with_options": 3180,
+      "cities_with_at_least_two": 3180,
+      "cities_with_at_least_ten": 3180,
+      "cities_with_fewer_than_two": 2,
+      "city_point_choices": 57538
+    },
+    "MT": {
+      "cities": 1476,
+      "cities_with_options": 1458,
+      "cities_with_at_least_two": 1457,
+      "cities_with_at_least_ten": 1449,
+      "cities_with_fewer_than_two": 19,
+      "city_point_choices": 26037
+    },
+    "NC": {
+      "cities": 6660,
+      "cities_with_options": 6647,
+      "cities_with_at_least_two": 6647,
+      "cities_with_at_least_ten": 6643,
+      "cities_with_fewer_than_two": 13,
+      "city_point_choices": 121560
+    },
+    "ND": {
+      "cities": 1969,
+      "cities_with_options": 1969,
+      "cities_with_at_least_two": 1969,
+      "cities_with_at_least_ten": 1968,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 35399
+    },
+    "NE": {
+      "cities": 1304,
+      "cities_with_options": 1301,
+      "cities_with_at_least_two": 1301,
+      "cities_with_at_least_ten": 1300,
+      "cities_with_fewer_than_two": 3,
+      "city_point_choices": 23378
+    },
+    "NH": {
+      "cities": 992,
+      "cities_with_options": 991,
+      "cities_with_at_least_two": 991,
+      "cities_with_at_least_ten": 989,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 18638
+    },
+    "NJ": {
+      "cities": 2758,
+      "cities_with_options": 2758,
+      "cities_with_at_least_two": 2758,
+      "cities_with_at_least_ten": 2758,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 52683
+    },
+    "NM": {
+      "cities": 1541,
+      "cities_with_options": 1534,
+      "cities_with_at_least_two": 1533,
+      "cities_with_at_least_ten": 1528,
+      "cities_with_fewer_than_two": 8,
+      "city_point_choices": 27644
+    },
+    "NV": {
+      "cities": 653,
+      "cities_with_options": 652,
+      "cities_with_at_least_two": 652,
+      "cities_with_at_least_ten": 652,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 11944
+    },
+    "NY": {
+      "cities": 6982,
+      "cities_with_options": 6976,
+      "cities_with_at_least_two": 6976,
+      "cities_with_at_least_ten": 6973,
+      "cities_with_fewer_than_two": 6,
+      "city_point_choices": 129460
+    },
+    "OH": {
+      "cities": 7509,
+      "cities_with_options": 7508,
+      "cities_with_at_least_two": 7508,
+      "cities_with_at_least_ten": 7508,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 136675
+    },
+    "OK": {
+      "cities": 1955,
+      "cities_with_options": 1955,
+      "cities_with_at_least_two": 1955,
+      "cities_with_at_least_ten": 1953,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 35353
+    },
+    "OR": {
+      "cities": 1385,
+      "cities_with_options": 1383,
+      "cities_with_at_least_two": 1383,
+      "cities_with_at_least_ten": 1383,
+      "cities_with_fewer_than_two": 2,
+      "city_point_choices": 30298
+    },
+    "PA": {
+      "cities": 11872,
+      "cities_with_options": 11871,
+      "cities_with_at_least_two": 11871,
+      "cities_with_at_least_ten": 11871,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 214960
+    },
+    "RI": {
+      "cities": 395,
+      "cities_with_options": 395,
+      "cities_with_at_least_two": 395,
+      "cities_with_at_least_ten": 395,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 7378
+    },
+    "SC": {
+      "cities": 4741,
+      "cities_with_options": 4740,
+      "cities_with_at_least_two": 4740,
+      "cities_with_at_least_ten": 4739,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 86333
+    },
+    "SD": {
+      "cities": 1691,
+      "cities_with_options": 1687,
+      "cities_with_at_least_two": 1687,
+      "cities_with_at_least_ten": 1684,
+      "cities_with_fewer_than_two": 4,
+      "city_point_choices": 30133
+    },
+    "TN": {
+      "cities": 6583,
+      "cities_with_options": 6582,
+      "cities_with_at_least_two": 6582,
+      "cities_with_at_least_ten": 6579,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 119470
+    },
+    "TX": {
+      "cities": 9410,
+      "cities_with_options": 9404,
+      "cities_with_at_least_two": 9401,
+      "cities_with_at_least_ten": 9389,
+      "cities_with_fewer_than_two": 9,
+      "city_point_choices": 170980
+    },
+    "UT": {
+      "cities": 3584,
+      "cities_with_options": 3582,
+      "cities_with_at_least_two": 3581,
+      "cities_with_at_least_ten": 3580,
+      "cities_with_fewer_than_two": 3,
+      "city_point_choices": 67248
+    },
+    "VA": {
+      "cities": 8626,
+      "cities_with_options": 8624,
+      "cities_with_at_least_two": 8624,
+      "cities_with_at_least_ten": 8624,
+      "cities_with_fewer_than_two": 2,
+      "city_point_choices": 158672
+    },
+    "VT": {
+      "cities": 920,
+      "cities_with_options": 919,
+      "cities_with_at_least_two": 919,
+      "cities_with_at_least_ten": 918,
+      "cities_with_fewer_than_two": 1,
+      "city_point_choices": 16618
+    },
+    "WA": {
+      "cities": 2682,
+      "cities_with_options": 2672,
+      "cities_with_at_least_two": 2671,
+      "cities_with_at_least_ten": 2659,
+      "cities_with_fewer_than_two": 11,
+      "city_point_choices": 50062
+    },
+    "WI": {
+      "cities": 3124,
+      "cities_with_options": 3124,
+      "cities_with_at_least_two": 3124,
+      "cities_with_at_least_ten": 3124,
+      "cities_with_fewer_than_two": 0,
+      "city_point_choices": 57477
+    },
+    "WV": {
+      "cities": 3900,
+      "cities_with_options": 3898,
+      "cities_with_at_least_two": 3898,
+      "cities_with_at_least_ten": 3897,
+      "cities_with_fewer_than_two": 2,
+      "city_point_choices": 70587
+    },
+    "WY": {
+      "cities": 568,
+      "cities_with_options": 566,
+      "cities_with_at_least_two": 565,
+      "cities_with_at_least_ten": 564,
+      "cities_with_fewer_than_two": 3,
+      "city_point_choices": 10219
+    }
+  },
+  "states_with_road_imports": 51,
+  "road_archives": 3195,
+  "local_street_archives": 3144
+}

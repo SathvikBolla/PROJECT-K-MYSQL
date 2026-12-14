@@ -1,12 +1,16 @@
 """Citizen geography and public pickup choices, independent of pilot graphs."""
 from collections import Counter
 from hashlib import sha256
+from math import cos, radians
 import re
 import unicodedata
 
 from fastapi import HTTPException
 
-GEOGRAPHY_TABLES = ("citizen_geography_states", "citizen_geographies", "citizen_geography_links")
+from backend.routing.geo import distance
+
+GEOGRAPHY_TABLES = ("citizen_geography_states", "citizen_geographies", "citizen_geography_links",
+                    "citizen_road_points", "citizen_road_choices", "citizen_road_imports")
 GEOGRAPHY_PATTERN = r"^(?:(?:place|town|gnis|history):[0-9]{1,16}|osm:[a-f0-9]{32})$"
 CENSUS_SOURCE = "US Census Bureau 2025 Gazetteer"
 HISTORY_SOURCE = "Project K historical accident dataset"
@@ -118,18 +122,73 @@ def saved_locations(db, city, location_id=None):
     ]
 
 
-def historical_points(db, city):
+def historical_points(db, city, choice_id=None):
     if not city["historical_ids"]:
         return []
     db.execute("""SELECT latitude,longitude,COUNT(*) AS frequency
                   FROM accidents WHERE state_code=%s AND city_id IN %s AND origin='historical' AND deleted_at IS NULL
                   AND latitude BETWEEN -85 AND 85 AND latitude<>0 AND longitude<>0
-                  GROUP BY latitude,longitude ORDER BY frequency DESC,latitude,longitude LIMIT 25""",
-               (city["state"], tuple(city["historical_ids"])))
+                  GROUP BY latitude,longitude ORDER BY frequency DESC,latitude,longitude LIMIT %s""",
+               (city["state"], tuple(city["historical_ids"]), 200000 if choice_id else 50))
     result = []
     for row in db.fetchall():
         lat, lon = row["latitude"], row["longitude"]
         ref = sha256(repr((city["id"], lat, lon)).encode()).hexdigest()[:32]
-        label = f"Historical reference point ({lat:.5f}, {lon:.5f})"
-        result.append(source_choice(city, ref, label, label, lat, lon, HISTORY_SOURCE, ref))
+        if choice_id is None or choice_id == "hist:" + ref:
+            label = f"Historical reference point ({lat:.6f}, {lon:.6f})"
+            result.append(source_choice(city, "hist:" + ref, label, label, lat, lon, HISTORY_SOURCE, ref))
+            if choice_id:
+                break
     return result
+
+
+ROAD_SOURCE = "US Census Bureau 2025 TIGER/Line roads"
+ROAD_FIELDS = "LOWER(HEX(p.id)) AS id,p.road_name,p.latitude,p.longitude,p.source_file,p.source_feature"
+
+
+def road_choices(db, city, choice_id=None):
+    if city["id"].startswith("osm:"):
+        rows = nearby_road_points(db, city)
+    else:
+        sql = f"""SELECT {ROAD_FIELDS}, c.nearby
+                   FROM citizen_road_choices c JOIN citizen_road_points p ON p.id=c.point_id
+                   WHERE c.geography_id=%s AND p.state_code=%s"""
+        args = (city["id"], city["state"])
+        if choice_id:
+            sql += " AND p.id=UNHEX(%s)"
+            args += (choice_id,)
+        db.execute(sql + " ORDER BY c.position LIMIT 18", args)
+        rows = db.fetchall()
+    result = []
+    for row in rows:
+        if choice_id and row["id"] != choice_id:
+            continue
+        name = row["road_name"] or "Unnamed road"
+        lat, lon = row["latitude"], row["longitude"]
+        kind = "Road point near town" if row["nearby"] else "Mapped road point"
+        label = f"{name} · {kind} ({lat:.6f}, {lon:.6f})"
+        result.append(source_choice(city, "road:" + row["id"], name, label, lat, lon, ROAD_SOURCE,
+                                    f'{row["source_file"]}:{row["source_feature"]}'))
+    return result
+
+
+def nearby_road_points(db, city):
+    lat, lon = city["latitude"], city["longitude"]
+    lon_span = .022 / max(.1, cos(radians(lat)))
+    db.execute(f"""SELECT {ROAD_FIELDS},TRUE AS nearby FROM citizen_road_points p
+                   WHERE p.state_code=%s AND p.latitude BETWEEN %s AND %s AND p.longitude BETWEEN %s AND %s
+                   ORDER BY POW(p.latitude-%s,2)+POW((p.longitude-%s)*%s,2),p.id LIMIT 18""",
+               (city["state"], lat-.022, lat+.022, lon-lon_span, lon+lon_span, lat, lon, cos(radians(lat))))
+    return [row for row in db.fetchall() if distance((lon, lat), (row["longitude"], row["latitude"])) <= 2200]
+
+
+def automatic_locations(db, city):
+    unique = {}
+    # First choice for each exact point retains the strongest identity.
+    for group in (saved_locations(db, city), historical_points(db, city), road_choices(db, city)):
+        for item in group:
+            unique.setdefault((item["latitude"], item["longitude"]), item)
+    items = list(unique.values())
+    # Show mapped road options on the first page even in cities rich in accident history.
+    priority = {"road:": 1, "hist:": 2}
+    return sorted(items, key=lambda item: priority.get(str(item["id"])[:5], 0))

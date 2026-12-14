@@ -1,0 +1,34 @@
+[
+  {
+    "schema": "project_k_mysql",
+    "historical_severity": {
+      "S1": 132253,
+      "S2": 37480,
+      "S3": 30267
+    },
+    "counts": {
+      "cities": 9265,
+      "road_extracts": 3,
+      "road_nodes": 1195739,
+      "road_edges": 2380156
+    },
+    "frozen_rows": 699918,
+    "frozen_sha256": "85be21c200e885791e97158537c1a7bfbcec7121e0afbe612c6024ecd5e25d58"
+  },
+  {
+    "schema": "project_k_mysql_demo",
+    "historical_severity": {
+      "S1": 132253,
+      "S2": 37480,
+      "S3": 30267
+    },
+    "counts": {
+      "cities": 9265,
+      "road_extracts": 3,
+      "road_nodes": 116497,
+      "road_edges": 218993
+    },
+    "frozen_rows": 699918,
+    "frozen_sha256": "85be21c200e885791e97158537c1a7bfbcec7121e0afbe612c6024ecd5e25d58"
+  }
+]

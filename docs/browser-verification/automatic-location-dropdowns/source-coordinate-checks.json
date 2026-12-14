@@ -1,0 +1,164 @@
+[
+  {
+    "city": "Burlington",
+    "state": "VT",
+    "id": "hist:804bd79c43a021c1bd402719fcb2ca98",
+    "source_id": "804bd79c43a021c1bd402719fcb2ca98",
+    "longitude": -73.20922,
+    "latitude": 44.44832,
+    "verified": "exact coordinate in MySQL historical observation"
+  },
+  {
+    "city": "Burlington",
+    "state": "VT",
+    "id": "road:0a0fd654dfcd2f22653653f7db792871",
+    "source_id": "tl_2025_50007_roads.zip:110491149505",
+    "longitude": -73.211047,
+    "latitude": 44.477161,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Hilo",
+    "state": "HI",
+    "id": "road:6b699c46ee4bf361f4d397e709dba824",
+    "source_id": "tl_2025_15001_roads.zip:110159771946",
+    "longitude": -155.084712,
+    "latitude": 19.723709,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Hilo",
+    "state": "HI",
+    "id": "road:48a482efa53e4e5c7c4df4a63b95641a",
+    "source_id": "tl_2025_15001_roads.zip:110159767758",
+    "longitude": -155.08729,
+    "latitude": 19.72009,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Washington",
+    "state": "DC",
+    "id": "road:b385c416c4edff81e8664e4005196ec5",
+    "source_id": "tl_2025_11001_roads.zip:110431698605",
+    "longitude": -77.037989,
+    "latitude": 38.89639,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Washington",
+    "state": "DC",
+    "id": "road:fe16223b2a78858a0f8186ed94056db4",
+    "source_id": "tl_2025_11001_roads.zip:1106087652667",
+    "longitude": -77.034633,
+    "latitude": 38.894031,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Portland",
+    "state": "OR",
+    "id": "hist:3c92a2b4162311066f8cbb188965168a",
+    "source_id": "3c92a2b4162311066f8cbb188965168a",
+    "longitude": -122.54358,
+    "latitude": 45.58047,
+    "verified": "exact coordinate in MySQL historical observation"
+  },
+  {
+    "city": "Portland",
+    "state": "OR",
+    "id": "road:f8a4287b67376c0cb4b91cb345851ca3",
+    "source_id": "tl_2025_41051_roads.zip:110501856235",
+    "longitude": -122.676807,
+    "latitude": 45.522395,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Medora",
+    "state": "ND",
+    "id": "road:dce798554d6de26ca07d9088083092c0",
+    "source_id": "tl_2025_38007_roads.zip:1105321883138",
+    "longitude": -103.524863,
+    "latitude": 46.911545,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Medora",
+    "state": "ND",
+    "id": "road:c1204b73b29bcece91514a18449dee51",
+    "source_id": "tl_2025_38007_roads.zip:11056431674",
+    "longitude": -103.523053,
+    "latitude": 46.915741,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Ann Arbor",
+    "state": "MI",
+    "id": "road:5d70497647a54b392d57de29bab02cb3",
+    "source_id": "tl_2025_26161_roads.zip:110449476804",
+    "longitude": -83.724531,
+    "latitude": 42.271505,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Ann Arbor",
+    "state": "MI",
+    "id": "road:61c4ff6a56a89b819086fd7f7f53dd66",
+    "source_id": "tl_2025_26161_roads.zip:110449468558",
+    "longitude": -83.727141,
+    "latitude": 42.268718,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Pottawattamie Park",
+    "state": "IN",
+    "id": "road:d5cfde1fc1db28f6fde6ef13c64bf389",
+    "source_id": "tl_2025_18091_roads.zip:110511671412",
+    "longitude": -86.868969,
+    "latitude": 41.71939,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Pottawattamie Park",
+    "state": "IN",
+    "id": "road:27c20a8c3d2cd3ff5e04c0e08bfbb89e",
+    "source_id": "tl_2025_18091_roads.zip:1106092757877",
+    "longitude": -86.865356,
+    "latitude": 41.720874,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Harriman",
+    "state": "TN",
+    "id": "road:cb1a73d86a2b5eb76db187fbcc8c5483",
+    "source_id": "tl_2025_47145_roads.zip:110214954506",
+    "longitude": -84.550499,
+    "latitude": 35.932638,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Harriman",
+    "state": "TN",
+    "id": "road:86fd0a473b729922e864f3b4cb40682d",
+    "source_id": "tl_2025_47145_roads.zip:110214953925",
+    "longitude": -84.554007,
+    "latitude": 35.933645,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Seattle",
+    "state": "WA",
+    "id": "road:a00a913e66fd9acdc427d11581ac70e5",
+    "source_id": "tl_2025_53033_roads.zip:110854139056",
+    "longitude": -122.334215,
+    "latitude": 47.607513,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  },
+  {
+    "city": "Seattle",
+    "state": "WA",
+    "id": "road:0718f9efb27737e91e7c01bac2e80fec",
+    "source_id": "tl_2025_53033_roads.zip:110854140594",
+    "longitude": -122.329388,
+    "latitude": 47.605587,
+    "verified": "exact original TIGER/Line road vertex and MySQL assignment"
+  }
+]

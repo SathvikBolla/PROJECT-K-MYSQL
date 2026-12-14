@@ -20,6 +20,9 @@ From the repository root, after provisioning the history and roads:
 
 ```sh
 python -m scripts.import_us_geography
+python -m pip install -r requirements-geography.txt
+python -m scripts.fetch_citizen_road_sources --local-streets
+python -m scripts.import_citizen_roads
 python -m scripts.serve_local public
 ```
 
@@ -29,6 +32,7 @@ Use a fresh shell with Python 3.13 and its ML dependencies for the writable demo
 python -m scripts.setup_government_demo
 python -m scripts.import_fitted_history /path/to/approved/artifacts --demo
 python -m scripts.import_us_geography --demo
+python -m scripts.import_citizen_roads --demo
 python -m scripts.serve_local demo --artifacts /path/to/approved/artifacts
 ```
 
@@ -94,9 +98,9 @@ The local test uses certificate-verified HTTPS and MySQL TLS. Hosted deployment 
 
 ## Online provider configuration
 
-For the local demonstration use `python -m scripts.serve_local public` on port 8018 and `python -m scripts.serve_local demo` on port 8019. Import the catalogue first with `python -m scripts.import_us_geography --demo` when both schemas exist. The launcher keeps the public profile read-only and loads the isolated demo's protected policy and credentials on loopback. Add `--artifacts /path/to/approved/artifacts` to enable the verified model on the protected profile with Python 3.13. Add `--offline` for a deliberate outbound-service-free demo.
+For the local demonstration use `python -m scripts.serve_local public` on port 8018 and `python -m scripts.serve_local demo` on port 8019. Import the city catalogue and mapped choices with the ordinary local profile commands above. [Automatic location data](AUTOMATIC_LOCATION_DROPDOWNS.md) The launcher keeps the public profile read-only and loads the isolated demo's protected policy and credentials on loopback. Add `--artifacts /path/to/approved/artifacts` to enable the verified model on the protected profile with Python 3.13. Add `--offline` for a deliberate outbound-service-free demo.
 
-The local launcher defaults to FOSSGIS OSRM driving, Nominatim explicit search and USGS The National Map tiles. Operators can override the defaults in the base ignored `.env` or through environment variables. For direct Uvicorn and containers, configure the services explicitly. Use equivalent table-level SELECT grants on the three `citizen_geography_*` tables in hosted MySQL.
+The local launcher defaults to FOSSGIS OSRM driving, Nominatim explicit search and USGS The National Map tiles. Operators can override the defaults in the base ignored `.env` or through environment variables. For direct Uvicorn and containers, configure the services explicitly. Use equivalent table-level SELECT grants on the `citizen_geography_*` and `citizen_road_*` tables in hosted MySQL.
 
 ```sh
 export PK_OSRM_URL=https://routing.openstreetmap.de/routed-car

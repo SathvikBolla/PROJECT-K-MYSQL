@@ -55,11 +55,11 @@
             <button id="destination-map" class="place-map" type="button">Choose destination on map</button>
             <p id="destination-status" class="quiet" role="status"></p>
           </div>
-          <p class="quiet">Use public places and streets. Search text and selected coordinates are sent to map services.</p>
+          <button type="button" id="more-locations" class="place-map" hidden>Load more locations</button>
+          <p id="choice-notice" class="quiet" role="status" hidden></p>
           <details id="journey-options">
             <summary>More location options</summary>
-            <label class="references"><input id="historical-points" type="checkbox"> Include historical reference points</label>
-            <p class="quiet" id="reference-status">Historical reference points come from accident observations and may differ from street addresses.</p>
+            <p class="quiet">Historical reference points are recorded accident positions. Mapped road points come from Census road lines. Searches and selected coordinates are sent to map services.</p>
             <label for="departure">Optional departure in local time</label>
             <input id="departure" type="datetime-local">
           </details>
