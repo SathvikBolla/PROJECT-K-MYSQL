@@ -2,6 +2,8 @@
 
 Selecting a city loads both dropdowns from the same MySQL catalogue. Each starts with an empty selection so the user chooses the endpoints. Place search and map pins are optional.
 
+This document records the nationwide import baseline. The follow-up audit of the 465 localities with fewer than two options and the reviewed supplement are documented separately. [Citizen road-choice gap audit](CITIZEN_ROAD_GAPS.md)
+
 ## Cause and V12 reference
 
 The previous Citizen form called the geography endpoint without historical mode. That response contained active saved locations only. The separate checkbox triggered a second request for historical coordinates. Cities without saved places therefore started with empty dropdowns, even when their accident history contained exact positions.

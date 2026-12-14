@@ -1,0 +1,71 @@
+{
+  "baseline_affected_count": 465,
+  "recovered": 25,
+  "remaining_zero": 428,
+  "remaining_one": 12,
+  "actual_choices_in_affected_localities": 248,
+  "remaining_reason_counts": {
+    "The Native Village of Afognak and the Alutiiq Museum identify this as the original village site depopulated by the 1964 tsunami. The nearby Aleneva locality remains a separate catalogue entry.": 1,
+    "No road or path geometry intersected the inspected source window": 96,
+    "Mapped roads found without a sufficiently close or otherwise supported locality connection": 195,
+    "Only excluded or restricted road/path classes found": 125,
+    "The catalogue retains the former Attu settlement in the Alaska Maritime National Wildlife Refuge, where public visits are ordinarily boat-based. The scoped extracts do not establish a public driving road at the historical village site.": 1,
+    "Little Diomede's local connections are footpaths and boardwalks. The mapped residential classification conflicts with the Coast Guard and state transportation descriptions.": 1,
+    "The Army Corps of Engineers documents a boardwalk network and a forklift and loader at the fuel dock. There are no public driving roads in Elfin Cove.": 1,
+    "The mapped road at Hawk Inlet serves the Greens Creek mine. Published public access for this road is non-motorized.": 1,
+    "Alaska DNR identifies the Hogatza mining camp as private land. The mapped local roads do not establish public access across that property.": 1,
+    "The candidate component is mapped as Winter Trail near the Johnson River. The extract does not establish a year-round public driving road around this GNIS coordinate.": 1,
+    "The State of Alaska permit requires withholding public use of the Kustatan Production Facility access road. The GNIS locality is a historical site without a verified public driving connection.": 1,
+    "The established village paths are boardwalks. A newer local road project has been reported, but the available mapping does not identify which sampled OSM residential vertices lie on a public year-round motor road.": 1,
+    "The landowner identifies Nyac as a mining district accessed primarily by chartered flight. The available source does not identify the mapped mining-camp streets as public passenger-car roads.": 1,
+    "OSM labels Community Hall Road as residential, while the local adaptation plan describes travel via local paths, boats and seasonal river crossings. Ordinary public motor access on the sampled component needs confirmation.": 1,
+    "The mapped component is within the Port Clarence Coast Guard Station airport site. The airport records do not establish a public motor road for these endpoints.": 1,
+    "The state distinguishes the gravel Barge Landing Access Road from the board-road network. Only vertices linked to the documented gravel road can be offered for ordinary car routing.": 1,
+    "Nearby mapped road geometry had fewer than two sufficiently separated, connected source vertices": 3,
+    "BLM documents southern access to the truck trail and a closure on the northern approach. Two browser requests using the nearby OSM way vertices failed the ordinary-car OSRM road-snap limit. The trial choices were withdrawn pending provider coverage for these roads.": 1,
+    "Fort McDowell is on Angel Island. California State Parks limits motor vehicles to park operations and authorized visitor transport.": 1,
+    "NPS identifies Fort Jefferson on Garden Key as accessible by ferry, boat or seaplane. It has no automobile access.": 1,
+    "Pu\u02bbuwai is on the privately owned island of Ni\u02bbihau. The state wildlife plan documents that public access requires the owners' permission.": 1,
+    "USFS directs visitors to park at the closed forest road gate and hike to the remains of the former Nolichucky Gorge community.": 1,
+    "NPS identifies the historic Portsmouth settlement as accessible via passenger ferry. The seashore's separate permitted off-road vehicle areas do not establish a usable road journey in this settlement.": 1,
+    "NPS identifies the historic Portsmouth Village as accessible via passenger ferry. This separate GNIS record is retained alongside Portsmouth.": 1,
+    "A named-place reference and the existing automatic option are retained. Two dropdown journeys using the three supplementary Census S1400 vertices were rejected because OSRM could not snap to an accessible driving road within the permitted distance. These supplementary vertices were withdrawn.": 1
+  },
+  "targets_checked_identically": 465,
+  "integrity_by_schema": [
+    {
+      "schema": "project_k_mysql",
+      "historical_row_count": 200000,
+      "historical_severity": {
+        "S1": 132253,
+        "S2": 37480,
+        "S3": 30267
+      },
+      "counts": {
+        "cities": 9265,
+        "road_extracts": 3,
+        "road_nodes": 1195739,
+        "road_edges": 2380156
+      },
+      "frozen_rows": 699918,
+      "frozen_sha256": "85be21c200e885791e97158537c1a7bfbcec7121e0afbe612c6024ecd5e25d58"
+    },
+    {
+      "schema": "project_k_mysql_demo",
+      "historical_row_count": 200000,
+      "historical_severity": {
+        "S1": 132253,
+        "S2": 37480,
+        "S3": 30267
+      },
+      "counts": {
+        "cities": 9265,
+        "road_extracts": 3,
+        "road_nodes": 116497,
+        "road_edges": 218993
+      },
+      "frozen_rows": 699918,
+      "frozen_sha256": "85be21c200e885791e97158537c1a7bfbcec7121e0afbe612c6024ecd5e25d58"
+    }
+  ]
+}

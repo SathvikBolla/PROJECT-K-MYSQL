@@ -1,0 +1,1901 @@
+[
+  {
+    "state": "NY",
+    "city": "Hounsfield",
+    "geography_id": "town:3604535782",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:26d33997eef0b9cf63000e3ff6b4db3d",
+            "name": "Mill Creek Ln",
+            "label": "Mill Creek Ln · Mapped road point (43.941412, -76.109207)",
+            "longitude": -76.109207,
+            "latitude": 43.941412,
+            "city": "Hounsfield",
+            "state": "NY",
+            "source_name": "US Census Bureau 2025 TIGER/Line roads",
+            "source_id": "tl_2025_36045_roads.zip:110695011442"
+          },
+          {
+            "id": "road:3f872c69b831c44f322e4bf06a371d8d",
+            "name": "E Main St",
+            "label": "E Main St · Mapped road point (43.942678, -76.113120)",
+            "longitude": -76.11312,
+            "latitude": 43.942678,
+            "city": "Hounsfield",
+            "state": "NY",
+            "source_name": "US Census Bureau 2025 TIGER/Line roads",
+            "source_id": "tl_2025_36045_roads.zip:110695004365"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "town-3604535782-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.0
+    ],
+    "routes": [
+      {
+        "distance_m": 426.6,
+        "geometry_vertices": 8,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "TX",
+    "city": "Cowden Place",
+    "geography_id": "gnis:1378170",
+    "before": 1,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 4,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:d1d99cd091a508784a2859b0a79fc955",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (31.728205, -102.807790)",
+            "longitude": -102.80779,
+            "latitude": 31.728205,
+            "city": "Cowden Place",
+            "state": "TX",
+            "source_name": "US Census Bureau 2025 TIGER/Line roads",
+            "source_id": "tl_2025_48495_roads.zip:1108476114313"
+          },
+          {
+            "id": "road:d386d233fa962c8d02b4ca0b77907c78",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (31.727953, -102.808461)",
+            "longitude": -102.808461,
+            "latitude": 31.727953,
+            "city": "Cowden Place",
+            "state": "TX",
+            "source_name": "US Census Bureau 2025 TIGER/Line roads",
+            "source_id": "tl_2025_48495_roads.zip:1108476327760"
+          }
+        ],
+        "http_status": 422,
+        "status": null,
+        "message": "Please choose a location closer to an accessible road."
+      },
+      {
+        "selected": [
+          {
+            "id": "road:2c0f1950a9c937633788e53c8efd56fc",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (31.727675, -102.808035)",
+            "longitude": -102.808035,
+            "latitude": 31.727675,
+            "city": "Cowden Place",
+            "state": "TX",
+            "source_name": "US Census Bureau 2025 TIGER/Line roads",
+            "source_id": "tl_2025_48495_roads.zip:1108476114313"
+          },
+          {
+            "id": "road:d1d99cd091a508784a2859b0a79fc955",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (31.728205, -102.807790)",
+            "longitude": -102.80779,
+            "latitude": 31.728205,
+            "city": "Cowden Place",
+            "state": "TX",
+            "source_name": "US Census Bureau 2025 TIGER/Line roads",
+            "source_id": "tl_2025_48495_roads.zip:1108476114313"
+          }
+        ],
+        "http_status": 422,
+        "status": null,
+        "message": "Please choose a location closer to an accessible road."
+      }
+    ],
+    "status": "no_live_route"
+  },
+  {
+    "state": "AK",
+    "city": "Elfin Cove",
+    "geography_id": "place:0222140",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 0,
+    "status": "insufficient_choices_verified"
+  },
+  {
+    "state": "TX",
+    "city": "Harts Bluff",
+    "geography_id": "gnis:1379903",
+    "before": 1,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 11,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:545241a73f1d649a2a7b8af043057da2",
+            "name": "1487 Spur Road",
+            "label": "1487 Spur Road · Nearby mapped road point (33.397208, -94.955837)",
+            "longitude": -94.955837,
+            "latitude": 33.397208,
+            "city": "Harts Bluff",
+            "state": "TX",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00006:w21194670/b3abe1ed-cdd0-44f8-b982-25309a5193f2"
+          },
+          {
+            "id": "road:42e97b5c96c7ea74225f8a83e158214a",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (33.396267, -94.952293)",
+            "longitude": -94.952293,
+            "latitude": 33.396267,
+            "city": "Harts Bluff",
+            "state": "TX",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00006:segment/a4c58245-4436-4838-9b64-78bfe835686b"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1379903-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.0
+    ],
+    "routes": [
+      {
+        "distance_m": 346.7,
+        "geometry_vertices": 4,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "SC",
+    "city": "Bryan Landing",
+    "geography_id": "gnis:1231093",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:3aa125ebae5493e70f7e5eb3718a8f18",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (32.178073, -80.825156)",
+            "longitude": -80.825156,
+            "latitude": 32.178073,
+            "city": "Bryan Landing",
+            "state": "SC",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00013:w12122207/853e29e8-be61-426a-90ef-b0e481dd1d7d"
+          },
+          {
+            "id": "road:fceb21dc2ef1821946c940d357f19a47",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (32.176239, -80.827984)",
+            "longitude": -80.827984,
+            "latitude": 32.176239,
+            "city": "Bryan Landing",
+            "state": "SC",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00013:w12124019/fa70057d-85d0-4b94-99b4-c320a056a96f"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1231093-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.0
+    ],
+    "routes": [
+      {
+        "distance_m": 920.5,
+        "geometry_vertices": 16,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      },
+      {
+        "distance_m": 940.7,
+        "geometry_vertices": 16,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "CA",
+    "city": "Doghouse Junction",
+    "geography_id": "gnis:252881",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:2d497dfc836031c891d3b61df9d4a944",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (32.600389, -116.841877)",
+            "longitude": -116.8418767,
+            "latitude": 32.6003893,
+            "city": "Doghouse Junction",
+            "state": "CA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00004:w130506730/a4d281fa-3b59-4082-a95b-1f99b248d4cf"
+          },
+          {
+            "id": "road:fcf6ade18bcca249c6544934406273b1",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (32.602253, -116.844978)",
+            "longitude": -116.844978,
+            "latitude": 32.602253,
+            "city": "Doghouse Junction",
+            "state": "CA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00004:w130506730/a4d281fa-3b59-4082-a95b-1f99b248d4cf"
+          }
+        ],
+        "http_status": 422,
+        "status": null,
+        "message": "Please choose a location closer to an accessible road."
+      },
+      {
+        "selected": [
+          {
+            "id": "road:c9b2e9237ebd67d5f92c31828a6d74eb",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (32.601645, -116.841678)",
+            "longitude": -116.8416777,
+            "latitude": 32.6016447,
+            "city": "Doghouse Junction",
+            "state": "CA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00004:w130506730/a4d281fa-3b59-4082-a95b-1f99b248d4cf"
+          },
+          {
+            "id": "road:e06273c319cfb2366614f996b695b540",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (32.602551, -116.845398)",
+            "longitude": -116.845398,
+            "latitude": 32.602551,
+            "city": "Doghouse Junction",
+            "state": "CA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00004:w130506730/a4d281fa-3b59-4082-a95b-1f99b248d4cf"
+          }
+        ],
+        "http_status": 422,
+        "status": null,
+        "message": "Please choose a location closer to an accessible road."
+      }
+    ],
+    "status": "no_live_route"
+  },
+  {
+    "state": "FL",
+    "city": "Babcock Ranch",
+    "geography_id": "gnis:2833183",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:c14a3d02dcfba635c9af0de138ff5847",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (26.875692, -81.717702)",
+            "longitude": -81.7177024,
+            "latitude": 26.8756918,
+            "city": "Babcock Ranch",
+            "state": "FL",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00012:w10814863/57e26ee1-7e95-46b6-9649-26b0784733cc"
+          },
+          {
+            "id": "road:6aa9aa706262de0c69de8f7924bd25a8",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (26.872547, -81.718270)",
+            "longitude": -81.7182695,
+            "latitude": 26.8725467,
+            "city": "Babcock Ranch",
+            "state": "FL",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00012:w10813745/1c3a7d18-6c37-42ce-832a-95aa0f0c8c6a"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "provider_route_withdrawn",
+    "provider": "OSRM · FOSSGIS",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.05,
+      0.06
+    ],
+    "routes": [
+      {
+        "distance_m": 467.8,
+        "geometry_vertices": 13,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ],
+    "withdrawal_reason": "The trial endpoints were on interior roads outside the designated public Ecotour approach."
+  },
+  {
+    "state": "IN",
+    "city": "Davy",
+    "geography_id": "gnis:446749",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 0,
+    "status": "insufficient_choices_verified"
+  },
+  {
+    "state": "AK",
+    "city": "Candle",
+    "geography_id": "gnis:1412708",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:b07870e3e50c3eb57704e8719b4b081e",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (65.914380, -161.926755)",
+            "longitude": -161.9267553,
+            "latitude": 65.9143803,
+            "city": "Candle",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/498620661"
+          },
+          {
+            "id": "road:eb59d47ab3e499204271fb5bd33461cc",
+            "name": "Tractor Trail",
+            "label": "Tractor Trail · Nearby mapped road point (65.911645, -161.923722)",
+            "longitude": -161.9237216,
+            "latitude": 65.9116453,
+            "city": "Candle",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/498620663"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1412708-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.04,
+      0.04
+    ],
+    "routes": [
+      {
+        "distance_m": 431.4,
+        "geometry_vertices": 26,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "city": "Goodnews Mining Camp",
+    "geography_id": "gnis:1416508",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:b86b83e64467628f4b3a054c4e04072d",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (58.924835, -161.730256)",
+            "longitude": -161.7302564,
+            "latitude": 58.9248351,
+            "city": "Goodnews Mining Camp",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/8944098"
+          },
+          {
+            "id": "road:97475ee88a75bbafcdac9461c2d517a6",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (58.927710, -161.727962)",
+            "longitude": -161.7279624,
+            "latitude": 58.9277101,
+            "city": "Goodnews Mining Camp",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/8944098"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1416508-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.03,
+      0.03
+    ],
+    "routes": [
+      {
+        "distance_m": 381.6,
+        "geometry_vertices": 9,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "city": "Napaimiut",
+    "geography_id": "gnis:1406828",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:9072b40c3f693c9e9ffc000a3b640654",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (61.540016, -158.680994)",
+            "longitude": -158.6809941,
+            "latitude": 61.5400155,
+            "city": "Napaimiut",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/1445348657"
+          },
+          {
+            "id": "road:67bca98ee32ed505fe5351bac96b9f42",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (61.540795, -158.687382)",
+            "longitude": -158.6873817,
+            "latitude": 61.5407951,
+            "city": "Napaimiut",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/1445348648"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1406828-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.06,
+      0.02
+    ],
+    "routes": [
+      {
+        "distance_m": 353.3,
+        "geometry_vertices": 18,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "city": "Port Moller",
+    "geography_id": "gnis:1419074",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 7,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:f727f5c4f43a3aa0457440a6bda59611",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (55.987826, -160.576038)",
+            "longitude": -160.5760379,
+            "latitude": 55.9878256,
+            "city": "Port Moller",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/790589685"
+          },
+          {
+            "id": "road:79ae6b80b8ab64c7adf3a09f36dd9e16",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (55.988978, -160.574422)",
+            "longitude": -160.5744219,
+            "latitude": 55.9889778,
+            "city": "Port Moller",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/790589687"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1419074-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.04,
+      0.02
+    ],
+    "routes": [
+      {
+        "distance_m": 224.4,
+        "geometry_vertices": 30,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "city": "Tokeen",
+    "geography_id": "gnis:1418099",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:6f20c1efad8598ce76f06aef6f539faa",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (55.995411, -133.463352)",
+            "longitude": -133.4633523,
+            "latitude": 55.9954111,
+            "city": "Tokeen",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/241150724"
+          },
+          {
+            "id": "road:814cf2b6237f0824e0c59deca35a0aca",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (55.993191, -133.463572)",
+            "longitude": -133.4635722,
+            "latitude": 55.993191,
+            "city": "Tokeen",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/241150711"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1418099-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.02,
+      0.01
+    ],
+    "routes": [
+      {
+        "distance_m": 363.7,
+        "geometry_vertices": 15,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "city": "Tuckers",
+    "geography_id": "gnis:1411271",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 3,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:fe332e8d535e962ea610b67f679eeebb",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (61.960400, -160.930344)",
+            "longitude": -160.930344,
+            "latitude": 61.9604,
+            "city": "Tuckers",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/8994343"
+          },
+          {
+            "id": "road:5d62039d4bf967367b9e34fcde7d0ae5",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (61.964649, -160.928304)",
+            "longitude": -160.928304,
+            "latitude": 61.964649,
+            "city": "Tuckers",
+            "state": "AK",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "geofabrik-alaska-20261213.osm.pbf:way/8994343"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1411271-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.0
+    ],
+    "routes": [
+      {
+        "distance_m": 485.5,
+        "geometry_vertices": 2,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "TX",
+    "city": "Judkins",
+    "geography_id": "gnis:1378504",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 5,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:56827be9cf7f22a99d7a1e4a5f2e7fcc",
+            "name": "West Interstate 20 State Route South",
+            "label": "West Interstate 20 State Route South · Nearby mapped road point (31.717338, -102.632001)",
+            "longitude": -102.632001,
+            "latitude": 31.717338,
+            "city": "Judkins",
+            "state": "TX",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00005:w181033530/b4a613bc-faba-4c76-b068-9ed678b9d092"
+          },
+          {
+            "id": "road:334606c3f30be32007465b33ce675cf8",
+            "name": "West Interstate 20 State Route South",
+            "label": "West Interstate 20 State Route South · Nearby mapped road point (31.718881, -102.629419)",
+            "longitude": -102.629419,
+            "latitude": 31.718881,
+            "city": "Judkins",
+            "state": "TX",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00005:w181033530/b4a613bc-faba-4c76-b068-9ed678b9d092"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1378504-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.0
+    ],
+    "routes": [
+      {
+        "distance_m": 298.6,
+        "geometry_vertices": 4,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "WY",
+    "city": "Grovont",
+    "geography_id": "gnis:1597064",
+    "before": 1,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 11,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:11a866ca520a91b9f3c02b1b725bd62b",
+            "name": "Mormon Row Road",
+            "label": "Mormon Row Road · Nearby mapped road point (43.635547, -110.663808)",
+            "longitude": -110.6638081,
+            "latitude": 43.6355467,
+            "city": "Grovont",
+            "state": "WY",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:segment/cc352fa8-5216-49f8-a7a1-a8eaafc89f3d"
+          },
+          {
+            "id": "road:5cce42262452ef942c02674b09b9707a",
+            "name": "Mormon Row Road",
+            "label": "Mormon Row Road · Nearby mapped road point (43.632659, -110.663844)",
+            "longitude": -110.6638439,
+            "latitude": 43.6326594,
+            "city": "Grovont",
+            "state": "WY",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:segment/cc352fa8-5216-49f8-a7a1-a8eaafc89f3d"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1597064-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.03,
+      0.05
+    ],
+    "routes": [
+      {
+        "distance_m": 320.9,
+        "geometry_vertices": 2,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "ID",
+    "city": "Adair",
+    "geography_id": "gnis:396024",
+    "before": 1,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 11,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:ddcb3798e21edac293360c4297a15793",
+            "name": "Loop Creek Road 326",
+            "label": "Loop Creek Road 326 · Nearby mapped road point (47.341582, -115.611527)",
+            "longitude": -115.611527,
+            "latitude": 47.341582,
+            "city": "Adair",
+            "state": "ID",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:segment/520458d1-126d-48c3-8de7-d8ff5f1f4d61"
+          },
+          {
+            "id": "road:b081b54acedbf0fc469eb2a3b85ca9c9",
+            "name": "Loop Creek Road 326",
+            "label": "Loop Creek Road 326 · Nearby mapped road point (47.342642, -115.615866)",
+            "longitude": -115.615866,
+            "latitude": 47.342642,
+            "city": "Adair",
+            "state": "ID",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:segment/520458d1-126d-48c3-8de7-d8ff5f1f4d61"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-396024-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.0
+    ],
+    "routes": [
+      {
+        "distance_m": 348.9,
+        "geometry_vertices": 10,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "CO",
+    "city": "Tampa",
+    "geography_id": "gnis:180807",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:6a4c3e398e4d6ca537d722973e51c6fd",
+            "name": "I-76 Frontage Road",
+            "label": "I-76 Frontage Road · Nearby mapped road point (40.160221, -104.450171)",
+            "longitude": -104.4501707,
+            "latitude": 40.1602208,
+            "city": "Tampa",
+            "state": "CO",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00018:segment/a5dd4080-3975-4460-8733-887703f0252d"
+          },
+          {
+            "id": "road:a9017025ef213b0df1f6abdb19a8a8d4",
+            "name": "I-76 Frontage Road",
+            "label": "I-76 Frontage Road · Nearby mapped road point (40.162916, -104.447641)",
+            "longitude": -104.4476409,
+            "latitude": 40.1629161,
+            "city": "Tampa",
+            "state": "CO",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00018:segment/a5dd4080-3975-4460-8733-887703f0252d"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-180807-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.03,
+      0.01
+    ],
+    "routes": [
+      {
+        "distance_m": 374.9,
+        "geometry_vertices": 6,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "CA",
+    "city": "Kenton Mill",
+    "geography_id": "gnis:1660832",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:0f46c363cd4e820a0164125b49538a5d",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (34.640764, -116.351614)",
+            "longitude": -116.3516142,
+            "latitude": 34.6407641,
+            "city": "Kenton Mill",
+            "state": "CA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00004:w1226558626/44a8c13c-d02d-41d8-8851-758e4adf7cc4"
+          },
+          {
+            "id": "road:fbf416a04d94f8bf4d9b21f4e43b7b74",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (34.639133, -116.347948)",
+            "longitude": -116.3479478,
+            "latitude": 34.6391332,
+            "city": "Kenton Mill",
+            "state": "CA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00004:w1226558626/44a8c13c-d02d-41d8-8851-758e4adf7cc4"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1660832-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.02,
+      0.03
+    ],
+    "routes": [
+      {
+        "distance_m": 381.8,
+        "geometry_vertices": 2,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "NM",
+    "city": "Los Ojitos",
+    "geography_id": "gnis:898816",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:2f70b099195961428aaf34ecdf4ededc",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (34.684920, -104.460775)",
+            "longitude": -104.460775,
+            "latitude": 34.68492,
+            "city": "Los Ojitos",
+            "state": "NM",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00005:w14479639/adc5d4d4-29cc-44b6-82a5-749bbc75daec"
+          },
+          {
+            "id": "road:5058727d641d21c03e20a9a76f365f69",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (34.687646, -104.462606)",
+            "longitude": -104.462606,
+            "latitude": 34.687646,
+            "city": "Los Ojitos",
+            "state": "NM",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00005:w14479639/adc5d4d4-29cc-44b6-82a5-749bbc75daec"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-898816-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.0
+    ],
+    "routes": [
+      {
+        "distance_m": 353.1,
+        "geometry_vertices": 4,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "WA",
+    "city": "Gertrude",
+    "geography_id": "gnis:1531636",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:48ff4b97fb15231bb32c9c91e0eb637f",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (47.213408, -122.666619)",
+            "longitude": -122.6666188,
+            "latitude": 47.2134075,
+            "city": "Gertrude",
+            "state": "WA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00016:w162432658/ceff0c0c-783f-45cf-bdd9-8f06abe10fcf"
+          },
+          {
+            "id": "road:23ae03f46b2b5b8de0228c8f6e17ab3c",
+            "name": "Coastal Road",
+            "label": "Coastal Road · Nearby mapped road point (47.216031, -122.669419)",
+            "longitude": -122.6694186,
+            "latitude": 47.2160305,
+            "city": "Gertrude",
+            "state": "WA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00016:w162432649/ae0014a0-b4ad-4e18-a864-5650aae51db5"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1531636-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.06,
+      0.06
+    ],
+    "routes": [
+      {
+        "distance_m": 430.8,
+        "geometry_vertices": 12,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "AZ",
+    "city": "Troy",
+    "geography_id": "gnis:25341",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:f37d9f44e7b29b87fd192f4d2ca28fc3",
+            "name": "North Troy Ranch Road",
+            "label": "North Troy Ranch Road · Nearby mapped road point (33.146355, -110.898673)",
+            "longitude": -110.8986729,
+            "latitude": 33.146355,
+            "city": "Troy",
+            "state": "AZ",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00005:w16818752/3ac965dc-556e-4248-aab3-504c3c46a900"
+          },
+          {
+            "id": "road:2ab3484d5ae23859a0768b3c9723cd64",
+            "name": "North Troy Ranch Road",
+            "label": "North Troy Ranch Road · Nearby mapped road point (33.147731, -110.895275)",
+            "longitude": -110.8952747,
+            "latitude": 33.1477306,
+            "city": "Troy",
+            "state": "AZ",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00005:w16818752/3ac965dc-556e-4248-aab3-504c3c46a900"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-25341-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.01,
+      0.05
+    ],
+    "routes": [
+      {
+        "distance_m": 394.9,
+        "geometry_vertices": 10,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "ID",
+    "city": "Roland",
+    "geography_id": "gnis:398068",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:f8b52a0ffe5fb45ff40a720ec1d55992",
+            "name": "USFS Road 506",
+            "label": "USFS Road 506 · Nearby mapped road point (47.378969, -115.668865)",
+            "longitude": -115.668865,
+            "latitude": 47.3789687,
+            "city": "Roland",
+            "state": "ID",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:w262869690/9b8d3fa8-7938-4373-8a66-73d63751cd77"
+          },
+          {
+            "id": "road:b6ab6978e5b09528c483070f3b9c9aaa",
+            "name": "USFS Road 506",
+            "label": "USFS Road 506 · Nearby mapped road point (47.381882, -115.667522)",
+            "longitude": -115.6675219,
+            "latitude": 47.3818822,
+            "city": "Roland",
+            "state": "ID",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:w262869690/9b8d3fa8-7938-4373-8a66-73d63751cd77"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-398068-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.03,
+      0.02
+    ],
+    "routes": [
+      {
+        "distance_m": 360.6,
+        "geometry_vertices": 19,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "MT",
+    "city": "Adel",
+    "geography_id": "gnis:768124",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:ea1a9d3066977fec3562981589e0a95c",
+            "name": "Adel Road",
+            "label": "Adel Road · Nearby mapped road point (47.027247, -111.623707)",
+            "longitude": -111.623707,
+            "latitude": 47.027247,
+            "city": "Adel",
+            "state": "MT",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:w5434334/1e7b2e2d-6bb3-4f11-9422-6beeb8c2bfbd"
+          },
+          {
+            "id": "road:d4b9717c74d33a8f8bf5cce696b0293c",
+            "name": "Adel Road",
+            "label": "Adel Road · Nearby mapped road point (47.024666, -111.620963)",
+            "longitude": -111.620963,
+            "latitude": 47.024666,
+            "city": "Adel",
+            "state": "MT",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:w5434334/1e7b2e2d-6bb3-4f11-9422-6beeb8c2bfbd"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-768124-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.0
+    ],
+    "routes": [
+      {
+        "distance_m": 362.4,
+        "geometry_vertices": 4,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "MT",
+    "city": "Brock Creek",
+    "geography_id": "gnis:769239",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:b2540541729799585658d160e519f264",
+            "name": "Brock Creek Road",
+            "label": "Brock Creek Road · Nearby mapped road point (46.602906, -112.855583)",
+            "longitude": -112.8555829,
+            "latitude": 46.6029064,
+            "city": "Brock Creek",
+            "state": "MT",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:w89179513/fc2a55a3-b863-4134-9952-88ff7a5063a3"
+          },
+          {
+            "id": "road:9f2662beff91d3b80637e3ff48eb93bf",
+            "name": "Brock Creek Road",
+            "label": "Brock Creek Road · Nearby mapped road point (46.605981, -112.854284)",
+            "longitude": -112.854284,
+            "latitude": 46.6059812,
+            "city": "Brock Creek",
+            "state": "MT",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:w89179513/fc2a55a3-b863-4134-9952-88ff7a5063a3"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-769239-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.05,
+      0.02
+    ],
+    "routes": [
+      {
+        "distance_m": 357.6,
+        "geometry_vertices": 10,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "MT",
+    "city": "Copper City",
+    "geography_id": "gnis:770084",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:f00bf3e4638810ad2f7f05d581475baf",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (45.981572, -111.547140)",
+            "longitude": -111.54714,
+            "latitude": 45.981572,
+            "city": "Copper City",
+            "state": "MT",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:w633140195/8a27a22d-c085-4d86-aa85-c161aacab94d"
+          },
+          {
+            "id": "road:1494d73c7ab0eccf6f4690d29158fc1e",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (45.981365, -111.551837)",
+            "longitude": -111.5518367,
+            "latitude": 45.9813653,
+            "city": "Copper City",
+            "state": "MT",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00019:w633140195/8a27a22d-c085-4d86-aa85-c161aacab94d"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-770084-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.04
+    ],
+    "routes": [
+      {
+        "distance_m": 597.2,
+        "geometry_vertices": 17,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "NV",
+    "city": "Mud Springs",
+    "geography_id": "gnis:856095",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:25599f7844daa9eaecdd401b3973eda1",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (38.278578, -114.134502)",
+            "longitude": -114.134502,
+            "latitude": 38.278578,
+            "city": "Mud Springs",
+            "state": "NV",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00018:w14336697/f4e98ddc-1d4b-47bd-ac2b-9b600bdac116"
+          },
+          {
+            "id": "road:c6a9d156279b15fe630de030474d2a28",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (38.281510, -114.136331)",
+            "longitude": -114.136331,
+            "latitude": 38.28151,
+            "city": "Mud Springs",
+            "state": "NV",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00018:w14336697/f4e98ddc-1d4b-47bd-ac2b-9b600bdac116"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-856095-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.0
+    ],
+    "routes": [
+      {
+        "distance_m": 502.6,
+        "geometry_vertices": 26,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "PA",
+    "city": "Thorndale",
+    "geography_id": "gnis:1204810",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:9e0de15491eda49ab8fde4d1a7a193c1",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (41.423131, -76.415589)",
+            "longitude": -76.415589,
+            "latitude": 41.423131,
+            "city": "Thorndale",
+            "state": "PA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00028:w11044514/2251ccfc-a52f-4b98-ba76-68234724baa6"
+          },
+          {
+            "id": "road:b7015a2483c7c46ec6e0fbb01757926f",
+            "name": "Unnamed road",
+            "label": "Unnamed road · Nearby mapped road point (41.420069, -76.416603)",
+            "longitude": -76.416603,
+            "latitude": 41.420069,
+            "city": "Thorndale",
+            "state": "PA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00028:w11044514/2251ccfc-a52f-4b98-ba76-68234724baa6"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1204810-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.0,
+      0.0
+    ],
+    "routes": [
+      {
+        "distance_m": 352.2,
+        "geometry_vertices": 7,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "WA",
+    "city": "Cactus",
+    "geography_id": "gnis:1510855",
+    "before": 0,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 10,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:ee7dae9b81fb6b2dff6efa4b83b1ef4c",
+            "name": "Eagle Rock Road",
+            "label": "Eagle Rock Road · Nearby mapped road point (46.613535, -118.929651)",
+            "longitude": -118.9296512,
+            "latitude": 46.6135352,
+            "city": "Cactus",
+            "state": "WA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00017:w299869613/0ea12001-0eae-44d3-b086-81c7a97aa3c6"
+          },
+          {
+            "id": "road:d52919a577a8719df2371f0f4046d9d4",
+            "name": "Eagle Rock Road",
+            "label": "Eagle Rock Road · Nearby mapped road point (46.615412, -118.926015)",
+            "longitude": -118.9260148,
+            "latitude": 46.6154122,
+            "city": "Cactus",
+            "state": "WA",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00017:w299869613/0ea12001-0eae-44d3-b086-81c7a97aa3c6"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-1510855-390.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.03,
+      0.03
+    ],
+    "routes": [
+      {
+        "distance_m": 364.3,
+        "geometry_vertices": 8,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "FL",
+    "city": "Babcock Ranch",
+    "geography_id": "gnis:2833183",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 8,
+    "attempts": [
+      {
+        "selected": [
+          {
+            "id": "road:57771391fa05aefa8acd32de79159b87",
+            "name": "Ecotour access road",
+            "label": "Ecotour access road · Nearby mapped road point (26.857506, -81.725060)",
+            "longitude": -81.7250597,
+            "latitude": 26.8575064,
+            "city": "Babcock Ranch",
+            "state": "FL",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00012:w523499690/8abbc4d6-47f6-451c-a947-08a6331bce69"
+          },
+          {
+            "id": "road:f8536f99b7f6e26d76b01347867e6515",
+            "name": "Ecotour access road",
+            "label": "Ecotour access road · Nearby mapped road point (26.857519, -81.728802)",
+            "longitude": -81.7288022,
+            "latitude": 26.8575188,
+            "city": "Babcock Ranch",
+            "state": "FL",
+            "source_name": "OpenStreetMap contributors (ODbL)",
+            "source_id": "overture-2026-11-18.0-00012:w523499690/8abbc4d6-47f6-451c-a947-08a6331bce69"
+          }
+        ],
+        "http_status": 200,
+        "status": "available",
+        "message": null
+      }
+    ],
+    "status": "route_verified",
+    "provider": "OSRM · FOSSGIS",
+    "screenshot": "gnis-2833183-1440.jpg",
+    "leaflet": "1.9.4",
+    "navigation_started": true,
+    "snaps": [
+      0.05,
+      0.03
+    ],
+    "routes": [
+      {
+        "distance_m": 371.8,
+        "geometry_vertices": 3,
+        "history_status": "zero",
+        "counts": {
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "Unknown": 0
+        }
+      }
+    ]
+  },
+  {
+    "state": "TX",
+    "city": "Cowden Place",
+    "geography_id": "gnis:1378170",
+    "before": 1,
+    "port": 8019,
+    "viewport": [
+      390,
+      844
+    ],
+    "after": 1,
+    "status": "insufficient_choices_verified"
+  },
+  {
+    "state": "CA",
+    "city": "Doghouse Junction",
+    "geography_id": "gnis:252881",
+    "before": 0,
+    "port": 8018,
+    "viewport": [
+      1440,
+      900
+    ],
+    "after": 0,
+    "status": "insufficient_choices_verified"
+  }
+]

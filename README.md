@@ -71,6 +71,7 @@ python -m scripts.import_us_geography
 python -m pip install -r requirements-geography.txt
 python -m scripts.fetch_citizen_road_sources --local-streets
 python -m scripts.import_citizen_roads
+python -m scripts.resolve_citizen_road_gaps apply --profile public docs/browser-verification/citizen-road-gaps/supplement.json
 python -m scripts.serve_local public
 ```
 
@@ -84,6 +85,7 @@ Once the operational data and roads are installed, run from a fresh shell with t
 python -m scripts.setup_government_demo
 python -m scripts.import_us_geography --demo
 python -m scripts.import_citizen_roads --demo
+python -m scripts.resolve_citizen_road_gaps apply docs/browser-verification/citizen-road-gaps/supplement.json
 python -m scripts.serve_local demo
 ```
 

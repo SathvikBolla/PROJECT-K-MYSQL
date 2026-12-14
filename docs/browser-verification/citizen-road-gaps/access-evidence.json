@@ -1,0 +1,204 @@
+{
+  "place:0219060": {
+    "classification": "no_public_motor_route",
+    "finding": "Little Diomede's local connections are footpaths and boardwalks. The mapped residential classification conflicts with the Coast Guard and state transportation descriptions.",
+    "sources": [
+      "https://www.dco.uscg.mil/Portals/9/CG-5R/REG/AAC%20Economic%20and%20Environmental%20Characterizations%20and%20Port%20Narratives.pdf#page=27",
+      "https://dot.alaska.gov/nreg/nwatp/files/nwatpAviatationConditions.pdf#page=55"
+    ]
+  },
+  "place:0222140": {
+    "classification": "no_public_motor_route",
+    "finding": "The Army Corps of Engineers documents a boardwalk network and a forklift and loader at the fuel dock. There are no public driving roads in Elfin Cove.",
+    "sources": [
+      "https://www.poa.usace.army.mil/Portals/34/Elfin_Cove_Final_Draft_EAFONSI_404%28b%29%281%29_20220304.pdf#page=25"
+    ]
+  },
+  "gnis:1403243": {
+    "classification": "no_public_motor_route",
+    "finding": "The mapped road at Hawk Inlet serves the Greens Creek mine. Published public access for this road is non-motorized.",
+    "sources": [
+      "https://dnr.alaska.gov/mlw/mining/large-mines/greens-creek/",
+      "https://www.kfsk.org/2019/01/17/hunting-by-bike-banned-around-greens-creek-mine/"
+    ]
+  },
+  "gnis:1658566": {
+    "classification": "no_public_motor_route",
+    "finding": "Fort McDowell is on Angel Island. California State Parks limits motor vehicles to park operations and authorized visitor transport.",
+    "sources": [
+      "https://www.parks.ca.gov/pages/980/files/ai_hospital_final_entire_mnd.pdf#page=78",
+      "https://www.parks.ca.gov/?page_id=1313"
+    ]
+  },
+  "gnis:295294": {
+    "classification": "no_public_motor_route",
+    "finding": "NPS identifies Fort Jefferson on Garden Key as accessible by ferry, boat or seaplane. It has no automobile access.",
+    "sources": [
+      "https://www.nps.gov/drto/planyourvisit/directions.htm"
+    ]
+  },
+  "gnis:364195": {
+    "classification": "no_public_motor_route",
+    "finding": "Puʻuwai is on the privately owned island of Niʻihau. The state wildlife plan documents that public access requires the owners' permission.",
+    "sources": [
+      "https://dlnr.hawaii.gov/wildlife/files/2026/03/FINAL-2025-SWAP.pdf#page=124"
+    ]
+  },
+  "gnis:1022050": {
+    "classification": "no_public_motor_route",
+    "finding": "NPS identifies the historic Portsmouth settlement as accessible via passenger ferry. The seashore's separate permitted off-road vehicle areas do not establish a usable road journey in this settlement.",
+    "sources": [
+      "https://home.nps.gov/calo/planyourvisit/basicinfo.htm",
+      "https://www.nps.gov/calo/learn/management/upload/2025-FINAL-Version-Compedium.pdf"
+    ]
+  },
+  "gnis:1002761": {
+    "classification": "no_public_motor_route",
+    "finding": "NPS identifies the historic Portsmouth Village as accessible via passenger ferry. This separate GNIS record is retained alongside Portsmouth.",
+    "sources": [
+      "https://home.nps.gov/calo/planyourvisit/basicinfo.htm",
+      "https://home.nps.gov/calo/planyourvisit/visit-portsmouth.htm"
+    ]
+  },
+  "gnis:1397926": {
+    "classification": "documented_former_settlement",
+    "finding": "The Native Village of Afognak and the Alutiiq Museum identify this as the original village site depopulated by the 1964 tsunami. The nearby Aleneva locality remains a separate catalogue entry.",
+    "sources": [
+      "https://www.afognak.org/about-nva/our-story/",
+      "https://alutiiqmuseum.org/collection/Detail/word/81"
+    ]
+  },
+  "gnis:1405085": {
+    "classification": "insufficient_public_road_evidence",
+    "finding": "The candidate component is mapped as Winter Trail near the Johnson River. The extract does not establish a year-round public driving road around this GNIS coordinate.",
+    "sources": [
+      "https://dot.alaska.gov/atlas/ice-roads/"
+    ]
+  },
+  "place:0263170": {
+    "classification": "insufficient_public_road_evidence",
+    "finding": "The mapped component is within the Port Clarence Coast Guard Station airport site. The airport records do not establish a public motor road for these endpoints.",
+    "sources": [
+      "https://www.airnav.com/airport/PAPC"
+    ]
+  },
+  "place:0252720": {
+    "classification": "insufficient_public_road_evidence",
+    "finding": "The established village paths are boardwalks. A newer local road project has been reported, but the available mapping does not identify which sampled OSM residential vertices lie on a public year-round motor road.",
+    "sources": [
+      "https://www.akleg.gov/pdf/33/M/SCRA2024-02-201329.pdf#page=16",
+      "https://napaskiak.lksd.org/napaskiak",
+      "https://www.avcp.org/transportation-2/"
+    ]
+  },
+  "place:0258330": {
+    "classification": "insufficient_public_road_evidence",
+    "finding": "OSM labels Community Hall Road as residential, while the local adaptation plan describes travel via local paths, boats and seasonal river crossings. Ordinary public motor access on the sampled component needs confirmation.",
+    "sources": [
+      "https://nna-co.org/sites/default/files/2023-02/Middle-Kuskokwim-Adaptation-Plan.pdf#page=8"
+    ]
+  },
+  "place:0268230": {
+    "classification": "limited_public_road_evidence",
+    "finding": "The state distinguishes the gravel Barge Landing Access Road from the board-road network. Only vertices linked to the documented gravel road can be offered for ordinary car routing.",
+    "eligible_names": [
+      "Barge Landing Access Road",
+      "Barge Landing Access Rd",
+      "Barge Road"
+    ],
+    "sources": [
+      "https://dot.alaska.gov/nreg/selawik/",
+      "https://omb.alaska.gov/ombfiles/05_budget/Trans/Proposed/2005proj39080.pdf#page=1"
+    ]
+  },
+  "gnis:1413400": {
+    "classification": "no_public_motor_route",
+    "finding": "The State of Alaska permit requires withholding public use of the Kustatan Production Facility access road. The GNIS locality is a historical site without a verified public driving connection.",
+    "sources": [
+      "https://dec.alaska.gov/Applications/Air/airtoolsweb/Home/ViewAttachment/16744902/hRUYCrMRJEPwsrp2gfuf3w2#page=56",
+      "https://coastview.org/2026/12/01/kustatan-west-foreland/"
+    ]
+  },
+  "gnis:1403411": {
+    "classification": "insufficient_public_road_evidence",
+    "finding": "Alaska DNR identifies the Hogatza mining camp as private land. The mapped local roads do not establish public access across that property.",
+    "sources": [
+      "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=140462#page=28"
+    ]
+  },
+  "gnis:1407381": {
+    "classification": "insufficient_public_road_evidence",
+    "finding": "The landowner identifies Nyac as a mining district accessed primarily by chartered flight. The available source does not identify the mapped mining-camp streets as public passenger-car roads.",
+    "sources": [
+      "https://www.calistacorp.com/wp-content/uploads/2018/01/Lands_Report_Nyac_Prospectus.pdf#page=2",
+      "https://dec.alaska.gov/Applications/EH/SWIMS/ModFacility.aspx?siteId=3696"
+    ]
+  },
+  "town:3604535782": {
+    "classification": "municipal_boundary_recovery",
+    "finding": "The Census township reference is in Lake Ontario. Sackets Harbor and the Hounsfield town court are on the mainland within the same legal town. The supplementary choices are actual road vertices inside the Hounsfield polygon, searched around the Census village reference.",
+    "municipal_anchor": {
+      "geography_id": "place:3664408",
+      "name": "Sackets Harbor",
+      "latitude": 43.938252,
+      "longitude": -76.112906
+    },
+    "sources": [
+      "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html",
+      "https://www.jeffersoncountyny.gov/media/Real%20Property/Assessment%20%26%20Tax%20Rolls/5a%29%20Town%20and%20County%20Tax%20Rolls%202025/2025%20Hounsfield%20Tax%20Roll.pdf#page=17",
+      "https://www.jeffersoncountyny.gov/departments/DistrictAttorney/jefferson-county-courts-contact-information"
+    ]
+  },
+  "gnis:1416083": {
+    "classification": "documented_former_settlement",
+    "finding": "The catalogue retains the former Attu settlement in the Alaska Maritime National Wildlife Refuge, where public visits are ordinarily boat-based. The scoped extracts do not establish a public driving road at the historical village site.",
+    "sources": [
+      "https://www.fws.gov/locations/alaska-maritime-national-wildlife-refuge"
+    ]
+  },
+  "gnis:1021291": {
+    "classification": "no_public_motor_route",
+    "finding": "USFS directs visitors to park at the closed forest road gate and hike to the remains of the former Nolichucky Gorge community.",
+    "sources": [
+      "https://www.fs.usda.gov/media/241197#page=29"
+    ]
+  },
+  "gnis:1378170": {
+    "classification": "insufficient_public_road_evidence",
+    "finding": "A named-place reference and the existing automatic option are retained. Two dropdown journeys using the three supplementary Census S1400 vertices were rejected because OSRM could not snap to an accessible driving road within the permitted distance. These supplementary vertices were withdrawn.",
+    "sources": [
+      "live-journeys.json"
+    ]
+  },
+  "gnis:252881": {
+    "classification": "public_high_clearance_road_provider_gap",
+    "finding": "BLM documents southern access to the truck trail and a closure on the northern approach. Two browser requests using the nearby OSM way vertices failed the ordinary-car OSRM road-snap limit. The trial choices were withdrawn pending provider coverage for these roads.",
+    "sources": [
+      "https://www.blm.gov/press-release/blms-minnewawa-truck-trail-north-access-closed-indefinitely",
+      "live-journeys.json"
+    ]
+  },
+  "gnis:2833183": {
+    "classification": "designated_public_approach",
+    "finding": "The historic GNIS locality is the working preserve, with motor vehicles limited to designated roads. The Forest Service map marks the entrance from SR 31 to the Ecotour public parking as open. The initial OSRM trial used interior ranch roads; only the mapped public approach is eligible.",
+    "documented_approach": {
+      "name": "Ecotour access road",
+      "osm_way": "w523499690/",
+      "bounds": [
+        -81.7596197,
+        26.8569,
+        -81.720396,
+        26.8582
+      ],
+      "anchor": [
+        -81.720396,
+        26.8576557
+      ]
+    },
+    "sources": [
+      "https://ccmedia.fdacs.gov/content/download/63868/file/Babcock_Ranch_entire_forest.pdf",
+      "https://flrules.elaws.us/fac/68a-15.006",
+      "https://myfwc.com/recreation/cooperative/babcock-ranch-preserve/recreation/"
+    ]
+  }
+}

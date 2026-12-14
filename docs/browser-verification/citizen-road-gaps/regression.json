@@ -1,0 +1,13 @@
+{
+  "regression_tests_passed": 129,
+  "baseline_tests_retained": 126,
+  "focused_regression_tests": 3,
+  "regression_tests_failed": 0,
+  "regression_warnings": 1,
+  "verified_model_artifacts": 127,
+  "model_parity_cases": 30000,
+  "model_max_absolute_probability_difference": 0.0,
+  "model_manifest_sha256": "543050ab42f5809cdb61b464dd18e8aacc3addd50c82efd1a70d543f3d61b837",
+  "frozen_history_sha256": "85be21c200e885791e97158537c1a7bfbcec7121e0afbe612c6024ecd5e25d58",
+  "fresh_docker_tls_evidence_reused": true
+}

@@ -143,7 +143,8 @@ def historical_points(db, city, choice_id=None):
 
 
 ROAD_SOURCE = "US Census Bureau 2025 TIGER/Line roads"
-ROAD_FIELDS = "LOWER(HEX(p.id)) AS id,p.road_name,p.latitude,p.longitude,p.source_file,p.source_feature"
+OSM_ROAD_SOURCE = "OpenStreetMap contributors (ODbL)"
+ROAD_FIELDS = "LOWER(HEX(p.id)) AS id,p.road_name,p.latitude,p.longitude,p.source_file,p.source_feature,p.source_name"
 
 
 def road_choices(db, city, choice_id=None):
@@ -165,9 +166,9 @@ def road_choices(db, city, choice_id=None):
             continue
         name = row["road_name"] or "Unnamed road"
         lat, lon = row["latitude"], row["longitude"]
-        kind = "Road point near town" if row["nearby"] else "Mapped road point"
+        kind = "Nearby mapped road point" if row["nearby"] else "Mapped road point"
         label = f"{name} · {kind} ({lat:.6f}, {lon:.6f})"
-        result.append(source_choice(city, "road:" + row["id"], name, label, lat, lon, ROAD_SOURCE,
+        result.append(source_choice(city, "road:" + row["id"], name, label, lat, lon, row["source_name"],
                                     f'{row["source_file"]}:{row["source_feature"]}'))
     return result
 
