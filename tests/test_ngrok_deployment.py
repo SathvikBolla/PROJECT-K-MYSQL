@@ -7,7 +7,7 @@ import pytest
 from backend.config import Settings
 from backend.main import create_app
 from backend.security.write_policy import WritePolicy
-from scripts.serve_local import require_read_only
+from scripts.serve_local import require_limited_writer, require_read_only
 from scripts.serve_ngrok import PRIVATE_PATHS, WRITES
 
 
@@ -28,7 +28,7 @@ def test_public_tunnel_scope_and_compression():
         basemap = client.get("/assets/government-basemap.json")
         assert basemap.headers["content-encoding"] == "gzip"
         assert basemap.json()["layers"] and basemap.json()["source"]
-    with pytest.raises(ValueError, match="read-only profile"):
+    with pytest.raises(ValueError, match="read-only public tunnel"):
         create_app(replace(public, ml_enabled=True), public_tunnel=True)
 
 
@@ -59,3 +59,28 @@ def test_public_grants_reject_write_permissions_and_roles():
     db.role = "`unexpected_role`@`%`"
     with pytest.raises(SystemExit, match="roles"):
         require_read_only(db, "project_k_mysql")
+
+
+def test_editor_writer_grants_are_limited_to_the_demo_schema():
+    class Grants:
+        def __init__(self, grants):
+            self.grants = grants
+
+        def execute(self, _):
+            pass
+
+        def fetchone(self):
+            return {"active_roles": "NONE"}
+
+        def fetchall(self):
+            return [{"grant": item} for item in self.grants]
+
+    allowed = ["GRANT USAGE ON *.* TO 'writer'@'%'",
+               "GRANT SELECT, INSERT, UPDATE (`description`) ON `project_k_mysql_demo`.`accidents` TO 'writer'@'%'",
+               "GRANT INSERT ON `project_k_mysql_demo`.`audit_logs` TO 'writer'@'%'"]
+    require_limited_writer(Grants(allowed), "project_k_mysql_demo")
+    for forbidden in ("GRANT DELETE ON `project_k_mysql_demo`.`accidents` TO 'writer'@'%'",
+                      "GRANT SELECT ON `project_k_mysql`.`accidents` TO 'writer'@'%'",
+                      "GRANT SELECT ON *.* TO 'writer'@'%'"):
+        with pytest.raises(SystemExit, match="outside|unsupported"):
+            require_limited_writer(Grants([*allowed, forbidden]), "project_k_mysql_demo")

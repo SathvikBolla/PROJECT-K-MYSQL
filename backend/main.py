@@ -11,6 +11,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.gzip import GZipMiddleware
 
 from backend.api.citizen import CitizenService, RouteBodyLimit, router as citizen_router
+from backend.api.editor import router as editor_router
 from backend.api.government import router
 from backend.api.ml import router as ml_router
 from backend.api.online_routing import OnlineRouting, router as online_router
@@ -19,6 +20,7 @@ from backend.database.connection import transaction
 from backend.government.analytics import SpatialCache
 from backend.ml.service import InferenceService
 from backend.security.write_policy import SAFE_METHODS
+from backend.security.editor_auth import EditorSessions
 
 LOGGER = logging.getLogger("project_k")
 FRONTEND = ROOT / "frontend"
@@ -31,13 +33,21 @@ class ServiceStatus(BaseModel):
 
 def create_app(settings=None, *, public_tunnel=False):
     settings = settings or Settings.from_env()
-    if public_tunnel and (settings.write_policy.mode != "disabled" or settings.ml_enabled
+    if public_tunnel and settings.write_policy.mode == "disabled" and (settings.ml_enabled
                           or settings.writer_username or settings.writer_password):
-        raise ValueError("The public tunnel requires a read-only profile with inference disabled")
+        raise ValueError("The read-only public tunnel cannot carry writer credentials or inference")
+    if public_tunnel and settings.write_policy.mode not in {"disabled", "editor-session"}:
+        raise ValueError("The public tunnel requires disabled writes or authenticated editor sessions")
+    if settings.write_policy.mode == "editor-session" and (
+            not public_tunnel or not settings.editor_password_hash or not settings.writer_username
+            or not settings.writer_password or not settings.ml_enabled or not settings.ml_artifacts):
+        raise ValueError("The editor tunnel requires a complete protected demo profile")
     app = FastAPI(title="Project K", version="1.0.0",
                   docs_url=None if settings.production or public_tunnel else "/docs",
                   redoc_url=None, openapi_url=None if public_tunnel else API + "/openapi.json")
     app.state.settings = settings
+    app.state.editor_auth = (EditorSessions(settings.editor_password_hash, settings.write_policy.origin)
+                             if settings.write_policy.mode == "editor-session" else None)
     app.state.citizen = CitizenService(settings)
     app.state.online = OnlineRouting(settings.providers)
     app.state.government = SpatialCache()
@@ -49,6 +59,7 @@ def create_app(settings=None, *, public_tunnel=False):
     app.include_router(citizen_router, prefix=API)
     app.include_router(ml_router, prefix=API)
     app.include_router(online_router, prefix=API)
+    app.include_router(editor_router, prefix=API)
     app.mount("/vendor", StaticFiles(directory=FRONTEND / "vendor"), name="vendor")
     app.mount("/css", StaticFiles(directory=FRONTEND / "css"), name="styles")
     app.mount("/js", StaticFiles(directory=FRONTEND / "js"), name="scripts")
@@ -60,7 +71,7 @@ def create_app(settings=None, *, public_tunnel=False):
         model_api = request.url.path.startswith(API + "/ml/")
         if request.url.path.rstrip("/") == API + "/ml/predict" and request.method == "POST" and settings.write_policy.actor(request) is None:
             response = error(request, 403, "prediction_forbidden",
-                             "Model prediction requires an authorized local demo or trusted private network")
+                             "Model prediction requires authorized editor or trusted demonstration access")
         elif government_api and request.method not in SAFE_METHODS:
             actor = settings.write_policy.actor(request)
             if actor is None:
@@ -82,7 +93,7 @@ def create_app(settings=None, *, public_tunnel=False):
             response.headers["Content-Security-Policy"] = policy
         if request.url.path in {"/", "/citizen", "/government"} or request.url.path.startswith(("/js/", "/css/")):
             response.headers["Cache-Control"] = "no-cache"
-        if government_api or model_api or request.url.path.startswith((API + "/routes/", API + "/catalog/", API + "/routing/")):
+        if government_api or model_api or request.url.path.startswith((API + "/editor/", API + "/routes/", API + "/catalog/", API + "/routing/")):
             response.headers["Cache-Control"] = "no-store"
         if settings.production or public_tunnel:
             response.headers["Strict-Transport-Security"] = "max-age=31536000"

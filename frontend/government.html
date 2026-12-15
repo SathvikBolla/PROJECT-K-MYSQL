@@ -21,6 +21,15 @@
       <div><h1>Government Portal</h1><p>Review recorded accidents and manage the shared dataset.</p></div>
       <p id="revision" role="status"></p>
     </div>
+    <section id="editor-access" class="panel editor-access" aria-label="Government editor access" hidden>
+      <form id="editor-login">
+        <label for="editor-password">Editor password</label>
+        <input id="editor-password" type="password" autocomplete="current-password" maxlength="128" required>
+        <button class="action secondary" type="submit">Enable editing</button>
+      </form>
+      <button id="editor-logout" class="action secondary" type="button" hidden>Log out of editor mode</button>
+      <p id="editor-session-status" role="status" class="quiet">Checking editor access…</p>
+    </section>
     <nav class="gov-nav" aria-label="Government sections">
       <a href="#spatial">Historical Spatial Dashboard</a><a href="#severity-analysis">Severity Analysis</a>
       <a href="#dataset">Dataset Management</a>

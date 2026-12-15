@@ -27,6 +27,7 @@ def test_public_route_contract_and_mysql_write_denial():
         root = "/api/v1/government"
         assert operations == {("POST", "/api/v1/routes/compare"), ("POST", "/api/v1/routing/compare"),
                               ("POST", "/api/v1/routing/journey"),
+                              ("POST", "/api/v1/editor/login"), ("POST", "/api/v1/editor/logout"),
                               ("POST", "/api/v1/ml/predict"),
                               ("POST", root + "/accidents"), ("DELETE", root + "/accidents/{key}"),
                               ("PUT", root + "/accidents/{key}"), ("PATCH", root + "/accidents/{key}"),
@@ -34,7 +35,8 @@ def test_public_route_contract_and_mysql_write_denial():
                               ("DELETE", root + "/locations/{key}")}
         assert not schema.get("components", {}).get("securitySchemes")
         for method, path in operations - {("POST", "/api/v1/routes/compare"), ("POST", "/api/v1/routing/compare"),
-                                         ("POST", "/api/v1/routing/journey")}:
+                                         ("POST", "/api/v1/routing/journey"),
+                                         ("POST", "/api/v1/editor/login"), ("POST", "/api/v1/editor/logout")}:
             url = path.replace("{key}", "1")
             for endpoint in (url, url + "/"):
                 assert client.request(method, endpoint, json={},

@@ -1,6 +1,12 @@
 [hidden] { display: none !important; }
 .government { width: min(100% - 3rem, 79rem); }
 .gov-heading { display:flex; align-items:end; justify-content:space-between; gap:1rem; padding:1.55rem 0 .65rem; }
+.editor-access { padding:.7rem 1rem; margin:.35rem 0 .7rem; }
+.editor-access form { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem; }
+.editor-access label { display:flex; flex-direction:column; gap:.2rem; }
+.editor-access input { width:min(18rem,100%); }
+.editor-access p { margin:.4rem 0 0; }
+.editor-access [hidden] { display:none; }
 .gov-heading h1 { max-width:none; font-size:clamp(2.2rem,4vw,3.35rem); }
 .gov-heading p,.quiet { color:var(--muted); font-size:.88rem; }
 .gov-heading p { margin-top:.55rem; }
@@ -73,18 +79,19 @@ dialog::backdrop { background:#15324576; }
 #record-detail dd { margin:0; overflow-wrap:anywhere; }
 @media (min-width: 1000px) {
   .government { display:grid; grid-template-columns:minmax(0, 1fr) minmax(15rem, 23%); column-gap:1rem; }
-  .gov-heading, .gov-nav, #spatial, #dataset { grid-column:1 / -1; }
+  .gov-heading, .editor-access, .gov-nav, #spatial, #dataset { grid-column:1 / -1; }
   .gov-heading { grid-row:1; }
-  .gov-nav { grid-row:2; }
-  #spatial { display:grid; grid-template:subgrid / subgrid; grid-row:3 / 8; }
+  .editor-access { grid-row:2; }
+  .gov-nav { grid-row:3; }
+  #spatial { display:grid; grid-template:subgrid / subgrid; grid-row:4 / 9; }
   #spatial > * { grid-column:1 / -1; }
   #spatial .gov-map-panel { grid-column:1; grid-row:5; }
-  #severity-analysis { grid-column:2; grid-row:7; align-self:start; margin-top:0; }
+  #severity-analysis { grid-column:2; grid-row:8; align-self:start; margin-top:0; }
   #severity-analysis .chart-panel, .gov-distribution { justify-content:center; }
   #severity-analysis .chart-panel { gap:.7rem; }
   #severity-analysis .gov-distribution { flex-direction:column; }
   #severity-analysis .gov-distribution > svg { width:min(100%, 11rem); }
-  #dataset { grid-row:8; }
+  #dataset { grid-row:9; }
 }
 @media(max-width:680px) {
   .government { width:calc(100% - 2rem); }
@@ -108,3 +115,4 @@ dialog::backdrop { background:#15324576; }
 @media (max-width:500px) {
   .editor-grid .occurrence-field { grid-column:1 / -1; }
 }
+.editor-access[hidden] { display: none; }

@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
 from backend.config import ROOT
+from scripts.editor_secrets import load_editor_config, load_editor_password
 
 LOCAL = "http://127.0.0.1:8018"
 AGENT = "http://127.0.0.1:4040/api/tunnels"
@@ -37,10 +38,24 @@ def http(url, *, post=False):
         return response.status, body
 
 
+def json_request(path, *, method="GET", body=None, headers=None):
+    values = {"Content-Type": "application/json", **(headers or {})}
+    request = Request(LOCAL + path, data=json.dumps(body).encode() if body is not None else None,
+                      headers=values, method=method)
+    try:
+        response = OPENER.open(request, timeout=60)
+    except HTTPError as error:
+        response = error
+    with response:
+        payload = json.load(response) if response.headers.get_content_type() == "application/json" else None
+        return response.status, payload, response.headers
+
+
 def check_public():
     status, capability = http(LOCAL + "/api/v1/government/write-capability")
-    if status != 200 or capability != {"enabled": False, "mode": "disabled"}:
-        raise RuntimeError("The public Government profile is not read-only.")
+    if status != 200 or capability not in ({"enabled": False, "mode": "disabled"},
+                                            {"enabled": False, "mode": "editor-session"}):
+        raise RuntimeError("Anonymous Government writes must be disabled.")
     for path in PRIVATE_PATHS:
         if http(LOCAL + path)[0] != 404:
             raise RuntimeError(f"Public preflight unexpectedly exposes {path}.")
@@ -48,6 +63,41 @@ def check_public():
         status, body = http(LOCAL + path, post=True)
         if status != 403 or not body or body.get("code") != code:
             raise RuntimeError(f"Public preflight did not reject {path}.")
+    if capability["mode"] == "editor-session":
+        config = load_editor_config()
+        origin = config["origin"]
+        status, session, headers = json_request("/api/v1/editor/login", method="POST",
+            body={"password": load_editor_password()}, headers={"Origin": origin})
+        if status != 200 or not session or not session.get("authenticated"):
+            raise RuntimeError("The configured editor password did not establish a session.")
+        cookie = headers.get("Set-Cookie", "").split(";", 1)[0]
+        if not cookie.startswith("__Host-project-k-editor=") or not session.get("csrf_token"):
+            raise RuntimeError("The editor session cookie or CSRF token is missing.")
+        status, allowed, _ = json_request("/api/v1/government/write-capability",
+                                           headers={"Cookie": cookie})
+        if status != 200 or allowed != {"enabled": True, "mode": "editor-session"}:
+            raise RuntimeError("Authenticated Government editing is unavailable.")
+        edit_headers = {"Cookie": cookie, "Origin": origin, "X-CSRF-Token": session["csrf_token"]}
+        for path in ("/api/v1/government/accidents", "/api/v1/government/locations",
+                     "/api/v1/ml/predict"):
+            status, body, _ = json_request(path, method="POST", body={}, headers=edit_headers)
+            if status != 422 or not body or body.get("code") != "invalid_request":
+                raise RuntimeError(f"Authenticated request did not reach validation: {path}.")
+        status, _, _ = json_request("/api/v1/government/accidents", method="POST", body={},
+                                    headers={"Cookie": cookie, "Origin": origin})
+        if status != 403:
+            raise RuntimeError("An editor write without CSRF protection was not denied.")
+        status, model, _ = json_request("/api/v1/ml/model", headers={"Cookie": cookie})
+        if status != 200 or not model or not model.get("prediction_ready"):
+            raise RuntimeError("Authenticated model prediction is unavailable.")
+        status, _, _ = json_request("/api/v1/editor/logout", method="POST", body={},
+                                    headers={"Cookie": cookie, "Origin": origin,
+                                             "X-CSRF-Token": session["csrf_token"]})
+        if status != 200:
+            raise RuntimeError("Editor logout preflight failed.")
+        status, after, _ = json_request("/api/v1/government/write-capability", headers={"Cookie": cookie})
+        if status != 200 or after != {"enabled": False, "mode": "editor-session"}:
+            raise RuntimeError("Editor session remained active after logout.")
 
 
 def public_url():
@@ -115,12 +165,14 @@ def main():
             raise RuntimeError("An ngrok agent is already running. Stop it before starting the Project K tunnel.")
         subprocess.run(("docker", "compose", "up", "-d", "--no-build", "--no-recreate", "--pull", "never", "mysql"),
                        cwd=ROOT, check=True)
-        with running(sys.executable, "-m", "scripts.serve_local", "public", "--public-tunnel") as app:
+        with running(sys.executable, "-m", "scripts.serve_local", "editor", "--public-tunnel") as app:
             wait_for(app, lambda: http(LOCAL + "/api/v1/ready")[0] == 200, "Port 8018 failed the MySQL startup checks.")
             check_public()
-            print("Public profile passed security preflight.", flush=True)
+            print("Authenticated editor profile passed security preflight.", flush=True)
             with running("ngrok", "http", "8018", "--inspect=false", quiet=True) as agent:
                 url = wait_for(agent, public_url, "ngrok startup failed. Check the Free account and private authtoken setup.")
+                if url != load_editor_config()["origin"]:
+                    raise RuntimeError("The assigned ngrok URL differs from the configured editor HTTPS origin.")
                 print(f"Project K is online at {url}\nPress Ctrl+C to stop the tunnel and public app.", flush=True)
                 while app.poll() is None and agent.poll() is None:
                     sleep(1)

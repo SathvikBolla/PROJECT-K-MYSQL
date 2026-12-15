@@ -1,0 +1,55 @@
+{
+  "origin": "https://uniformly-bakeshop-handbag.ngrok-free.dev",
+  "viewport_results": [
+    {
+      "viewport": "desktop",
+      "size": [
+        1440,
+        900
+      ],
+      "citizen_route_provider": "osrm",
+      "route_count": 1,
+      "historical_total_first_route": 1,
+      "government_heatmaps": [
+        "density",
+        "severity",
+        "combined"
+      ],
+      "editor_controls": [
+        "View",
+        "Add Accident",
+        "Edit",
+        "Delete",
+        "Add Location",
+        "Deactivate"
+      ],
+      "logout_hides_controls": true,
+      "page_errors": []
+    },
+    {
+      "viewport": "mobile",
+      "size": [
+        390,
+        844
+      ],
+      "citizen_route_provider": "osrm",
+      "route_count": 1,
+      "historical_total_first_route": 1,
+      "government_heatmaps": [
+        "density",
+        "severity",
+        "combined"
+      ],
+      "editor_controls": [
+        "View",
+        "Add Accident",
+        "Edit",
+        "Delete",
+        "Add Location",
+        "Deactivate"
+      ],
+      "logout_hides_controls": true,
+      "page_errors": []
+    }
+  ]
+}

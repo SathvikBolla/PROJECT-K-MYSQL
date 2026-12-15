@@ -21,7 +21,7 @@ class WritePolicy:
     def configure(cls, mode, origin, network_list, *, production):
         if mode == "disabled":
             return cls()
-        if mode not in {"local-demo", "private-network"}:
+        if mode not in {"local-demo", "private-network", "editor-session"}:
             raise ValueError("Unsupported PK_WRITE_MODE")
         url = urlsplit(origin)
         try:
@@ -37,6 +37,10 @@ class WritePolicy:
             if production or host not in {"localhost", "127.0.0.1", "::1"} or network_list:
                 raise ValueError("Local-demo writes require a non-production loopback origin")
             return cls(mode, origin)
+        if mode == "editor-session":
+            if url.scheme != "https" or network_list:
+                raise ValueError("Editor sessions require an HTTPS origin without trusted network shortcuts")
+            return cls(mode, origin)
         networks = tuple(ip_network(cidr.strip()) for cidr in network_list.split(",") if cidr.strip())
         if (url.scheme != "https" or not networks
                 or any(not any(net.version == parent.version and net.subnet_of(parent)
@@ -45,6 +49,11 @@ class WritePolicy:
         return cls(mode, origin, networks)
 
     def actor(self, request, *, capability=False) -> Optional[ChangeActor]:
+        if self.mode == "editor-session":
+            editor = getattr(request.app.state, "editor_auth", None)
+            if editor is not None and editor.current(request, csrf=not capability) is not None:
+                return ChangeActor.AUTHENTICATED_EDITOR
+            return None
         origins = request.headers.getlist("origin")
         if capability and not origins and request.headers.get("sec-fetch-site") != "cross-site":
             origins = [f"{request.url.scheme}://{request.url.netloc}"]

@@ -57,10 +57,11 @@ def test_populated_map_and_read_only(demo_settings, tmp_path, width, height):
         try:
             assert page.goto(root + "/government").ok
             expect(page.get_by_role("heading", level=1)).to_have_text("Government Portal")
-            assert page.locator("main > section").count() == 3
-            assert page.locator('input[type="password"]').count() == 0
+            assert page.locator("main > section.gov-section").count() == 3
+            expect(page.locator("#editor-access")).to_be_hidden()
+            assert page.locator('input[type="password"]:visible').count() == 0
             expect(page.locator("#add-record")).to_be_hidden()
-            expect(page.locator("#write-status")).to_contain_text("Read-only deployment")
+            expect(page.locator("#write-status")).to_contain_text("Viewing is public")
             data = dashboard(page, "Florida", "Miami")
             assert data["total"] > 0
             expect(page.locator("#summary-total")).to_have_text(f"{data['total']:,}")

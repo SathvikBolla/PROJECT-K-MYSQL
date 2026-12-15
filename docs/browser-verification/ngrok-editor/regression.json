@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-15",
+  "suite": "python -m pytest -q --tb=short",
+  "environment": "existing local MySQL, cached Chromium, verified Phase 4 artifact directory",
+  "passed": 135,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 1,
+  "warning": "Starlette TestClient uses a deprecated AnyIO portal alias",
+  "duration_seconds": 99.96,
+  "separate_live_https_verification": "live-api.json",
+  "desktop_mobile_browser_verification": "browser.json"
+}

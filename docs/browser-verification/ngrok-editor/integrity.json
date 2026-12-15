@@ -1,0 +1,34 @@
+{
+  "schemas": [
+    {
+      "schema": "project_k_mysql",
+      "original_historical_rows": 200000,
+      "original_severity_counts": {
+        "S1": 132253,
+        "S2": 37480,
+        "S3": 30267
+      },
+      "selectable_localities": 183488,
+      "materialized_road_points": 3152405,
+      "road_graphs": 3,
+      "frozen_lookup_rows": 699918,
+      "states_and_dc": 51,
+      "active_government_accidents": 0
+    },
+    {
+      "schema": "project_k_mysql_demo",
+      "original_historical_rows": 200000,
+      "original_severity_counts": {
+        "S1": 132253,
+        "S2": 37480,
+        "S3": 30267
+      },
+      "selectable_localities": 183488,
+      "materialized_road_points": 3152405,
+      "road_graphs": 3,
+      "frozen_lookup_rows": 699918,
+      "states_and_dc": 51,
+      "active_government_accidents": 0
+    }
+  ]
+}

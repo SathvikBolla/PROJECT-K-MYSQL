@@ -7,6 +7,7 @@ class ChangeActor(str, Enum):
     SYSTEM = "system"
     ANONYMOUS_LOCAL_DEMO = "anonymous_local_demo"
     ANONYMOUS_PRIVATE_NETWORK = "anonymous_private_network"
+    AUTHENTICATED_EDITOR = "authenticated_editor"
 
 
 def add_revision(db, operation, *, source_name=None, version=None, digest=None):

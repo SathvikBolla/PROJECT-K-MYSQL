@@ -54,17 +54,24 @@ export function setupManagement(onChanged, recheckRevision) {
       save("PATCH", {...edited, expected_version: openItem.version});
     }
   };
-  api("/government/write-capability").then(data => {
-    writable = data.enabled;
-    $("write-status").textContent = writable ? `Writes enabled · ${data.mode} · anonymous actor` :
-      "Read-only deployment. Writes require an enabled local demo or trusted private network.";
+  async function refreshCapability() {
+    try {
+      const data = await api("/government/write-capability");
+      writable = data.enabled;
+      $("write-status").textContent = writable ?
+        data.mode === "editor-session" ? "Editor access enabled · authenticated session" :
+          `Writes enabled · ${data.mode} · anonymous actor` :
+        "Viewing is public. Sign in as an editor to change records or request predictions.";
+    } catch (error) {
+      writable = false;
+      $("write-status").textContent = "Editing unavailable. " + error.message;
+    }
+    if (!writable && dialog.open) { dialogRequest?.abort(); dialog.close(); }
     setWriteButton();
-    loadRows();
-  }).catch(error => {
-    $("write-status").textContent = "Read-only. " + error.message;
-    loadRows();
-  });
-  return () => loadRows();
+    await loadRows();
+  }
+  refreshCapability();
+  return {refresh: () => loadRows(), refreshCapability};
 }
 
 function setWriteButton() {

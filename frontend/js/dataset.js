@@ -1,9 +1,18 @@
 const onNgrokFree = /\.ngrok-free\.(app|dev)$/i.test(window.location.hostname);
+let editorCsrf = null;
+
+export function setEditorCsrf(value) {
+  editorCsrf = value || null;
+}
 
 export async function api(path, options = {}) {
   let response;
   try {
-    const request = {credentials: "omit", ...options};
+    const request = {credentials: "same-origin", ...options};
+    if (editorCsrf && !["GET", "HEAD", "OPTIONS"].includes((request.method || "GET").toUpperCase())) {
+      request.headers = new Headers(request.headers);
+      request.headers.set("X-CSRF-Token", editorCsrf);
+    }
     if (onNgrokFree) {
       request.headers = new Headers(request.headers);
       request.headers.set("ngrok-skip-browser-warning", "1");

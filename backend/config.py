@@ -26,6 +26,7 @@ class Settings:
     ml_enabled: bool = False
     ml_artifacts: str = ""
     providers: ProviderConfig = field(default_factory=ProviderConfig)
+    editor_password_hash: str = field(default="", repr=False)
 
     @classmethod
     def from_env(cls):

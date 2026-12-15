@@ -8,11 +8,21 @@ All routes below use the `/api/v1` prefix. JSON errors use `{code, message, requ
 | --- | --- | --- |
 | GET `/health` | Public | `{status: "ok"}` |
 | GET `/ready` | Public | `{status: "ready"}` when the migration ledger is available and current |
-| GET `/openapi.json` | Public | Live OpenAPI document |
+| GET `/openapi.json` | Local development only | Live OpenAPI document; hidden on the ngrok tunnel |
 | GET `/government/dataset-revision` | Public | `{revision: number or null}` |
 | GET `/government/audit-status` | Public aggregate status | `{latest_entry: number or null}` |
 
-`/docs` provides Swagger UI in development. Government mutation requests are denied with `dataset_writes_disabled` by default. [Deployment policy](GOVERNMENT_WRITE_POLICY.md)
+`/docs` provides Swagger UI in development; the ngrok tunnel hides Swagger and OpenAPI. Government mutation requests are denied with `dataset_writes_disabled` by default. [Deployment policy](GOVERNMENT_WRITE_POLICY.md)
+
+## Public editor session on ngrok
+
+| Method and path | Request | Result |
+| --- | --- | --- |
+| GET `/editor/session` | Same-origin session cookie if present | `{available, authenticated, csrf_token, expires_at}`; token and expiry are null without a live session, and `available` is false outside the editor profile |
+| POST `/editor/login` | JSON `{password}` with exact configured HTTPS `Origin` | HTTP 200, session status, and a `Secure`, `HttpOnly`, `SameSite=Strict` host-only cookie |
+| POST `/editor/logout` | Live cookie, exact `Origin`, and `X-CSRF-Token` | HTTP 200, clears server session and cookie |
+
+The password stays in a user-owned private file outside Git. Sessions expire one hour after sign-in, remain in one worker's memory, and are removed on logout or server restart. Eight failed attempts within five minutes pause sign-in. Authenticated Government writes and `POST /ml/predict` require the session cookie, exact HTTPS Origin and matching `X-CSRF-Token`; anonymous and cross-origin attempts return HTTP 403. The frontend sends the CSRF token only in memory. `GET /government/write-capability` reflects the current session. Public reads need no editor session.
 
 ## Citizen Portal
 
@@ -35,7 +45,7 @@ Compare accepts an ISO local time or an ISO offset timestamp. JSON uses longitud
 | --- | --- | --- |
 | GET `/government/severity` | State, city ID or unassigned, date range, severity, origin and optional revision | Exact filtered total, per-class counts/percentages, unassigned total, bounding box and revision |
 | GET `/government/spatial` | Same filters, south/west/north/east and zoom 3–19 | Projected aggregate cells, true viewport count, represented count, grid level, coverage and revision |
-| GET `/government/write-capability` | Request origin and peer context | `{enabled, mode}` |
+| GET `/government/write-capability` | Current session or local/private peer policy | `{enabled, mode}` |
 | GET `/government/accidents` | Same filters, search, sort, limit and offset | Active accident page and next offset |
 | GET `/government/accidents/{id}` | Stable numeric ID | Active record, recorded and original severity, provenance and version |
 | POST `/government/accidents` | Accident fields, create request UUID and optional source reference | HTTP 201, committed revision, item and replay indicator |
@@ -46,7 +56,7 @@ Compare accepts an ISO local time or an ISO offset timestamp. JSON uses longitud
 | POST `/government/locations` | State, city ID, name, coordinates and create request UUID | HTTP 201, committed revision, item and replay indicator |
 | PATCH, DELETE `/government/locations/{id}` | Partial editable fields or deactivation, plus `expected_version` | Updated or inactive location and revision |
 
-Government GET endpoints are public. Writes require an enabled policy, authorized direct peer, exact Origin and separate database credentials. JSON bodies are bounded to 16 KiB. List pages allow 1–100 items and offsets up to 200,000. Search accepts a literal substring up to 100 characters. Sort values are `newest`, `oldest` or `date`, with a stable ID tie-break. Geography filters use exact state/city pairs, and `start` and `end` are inclusive ISO dates. `unassigned=true` requires a state and is mutually exclusive with `city_id`.
+Government GET endpoints are public. Writes require an enabled policy and separate database credentials. The ngrok editor policy requires a live session, exact HTTPS Origin and CSRF token; the other enabled profiles use their documented peer rules. JSON bodies are bounded to 16 KiB. List pages allow 1–100 items and offsets up to 200,000. Search accepts a literal substring up to 100 characters. Sort values are `newest`, `oldest` or `date`, with a stable ID tie-break. Geography filters use exact state/city pairs, and `start` and `end` are inclusive ISO dates. `unassigned=true` requires a state and is mutually exclusive with `city_id`.
 
 Invalid versions, stale revisions and reuse of a create UUID with different data return HTTP 409. Inactive or missing records return 404. Unsupported payloads return 422 and large payloads return 413. Dataset mutations and mutable reads use `Cache-Control: no-store`. The public audit endpoint returns aggregate status. See [Write policy](GOVERNMENT_WRITE_POLICY.md).
 
@@ -55,9 +65,9 @@ Invalid versions, stale revisions and reuse of a create UUID with different data
 | Method and path | Access | Result |
 | --- | --- | --- |
 | GET `/ml/model` | Public, read-only | `ModelStatus` contains pinned identity, separate readiness and verification status, required inputs, class order and severity mapping. |
-| POST `/ml/predict` | Explicit local demo or trusted private origin and direct peer | `ModelPrediction` contains the input source, model identity, recorded severity when known, distinct predicted labels, three raw probabilities and weighted scores in the pinned class order, cluster and limitations. |
+| POST `/ml/predict` | Authenticated ngrok editor, local demo or trusted private peer | `ModelPrediction` contains the input source, model identity, recorded severity when known, distinct predicted labels, three raw probabilities and weighted scores in the pinned class order, cluster and limitations. |
 
-Prediction is limited to one active request per worker, 32 requests per ten seconds per enabled worker, and 8 KiB per body. HTTP 403 indicates the network or exact Origin boundary denied access, 422 indicates invalid or insufficient inputs, 429 indicates an active prediction, and 503 indicates unverified or unavailable model resources. Responses use `no-store`. Model status may initialize the optional resource on an eligible request. Prediction does not mutate the dataset, audit records or revision. [Input schema](ML_INPUT_SCHEMA.md)
+Prediction is limited to one active request per worker, 32 requests per ten seconds per enabled worker, and 8 KiB per body. HTTP 403 indicates that the applicable session or local/private boundary denied access, 422 indicates invalid or insufficient inputs, 429 indicates an active prediction, and 503 indicates unverified or unavailable model resources. Responses use `no-store`. Model status may initialize the optional resource on an eligible request. Prediction does not mutate the dataset, audit records or revision. [Input schema](ML_INPUT_SCHEMA.md)
 
 See [targeted verification](TARGETED_CORRECTION_VERIFICATION.md) for the generated-schema checks, deliberate malformed-response tests and protected Swagger evidence.
 

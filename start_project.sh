@@ -76,9 +76,9 @@ for _ in {1..40}; do
 done
 [[ "$mysql_ready" == 1 ]] || project_die "MySQL did not answer a read-only readiness query."
 
-printf 'Starting read-only FastAPI on 127.0.0.1:8018...\n'
+printf 'Starting authenticated editor FastAPI on 127.0.0.1:8018...\n'
 fastapi_pid="$("$PROJECT_PYTHON" -m scripts.project_daemon "$PROJECT_RUN_DIR/fastapi.log" \
-  "$PROJECT_PYTHON" -m scripts.serve_local public --public-tunnel)"
+  "$PROJECT_PYTHON" -m scripts.serve_local editor --public-tunnel)"
 project_record fastapi "$fastapi_pid"
 local_ready=0
 for _ in {1..45}; do
@@ -102,6 +102,8 @@ for _ in {1..40}; do
   sleep 1
 done
 [[ -n "$public_url" ]] || project_die "ngrok did not provide an HTTPS URL; inspect $PROJECT_RUN_DIR/ngrok.log"
+"$PROJECT_PYTHON" -c 'import sys; from scripts.editor_secrets import load_editor_config; raise SystemExit(0 if sys.argv[1] == load_editor_config()["origin"] else 1)' "$public_url" \
+  || project_die "The assigned ngrok URL differs from the configured editor HTTPS origin."
 
 public_ready=0
 for _ in {1..15}; do

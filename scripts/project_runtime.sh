@@ -49,7 +49,7 @@ project_unlock() {
 
 project_expected_command() {
   case "$1" in
-    fastapi) printf '%s' 'scripts.serve_local public --public-tunnel' ;;
+    fastapi) printf '%s' 'scripts.serve_local editor --public-tunnel' ;;
     ngrok) printf '%s' 'ngrok http 8018 --inspect=false' ;;
     caffeinate) printf '%s' 'caffeinate -dimsu' ;;
     *) return 1 ;;
@@ -73,7 +73,8 @@ project_owned() {
   [[ "$actual" == "$started" ]] || return 1
   command="$(ps -p "$pid" -o command= 2>/dev/null)"
   expected="$(project_expected_command "$name")" || return 1
-  [[ "$command" == *"$expected"* ]]
+  [[ "$command" == *"$expected"* ]] ||
+    [[ "$name" == fastapi && "$command" == *'scripts.serve_local public --public-tunnel'* ]]
 }
 
 project_pid() {

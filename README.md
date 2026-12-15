@@ -110,7 +110,7 @@ Use Python 3.13 and the versions in `requirements-ml.txt` to run the model. For 
 
 ## Government write policy
 
-`PK_WRITE_MODE=disabled` is the default. Both portals, analytics and management reads open directly. The backend denies anonymous mutation and the ordinary runtime reader lacks accident and location write privileges. A trusted deployment can use `PK_WRITE_MODE=private-network`, exact HTTPS origin and explicit private CIDR ranges with separate writer credentials and a dedicated listener. [Government write policy](docs/GOVERNMENT_WRITE_POLICY.md)
+`PK_WRITE_MODE=disabled` is the default. Both portals, analytics and management reads open directly. The backend denies anonymous mutation and the ordinary runtime reader lacks accident and location write privileges. The ngrok editor profile uses a private password, HTTPS session cookie and CSRF token to authorize Government changes and ML prediction against the isolated demo schema. A separate trusted deployment can also use `PK_WRITE_MODE=private-network` with a narrow private ingress. [Government write policy](docs/GOVERNMENT_WRITE_POLICY.md)
 
 Run the read-only route benchmark with `python -m scripts.benchmark_citizen --output data/phase2-benchmark.json`. Set `PK_PHASE2_SCREENSHOTS` to save populated pilot browser captures and interaction timings.
 
@@ -121,4 +121,4 @@ Production needs independent MySQL credentials, the database CA, and HTTPS. Buil
 
 Use [the deployment guide](docs/DEPLOYMENT_GUIDE.md) for the public and protected Docker build targets, fresh installation and TLS evidence. [Final acceptance](docs/FINAL_ACCEPTANCE_MATRIX.md) records the test scope and open geographic and hosted requirements. [Demonstration steps](docs/DEMONSTRATION_GUIDE.md) use genuine routes and an isolated writable dataset.
 
-Use `./start_project.sh`, `./status_project.sh`, and `./stop_project.sh` from the repository root to run the read-only public ngrok deployment on the Mac. The [ngrok Free deployment guide](docs/NGROK_DEPLOYMENT_GUIDE.md) covers setup, logs, security checks and the separately protected local demonstration.
+Use `./start_project.sh`, `./status_project.sh`, and `./stop_project.sh` from the repository root to run the public ngrok deployment with protected editor access on the Mac. The [ngrok Free deployment guide](docs/NGROK_DEPLOYMENT_GUIDE.md) covers private editor setup, sign-in, security checks and the separately protected local demonstration.

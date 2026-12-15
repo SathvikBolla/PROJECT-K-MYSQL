@@ -1,0 +1,127 @@
+{
+  "origin": "https://uniformly-bakeshop-handbag.ngrok-free.dev",
+  "scope": "isolated project_k_mysql_demo schema",
+  "live_https_checks": [
+    "public pages 200",
+    "anonymous accident/location mutations 403",
+    "anonymous ML prediction 403",
+    "cross-origin editor login 403",
+    "editor login 200",
+    "Secure HttpOnly SameSite=Strict cookie",
+    "authenticated write capability enabled",
+    "missing CSRF 403",
+    "wrong Origin 403",
+    "spoofed forwarded IP 403",
+    "authenticated frozen ML prediction returned three probabilities",
+    "OSRM route available",
+    "accident create and GET",
+    "Government severity and spatial totals incremented",
+    "Citizen route evidence incremented",
+    "severity and coordinate edit reflected in Government analytics",
+    "location create and GET",
+    "location edit",
+    "location deactivation and inactive 404",
+    "accident soft delete and inactive 404",
+    "Government and Citizen active totals returned to baseline"
+  ],
+  "note": "The controlled script completed these assertions and cleanup. Its final assertion assumed consecutive MySQL auto-increment IDs, which was false because of prior reserved IDs. Read-only SQL below confirms the exact six linked audit and revision events. A redundant second mutation run was declined by automatic approval review.",
+  "historical_rows_active": 200000,
+  "government_accidents_active_after_cleanup": 0,
+  "saved_locations_active_after_cleanup": 119,
+  "controlled_revisions": [
+    {
+      "id": 792,
+      "operation": "accident_create"
+    },
+    {
+      "id": 793,
+      "operation": "accident_update"
+    },
+    {
+      "id": 794,
+      "operation": "location_create"
+    },
+    {
+      "id": 795,
+      "operation": "location_update"
+    },
+    {
+      "id": 796,
+      "operation": "location_deactivate"
+    },
+    {
+      "id": 797,
+      "operation": "accident_delete"
+    }
+  ],
+  "controlled_audits": [
+    {
+      "id": 765,
+      "action": "create",
+      "entity": "accident",
+      "entity_id": "200173",
+      "revision_id": 792,
+      "actor": "authenticated_editor"
+    },
+    {
+      "id": 766,
+      "action": "update",
+      "entity": "accident",
+      "entity_id": "200173",
+      "revision_id": 793,
+      "actor": "authenticated_editor"
+    },
+    {
+      "id": 767,
+      "action": "create",
+      "entity": "location",
+      "entity_id": "232",
+      "revision_id": 794,
+      "actor": "authenticated_editor"
+    },
+    {
+      "id": 768,
+      "action": "update",
+      "entity": "location",
+      "entity_id": "232",
+      "revision_id": 795,
+      "actor": "authenticated_editor"
+    },
+    {
+      "id": 769,
+      "action": "deactivate",
+      "entity": "location",
+      "entity_id": "232",
+      "revision_id": 796,
+      "actor": "authenticated_editor"
+    },
+    {
+      "id": 770,
+      "action": "delete",
+      "entity": "accident",
+      "entity_id": "200173",
+      "revision_id": 797,
+      "actor": "authenticated_editor"
+    }
+  ],
+  "controlled_accident_after_cleanup": {
+    "id": 200173,
+    "origin": "government",
+    "deleted": 1,
+    "version": 3
+  },
+  "controlled_location_after_cleanup": {
+    "id": 232,
+    "active": 0,
+    "deactivated": 1,
+    "version": 3
+  },
+  "public_readiness": 200,
+  "public_capability": {
+    "enabled": false,
+    "mode": "editor-session"
+  },
+  "public_revision": 797,
+  "anonymous_write_status": 403,
+  "anonymous_prediction_status": 403
+}

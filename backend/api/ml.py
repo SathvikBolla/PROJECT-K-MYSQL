@@ -123,7 +123,7 @@ def model_status(request: Request):
 @router.post("/predict", response_model=ModelPrediction, responses=error_responses(403, 413, 422, 429, 503))
 def predict(request: Request, query: PredictionRequest):
     if request.app.state.settings.write_policy.actor(request) is None:
-        raise HTTPException(403, "Model prediction requires an authorized local demo or trusted private network")
+        raise HTTPException(403, "Model prediction requires authorized editor or trusted demonstration access")
     recorded = None
     if query.accident_id is None:
         columns = query.features.model_dump(by_alias=True, exclude_none=True, mode="json")

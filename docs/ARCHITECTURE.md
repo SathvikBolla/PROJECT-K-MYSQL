@@ -8,7 +8,7 @@ flowchart LR
     G[Government Portal] -->|same-origin JSON| A
     A --> R[Python route search and evidence]
     A --> Q[Government summaries and viewport cells]
-    A --> W[Origin and direct-peer checks]
+    A --> W[Editor session, CSRF or private-peer checks]
     W --> T[CRUD transaction]
     W --> M[Fitted RF and K-Means inference]
     R --> DB[(MySQL 8.4)]
@@ -34,9 +34,9 @@ A protected accident or location change commits validation, versioning, record c
 
 ## Frozen inference and deployment
 
-The optional prediction lane loads the verified original Random Forest + K-Means once in the protected worker. Its fitted-history reads use a separate immutable MySQL table and check strict microsecond eligibility. Predictions remain separate from recorded severity and dataset revisions. Public deployments start in read-only mode with the model disabled. [ML integration](ML_INTEGRATION.md) · [Deployment guide](DEPLOYMENT_GUIDE.md)
+The optional prediction lane loads the verified original Random Forest + K-Means once in the protected worker. Its fitted-history reads use a separate immutable MySQL table and check strict microsecond eligibility. Predictions remain separate from recorded severity and dataset revisions. The ngrok port 8018 profile serves both public portals from the isolated demo MySQL reader account. Its separate demo writer account is usable only with an authenticated editor session; prediction uses the same session. The operational historical schema remains separate. [ML integration](ML_INTEGRATION.md) · [ngrok guide](NGROK_DEPLOYMENT_GUIDE.md)
 
-FastAPI exposes liveness, database readiness and versioned OpenAPI. The security boundary checks the direct TCP peer and exact Origin using proxy-free Uvicorn. Requests have bounded bodies, query windows, release caches and concurrency. The public account has table-scoped SELECT grants. The protected writer can append audit events and modify permitted columns. [Database ER and constraints](DATABASE_SCHEMA.md) · [API contracts](API_CONTRACTS.md)
+FastAPI exposes liveness, database readiness and versioned OpenAPI in local development; the ngrok profile hides API documentation. The ngrok editor boundary checks a server-side, expiring session, exact HTTPS Origin and CSRF token for mutations and prediction. The local demo and private-network profiles retain their direct-peer rules. Requests have bounded bodies, query windows, release caches and concurrency. The public reader has table-scoped SELECT grants. The protected writer can append audit events and modify permitted columns. [Database ER and constraints](DATABASE_SCHEMA.md) · [API contracts](API_CONTRACTS.md)
 
 ## Map rendering
 
