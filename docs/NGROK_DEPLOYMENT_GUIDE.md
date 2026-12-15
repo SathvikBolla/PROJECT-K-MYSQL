@@ -22,7 +22,21 @@ ngrok config check
 
 ## Start, stop, and restart
 
-Run the following in the repository root with Docker Desktop available and the existing local Python environment and database configuration in place.
+From the repository root, use the managed macOS commands:
+
+```sh
+./start_project.sh
+./status_project.sh
+./stop_project.sh
+```
+
+`start_project.sh` opens Docker Desktop if necessary, starts or reuses the existing MySQL container, checks a read-only SQL query, activates `.venv-phase4`, starts the hardened public FastAPI profile on loopback port 8018, runs its existing security preflight, and then starts exactly one ngrok Free tunnel to port 8018. It verifies the local readiness endpoint and the public HTTPS landing page, both portals and readiness endpoint before printing the **actual** assigned URL. It starts `caffeinate -dimsu` to prevent sleep while the public session is active. It refuses occupied ports or another ngrok agent instead of replacing an existing deployment.
+
+The startup command returns to the shell. `status_project.sh` reports MySQL, FastAPI, ngrok, sleep prevention and public HTTPS availability, clearly identifying an unmanaged listener if another launcher owns it. It prints the private runtime directory containing separate FastAPI, ngrok and caffeinate log and PID files. `stop_project.sh` sends SIGTERM only to processes whose PID, start time and command match its own records. It stops MySQL only if startup started that exact container and protected port 8019 is inactive. It leaves Docker Desktop, pre-existing MySQL containers, protected demo and unrelated listeners alone. If startup fails, it rolls back only what it started. Use `./start_project.sh` again to restart after shutdown.
+
+Do not put the ngrok authtoken, MySQL passwords or model artifacts in these scripts or logs. The existing `.env` and private ngrok configuration remain in their current locations. Never tunnel 8019 or 33306. The Mac and its network must remain available for visitors.
+
+The original foreground launcher remains available when a supervised terminal session is preferred. Stop that launcher before using the managed commands; they cannot both own ports 8018 and 4040. Run the following from the repository root with Docker Desktop available and the existing local Python environment and database configuration in place:
 
 ```sh
 .venv-phase4/bin/python -m scripts.serve_ngrok
@@ -49,6 +63,8 @@ Open the [local Government demo](http://127.0.0.1:8019/government) on the Mac. N
 - The public profile compresses suitable responses, disables its access log and ngrok HTTP request inspection, and bounds Uvicorn concurrency at 32. Visible ngrok tabs check the dataset revision every 60 seconds, with immediate checks when opened or focused again. The local demo retains its existing polling behavior.
 
 ## Live verification
+
+On **15 December 2026**, the managed commands were exercised on this Mac: startup completed the database and security preflight, printed the assigned HTTPS URL, and status confirmed MySQL, FastAPI, ngrok, `caffeinate`, and the public site. A second start was refused without interrupting the running processes. Shutdown stopped only its recorded FastAPI, ngrok, and `caffeinate` PIDs and left the pre-existing MySQL container running. A restart restored the public site. Public HTTPS readiness and both portal pages returned HTTP 200; an anonymous Government accident POST returned HTTP 403. `tests/test_ngrok_deployment.py` passed **2/2** after these script changes. The full regression suite was not rerun for this launcher-only update.
 
 An independent HTTPS client verified the public TLS connection, landing and portal responses, Government record reads, and the public write boundary. Accident and location writes and ML predictions returned HTTP 403. Swagger, OpenAPI, and requests for environment, Git, and model files returned HTTP 404. The local demo independently reported writable Government access and verified inference readiness. The launcher also refused a second start while the existing Project K session held its lock. [HTTPS receipt](browser-verification/ngrok/https.json)
 
